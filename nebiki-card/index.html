@@ -844,7 +844,10 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
 /* タイトルの4人ポスター帯：4人とも同じ高さで顔の大きさと目の高さを揃える。
    4人ともタップで相手を選べる。選択中は白枠とバッジで示し、大きさ・位置は変えない。
    バッジはカード上辺に跨がせ、頭（カグラの王冠含む）に被らないようにする */
-#titleStage{flex:none;min-height:0;margin-top:24px;width:100%}
+#titleStage{flex:none;min-height:0;margin-top:14px;width:100%}
+.castLabel{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:17px;
+  font-family:var(--poster);font-weight:900;font-size:15px;color:var(--ink)}
+.castLabel span{background:var(--ink);color:#fff6df;border-radius:999px;padding:1px 10px;font-size:12px}
 .castStrip{display:flex;gap:7px;align-items:flex-end}
 .castCard{position:relative;flex:1 1 0;min-width:0;border:3.5px solid var(--ink);border-radius:14px;
   background:var(--char-color);box-shadow:5px 5px 0 rgba(28,20,16,.88);
@@ -1201,7 +1204,7 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
   .castCard img{height:108px}
   .castName{font-size:16px}
   .castDiff{bottom:34px;font-size:10.5px;padding:0 6px}
-  #titleStage{margin-top:20px}
+  #titleStage{margin-top:10px}
   .zone .face{width:52px;height:70px}
   .enemyPickInfo .eicon{width:62px}
   .enemyPickInfo .eicon img{height:86px}
@@ -1870,6 +1873,7 @@ body{touch-action:manipulation}
       <span class="tag">オタカラを選んで奪い合え！</span>
     </div>
     <div id="titleStage">
+      <div class="castLabel">対戦相手を選ぶ<span>右ほど強い</span></div>
       <div class="castStrip" id="castStrip" role="group" aria-label="CPUの対戦相手を選ぶ。ミオはやさしい、サチはふつう、レイはつよい、カグラは最強"></div>
     </div>
     <div class="menu">
@@ -7723,14 +7727,19 @@ function updateTitle(){
   const st=STAGES[stage-1];
   $("castStrip").innerHTML=STAGES.map((c,i)=>`
     <button type="button" class="castCard${i===stage-1?" on":""}" style="--char-color:${c.color}"
+      data-opponent-stage="${i+1}"
       aria-pressed="${i===stage-1}"
-      aria-label="対戦相手に${c.enemy}（${c.diff}）を選ぶ${i===stage-1?"。選択中":""}"
-      onclick="selectOpponent(${i+1})">
+      aria-label="対戦相手に${c.enemy}（${c.diff}）を選ぶ${i===stage-1?"。選択中":""}">
       ${enemyPortraitHTML(i)}
       ${i===stage-1?`<span class="castBadge">選択中</span>`:`<span class="castStage">STAGE ${i+1}</span>`}
       <span class="castDiff">${c.diff}</span>
       <span class="castName" style="background:${c.color}">${c.short}</span>
     </button>`).join("");
+  /* 相手アイコンは4人とも最初から直接選べる。カードの増え方や
+     勝ち進み具合（gradualUnlockStage）では塞がない */
+  $("castStrip").querySelectorAll("[data-opponent-stage]").forEach(btn=>{
+    btn.addEventListener("click",()=>selectOpponent(Number(btn.getAttribute("data-opponent-stage"))));
+  });
   $("cpuSub").textContent=`相手：${st.enemy}（${st.diff}）｜相手のオタカラ「${TREASURES[st.treasure].name}」`;
   $("unlockChip").textContent=`CPU戦（${modeLabel(cardMode)}）：カード${poolForMode(cardMode).length}種`;
   $("pvpSub").textContent=PVP?`合言葉「${PVP.code}」｜${pvpPhaseLabel()}`
