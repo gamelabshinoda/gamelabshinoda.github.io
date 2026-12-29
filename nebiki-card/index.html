@@ -22,7 +22,6 @@
 <meta name="twitter:image" content="https://gamelabshinoda.github.io/nebiki-card/ogp.png">
 <meta name="twitter:title" content="値引き王カード｜相手のお宝、値切って奪え！">
 <meta name="twitter:description" content="スマホ対応・無料。14ターン制カードバトル。相手のオタカラを値切って買えば勝ち。">
-<meta name="description" content="自分のオタカラを選んで、相手のオタカラを値引きして買い取れ。買われたら負け。相手のオタカラへの割引効果が1.3倍になる（例：12%→15.6%）。ギャンブルで当たると払い戻し1.5倍、外れても掛金の半分が戻る。自分のオタカラが毎ターン7%値上がりする。価格は4,200〜21,000円の範囲。スマホ対応・約3分・無料の値引き交渉カードゲーム。">
 <style>
 :root{
   --ink:#2b1a12; --paper:#fff7e8; --red:#d63a2f; --red2:#a91f1f; --gold:#f5b921;
@@ -2888,6 +2887,16 @@ function cardUseBlock(id,f,opp,index){
   }
   return null;
 }
+/* 割引・値上げのプレビューは、何％か・倍率の内訳は出さず、
+   変わる金額と後の金額だけ出す。計算は実効果と同じ丸め・下限上限 */
+function discountPreview(f,opp,base){
+  const after=Math.max(PRICE_MIN,Math.round(f.price*(1-discountRate(f,opp,base))/10)*10);
+  return `今使うと相手のオタカラが約<b>${fmt(f.price-after)}円</b>安くなって、<b>${fmt(after)}円</b>になる`;
+}
+function raisePreview(opp,rate){
+  const after=Math.min(PRICE_MAX,Math.round(opp.price*(1+rate)/10)*10);
+  return {after,up:after-opp.price};
+}
 /* 状況で価値が変わる札は、今の数字をカード面に出す */
 function dynamicNote(id,f,opp,entry){
   if(!f)return "";
@@ -2911,10 +2920,10 @@ function dynamicNote(id,f,opp,entry){
     case "hoken":return f.shield?`【発動中】値上げ・強奪・偽札の罰金を1回防げる。相手の攻撃なら相手から700円もらう`:`値上げ・強奪・偽札の罰金を1回防ぐ。相手の攻撃を防いだら相手から700円もらう。強制捜査は防げない`;
     case "nebikirensa":return hasPassive(f,"nebikirensa")
       ?`【発動中】今の連鎖は<b>+${chainBonus(f)}%分</b>`:"";
-    case "heiten":{const r=discountRate(f,opp,DISCOUNT_BASE.heiten);
-      const ownDown=opp?opp.price-Math.max(PRICE_MIN,Math.round(opp.price*.9/10)*10):0;
-      const mods=discountMods(f);
-      return `今使うと相手のオタカラが約<b>${fmt(Math.round(f.price*r/10)*10)}円</b>安くなる（合計${Math.round(r*1000)/10}%引き${mods.length?`、${mods.join("・")}含む`:""}）。自分のオタカラも<b>${fmt(ownDown)}円</b>安くなる（10%。壺の1.3倍は付かない）`}
+    case "heiten":{const ownAfter=opp?Math.max(PRICE_MIN,Math.round(opp.price*.9/10)*10):0;
+      const ownDown=opp?opp.price-ownAfter:0;
+      return discountPreview(f,opp,DISCOUNT_BASE.heiten)
+        +(opp?`。自分のオタカラも約<b>${fmt(ownDown)}円</b>安くなって、<b>${fmt(ownAfter)}円</b>になる`:"")}
     case "hanjo":return hasPassive(f,"hanjo")
       ?`【発動中】今の収入は<b>+${fmt(prosperityBonus(f))}円</b>上乗せ（最大+320円）`:"";
     case "mamori":return hasPassive(f,"mamori")
@@ -2926,10 +2935,9 @@ function dynamicNote(id,f,opp,entry){
       ?`相手の手札は<b>${opp.hand.length}枚</b>。${opp.hand.length?"使うと裏向きのまま1枚選んで捨てさせる":"捨てさせる札がない"}。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`
       :"";
     case "zaiko_yama":return `使えない邪魔カード。売ると<b>100円</b>になるだけ（転売・廃品回収でも増えない）`;
-    case "matomegai":{const r=discountRate(f,opp,DISCOUNT_BASE.matomegai);
-      const others=entry?f.hand.length-1:f.hand.length;
-      const mods=discountMods(f);
-      return `今使うと相手のオタカラが約<b>${fmt(Math.round(f.price*r/10)*10)}円</b>安くなる（合計${Math.round(r*1000)/10}%引き${mods.length?`、${mods.join("・")}含む`:""}）。${others>0?"代わりに他の手札からランダムに1枚捨てる":"捨てる手札はない"}`}
+    case "matomegai":{const others=entry?f.hand.length-1:f.hand.length;
+      return discountPreview(f,opp,DISCOUNT_BASE.matomegai)
+        +`。${others>0?"代わりに他の手札からランダムに1枚捨てる":"捨てる手札はない"}`}
     case "kyuuryoubi":return hasPassive(f,"kyuuryoubi")
       ?`【発動中】自分のターン開始時にお金<b>+300円</b>`:`早いほど得`;
     case "torikaesu":return hasPassive(f,"torikaesu")
@@ -2938,13 +2946,15 @@ function dynamicNote(id,f,opp,entry){
     case "goudatsu":return opp?`相手のお金<b>${fmt(opp.seed)}円</b>｜今なら約<b>${fmt(goudatsuAmount(opp))}円</b>奪える`:"";
     case "toshi":{const after=Math.max(0,f.seed-CARDS.toshi.use);
       return `支払い後の自分のお金<b>${fmt(after)}円</b>｜戻り予定<b>${fmt(1000+toshiBonus(after))}円</b>（暴落時は0円）`}
-    case "neageyokoku":return (f.neageBoost?`値上げ予告は発動中。次の値上げで自分のオタカラが<b>${30+stanceBonus(f)}%</b>高くなる`:`使うと、次の値上げが<b>${18+stanceBonus(f)}%から${30+stanceBonus(f)}%</b>に強くなる`)
-      +(stanceBonus(f)?`（守りの構え+${stanceBonus(f)}%分含む）`:"");
-    case "tsuriage":return `今使うと自分のオタカラが<b>${(f.neageBoost?30:18)+stanceBonus(f)}%</b>高くなる`
-      +(f.neageBoost?"（値上げ予告が発動中）":"")+(stanceBonus(f)?`（守りの構え+${stanceBonus(f)}%分含む）`:"");
-    case "discount":{const r=discountRate(f,opp,DISCOUNT_BASE.discount);
-      const mods=discountMods(f);
-      return `今使うと相手のオタカラが約<b>${fmt(Math.round(f.price*r/10)*10)}円</b>安くなる（合計${Math.round(r*1000)/10}%引き${mods.length?`、${mods.join("・")}含む`:""}）${opp&&opp.teppekiGuard?"。ただし相手の<b>鉄壁の値札</b>で無効になる":""}`}
+    case "neageyokoku":{if(!opp)return "";
+      const p=raisePreview(opp,(30+stanceBonus(f))/100);
+      return `${f.neageBoost?"【発動中】":"使うと、"}次の値上げで自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる（今の金額で計算）`}
+    case "tsuriage":{if(!opp)return "";
+      const p=raisePreview(opp,((f.neageBoost?30:18)+stanceBonus(f))/100);
+      return `今使うと自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる`}
+    case "discount":case "golden_sale":
+      return discountPreview(f,opp,DISCOUNT_BASE[id])
+        +(opp&&opp.teppekiGuard?"。ただし相手の<b>鉄壁の値札</b>で無効になる":"");
     case "ryogae":{const n=f.hand.filter((e,i)=>e.id!=="zaiko_yama"&&canSell(f,e)&&(!entry||e!==entry)).length;
       return `今使うと手札<b>${n}枚</b>を売って<b>${fmt(n*450)}円</b>受け取る。タダで買ったカードと在庫の山は売れない`}
     case "field_fukubukuro":return f.field==="field_fukubukuro"
@@ -2970,15 +2980,12 @@ function dynamicNote(id,f,opp,entry){
     case "teppeki_nefuda":return f.teppekiGuard
       ?`【発動中】鉄壁の値札｜守りの構え。相手の次の割引を<b>1回だけ無効</b>にする`
       :`使うと、相手の次の割引（割引・まとめ買い・閉店セール・黄金の大セール）を<b>1回だけ無効</b>にする。相手が使った札と使用額は戻らない`;
-    case "golden_sale":{const r=discountRate(f,opp,DISCOUNT_BASE.golden_sale);
-      const mods=discountMods(f);
-      return `今使うと相手のオタカラが約<b>${fmt(Math.round(f.price*r/10)*10)}円</b>安くなる（合計${Math.round(r*1000)/10}%引き${mods.length?`、${mods.join("・")}含む`:""}）${opp&&opp.teppekiGuard?"。ただし相手の<b>鉄壁の値札</b>で無効になる":""}`}
     case "destiny_jackpot":return f.destinyDouble
       ?`【発動中】次にギャンブルで当たると払い戻しが<b>さらに2倍</b>になる（1回限り）`
       :`使うと、次にギャンブルで当たった時の払い戻しが<b>さらに2倍</b>になる（1回限り。外れても消えない）`;
-    case "crown_raise":return opp
-      ?`今使うと自分のオタカラが<b>20%</b>高くなり（上限${fmt(PRICE_MAX)}円）、毎ターンの収入が<b>+500円</b>増える（今の収入は毎ターン${fmt(nextIncome(f))}円）`
-      :"";
+    case "crown_raise":{if(!opp)return "";
+      const p=raisePreview(opp,.20);
+      return `今使うと自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる。毎ターンの収入が<b>+500円</b>増える（今の収入は毎ターン${fmt(nextIncome(f))}円）`}
     case "inga_ouhou":return hasPassive(f,"inga_ouhou")
       ?`【発動中】妨害するたびお金<b>+300円</b>。累計<b>${fmt(f.ingaTotal||0)}円</b>もらった`
       :`覚えると、妨害（強奪・在庫処分押し付け・手札荒らし・値札すり替え・邪魔な客・横取り・上前はね）をするたびお金<b>+300円</b>`;
