@@ -254,8 +254,15 @@ button{min-height:36px}
 .glossary div.hasImg{align-items:center}
 .glossary div.hasImg dt{width:82px}
 .helpBody p{line-height:1.6;font-size:14px;margin:9px 0}
-.helpBody h3{margin:18px 0 2px;font-size:16.5px;color:var(--red2)}
+.helpBody h3{margin:16px 0 2px;font-size:16.5px;color:var(--red2)}
 .helpBody h3:first-child{margin-top:2px}
+.helpSteps{margin:8px 0 4px;padding:0;list-style:none;counter-reset:helpStep}
+.helpSteps li{counter-increment:helpStep;display:flex;align-items:center;gap:9px;
+  font-size:14.5px;font-weight:700;line-height:1.45;padding:5px 0}
+.helpSteps li::before{content:counter(helpStep);flex:none;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(#f0563f,#c62f22);border:2px solid #7e150e;color:#fff;
+  font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.helpMore{font-weight:800;color:#6b4a22;border-top:2px dashed #ecd9ac;padding-top:10px}
 .packHead{display:flex;align-items:baseline;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
 .packHead b{font-size:16px;color:var(--red2)}
 .packHead span{font-size:12px;font-weight:800;color:#6b4a22}
@@ -4670,7 +4677,7 @@ const GLOSSARY=[
  ["後攻ボーナス","後攻の人はお金+800円。最初の手札も売れる。"],
 ];
 function helpTabsHTML(tab){
-  const tabs=[["glossary","用語集"],["how","遊び方"],["cards","カード一覧"]];
+  const tabs=[["how","遊び方"],["cards","カード一覧"],["glossary","用語集"]];
   return `<h2>ヘルプ</h2><div class="helpTabs" role="tablist">`+tabs.map(([k,label])=>
     `<button type="button" role="tab" aria-selected="${tab===k}" class="${tab===k?"on":""}"
       onclick="openHelp('${k}')">${label}</button>`).join("")+`</div>`;
@@ -4683,43 +4690,22 @@ function glossaryHTML(){
 }
 function howHTML(){
   return `<div class="helpBody">
-    <h3>勝ち方</h3>
-    <p>赤い<b>相手のオタカラ</b>を買えば勝ち。青い<b>自分のオタカラ</b>を買われたら負け。全<b>${MAX_TURN}ターン</b>で決着する。</p>
-    <p>自分のオタカラは対戦前に3つから選ぶ。価格が高いほど買われにくく、オタカラごとに効果と出やすいカードが違う。オタカラの定価は<b>14,000円</b>で、割引・値上げなどの効果でも価格は<b>下限4,200円〜上限21,000円</b>の範囲を超えない。</p>
-    <h3>1ターンの流れ</h3>
-    <p>ターン開始時に収入が入る。カードは<b>3枚まで</b>使えて、買う・売るは何回でもできる。お金が相手のオタカラの価格に届いたら、その場で買って勝ち。</p>
-    <h3>お金の使い道</h3>
-    <p>カードは<b>買う時と使う時の両方</b>でお金を払う。相手のオタカラを買う時もお金を払う。カードで相手のオタカラを安くしたり、お金を増やしたりして、「あと何円」を詰めていく。</p>
-    <h3>ショップ：共通の棚3枚と専用の棚2枚</h3>
-    <p><b>共通の棚3枚</b>は両者に同じカードが見える。どちらかが買うと相手は買えないので、渡したくないカードは先に買って止められる。買われた枠の補充は少し後だが、<b>0枚になった瞬間は新しい3枚に即リセット</b>される。即リセットは自分のターンに1回、相手のターンに1回まで。同じターンに2回目に0枚になっても即リセットは起きず、通常の補充待ちになる。最後の1枚を買うと棚が入れ替わるので、相手に新しい札を渡すかどうかも駆け引きになる。</p>
-    <p><b>自分専用の棚2枚</b>は自分だけの品揃えで、自分のオタカラに寄っている。自分の手番ごとに新しい2枚に入れ替わり、引き直しもできる。</p>
-    <h3>割り込み札：横取り・上前はね</h3>
-    <p><b>横取り</b>は、相手がショップでカードを買った時に割り込んで、その購入価格＋追加300円で自分の手札に入れる札。相手は買えず、お金も減らない。<b>上前はね</b>は、相手のギャンブルが当たった時に割り込んで、儲けの30%をくすねて自分のオタカラをその分値上げする札。相手の儲けは30%減る。どちらも自分の番には使えず、確認で「使う／見送る」を選ぶ。見送れば札は残る。</p>
-    <p>持っているかどうかが分からないよう、ショップの購入とギャンブルの当選では<b>毎回同じ短い待ち時間</b>（1.2秒、演出2倍では0.6秒）が入り、「相手が考え中…」と表示される。待ち時間が終わるまで購入／当選は確定しない。</p>
-    <h3>妨害札：値札すり替え・邪魔な客</h3>
-    <p><b>値札すり替え</b>は、相手の手札を裏向きのまま1枚選んで、そのカードの使用価格を2倍にする（相手の画面では金額札が赤く×2表示）。<b>邪魔な客</b>は、相手の次のターンはショップで買えなくする（棚は見える）。</p>
-    <h3>守りの札とオタカラ専用札</h3>
-    <p><b>鉄壁の値札</b>は、自分のターンに使うと守りの構えになり、相手の次の割引を1回だけ無効にする。相手が使った札と使用額は戻らない。</p>
-    <p><b>オタカラ専用札</b>は、選んだオタカラに合う人だけ、最初の手札と自分専用の棚に低確率で出る強い札（共通の棚には出ない）。黄金の壺は<b>黄金の大セール</b>（30%割引、壺で39%引き）、運命の宝石は<b>運命の大当たり</b>（次のギャンブル当選の払い戻しがさらに2倍、1回限り）、値上げの王冠は<b>王冠の大値上げ</b>（自分のオタカラ20%値上げ＋毎ターンの収入+500円）。</p>
-    <p><b>因果応報</b>はスキル。妨害するたびお金+300円もらえるので、妨害と収入を両立できる。</p>
-    <p><b>悪名</b>もスキル。妨害するたび自分のオタカラが3%値上がりする（上限21,000円）。手札荒らし・値札すり替え・邪魔な客・横取りなどで相手のプランを止めながら、自分のオタカラを守って、その間に自分が買いにいける。</p>
-    <h3>カードの買い方・使い方・売り方</h3>
-    <p><b>買う</b>：真ん中のショップタブを開き、価格ボタンを押して購入額を払う。手札に入る。カードをタップすると効果の詳細が見られる。</p>
-    <p><b>使う</b>：手札のカードをタップして使用額を払う。使えないカードは灰色で、タップすると赤文字で理由が出る。カードは消費されない。</p>
-    <p><b>売る</b>：手札のカードをタップして売れる。購入額の7割が戻る。タダで買ったカードは売れない。</p>
-    <h3>カードの色</h3>
-    <div class="genreLegend" aria-label="カードの色の凡例"><span class="gl-discount">割引</span><span class="gl-money">お金</span><span class="gl-gamble">ギャンブル</span><span class="gl-attack">妨害</span><span class="gl-guard">守り</span><span class="gl-field">フィールド</span><span class="gl-skill">スキル</span><span class="gl-shop">ショップ</span><span class="gl-dotanba">ドタンバ</span></div>
-    <p>手札・ショップ・カード一覧で同じ色分け。保険と鉄壁の値札は守りの緑、スキルは水色。オタカラ専用札には金色の札が付く。使えないカードは灰色になる。</p>
-    <h3>ギャンブルの確率</h3>
-    <p>${["scratch","keiba","pachinko","casino","takarakuji"].map(id=>{const c=CARDS[id];
-      return `<b>${c.name}</b>：当たる確率${Math.round(c.chance*100)}%、当たれば掛金の${c.mult}倍、${c.consolation?`外れても掛金の${Math.round(c.consolation*100)}%が戻る`:"外れれば掛金は没収"}、掛金上限${fmt(c.maxStake)}円`}).join("<br>")}<br>
-    手札のギャンブルカードをタップすると、今の当たる確率と掛金ごとの払い戻しが見られる。</p>
-    <h3>ドタンバカード</h3>
-    <p>相手が自分のオタカラを買うまであと少し（価格の85%以上のお金を持っている）時に、自分のターン開始時と相手の行動後に抽選する特別カード（1ターンに1回）。抽選は50%で、外れるたび上がる。相手の行動後に引けたら割り込んでその場で使える。見送っても自分の番が終わるまで残る。使うと抽選で、自分のオタカラが値上がりするか、相手のお金が減るか、何も起きないか。使ったら次回は50%に戻る。</p>
-    <h3>時間切れ判定</h3>
-    <p>${MAX_TURN}ターンでどちらも買えなければ判定になる。相手のオタカラまで「あと何円」が小さい方の勝ち。同点は引き分け。</p>
-    <h3>もっと詳しく</h3>
-    <p>カードごとの数字はカードをタップすると見られる。言葉の意味は「用語集」、全カードは「カード一覧」にある。ルームマッチは合言葉で対戦でき、1ターンの持ち時間は60秒。</p>
+    <h3>1. 勝ち方</h3>
+    <p><b>自分：</b>赤い<b>相手のオタカラ</b>を買えば勝ち。<br>
+    <b>相手：</b>青い<b>自分のオタカラ</b>を買われたら負け。</p>
+    <p>全<b>${MAX_TURN}ターン</b>でどちらも買えなければ時間切れ判定。相手のオタカラまで「あと何円」が小さい方の勝ち。同点は引き分け。</p>
+    <h3>2. 1ターンの流れ</h3>
+    <ol class="helpSteps">
+      <li><span><b>収入</b>が入る</span></li>
+      <li><span><b>ショップ</b>で札を買う</span></li>
+      <li><span>札を<b>3枚まで</b>使う</span></li>
+      <li><span><b>ターン終了</b></span></li>
+    </ol>
+    <p>札は買う時も使う時もお金を払う。買う・売るは何回でもできる。自分のお金が相手のオタカラの価格に届いたら、その場で買える。</p>
+    <h3>3. 気をつけること</h3>
+    <p><b>カルマ</b>が増えると、ターン開始時に<b>強制捜査</b>が起きやすい。起きると1ターン休み、カルマは0になる。</p>
+    <p>妨害札を使うとカルマが増える（多くは<b>+5</b>、強い札はもっと増える）。カルマは自分のターン開始時に5減る。</p>
+    <p class="helpMore">札の詳しくは「カード一覧」、言葉の意味は「用語集」へ。</p>
   </div>`;
 }
 function helpModeStage(){
@@ -7847,8 +7833,8 @@ function init(){
   document.addEventListener("keydown",kickBgm);
   startBgm();
   $("shopTab").onclick=()=>openShopPanel();
-  $("pickHelpBtn").onclick=()=>openHelp("glossary",false);
-  $("helpBtnGame").onclick=()=>{if(G){openHelp("glossary",true)}};
+  $("pickHelpBtn").onclick=()=>openHelp("how",false);
+  $("helpBtnGame").onclick=()=>{if(G){openHelp("how",true)}};
   $("logBtn").onclick=()=>{if(G){openLog()}};
   $("enemyZone").onclick=()=>{if(G){openEffects("enemy")}};
   $("playerZone").onclick=()=>{if(G){openEffects()}};
