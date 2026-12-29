@@ -312,6 +312,74 @@ button{min-height:36px}
 .lockBadge{position:absolute;top:-8px;right:-4px;background:#5a4a3a;color:#fff;font-size:10.5px;font-weight:900;
   border:2px solid #fff;border-radius:999px;padding:1px 8px;box-shadow:0 3px 7px rgba(60,40,20,.4);z-index:1}
 @media (max-width:360px){.glossary dt{width:88px;font-size:13px}.cardTile .art{width:50px}}
+/* ---------- ルームマッチ：入口・ロビー・待ち表示 ---------- */
+.entryChoice{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.entryChoice .btn{width:100%;font-size:19px;padding:15px 10px;margin:0}
+.entryChoice .btn small{display:block;font-size:12px;font-weight:800;opacity:.94;margin-top:2px}
+.codeBox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#e2f5f2;border:3px solid #7fc9c2;
+  border-radius:16px;padding:9px 12px;margin-top:10px}
+.codeBox .codeLabel{font-size:12px;font-weight:900;color:#0a5a63}
+.codeBox .codeText{font-size:26px;font-weight:900;letter-spacing:.14em;color:#06454d;font-variant-numeric:tabular-nums}
+.codeBox .codeBtns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.codeBox .codeBtns button{border:2.5px solid #0e7c86;background:#fff;color:#06454d;border-radius:999px;
+  font-family:inherit;font-weight:900;font-size:13px;padding:7px 13px;cursor:pointer;min-height:38px}
+.ruleChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ruleChips .chip{background:#7e150e;color:#ffe9b8}
+.presetRow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.presetRow button{border:2.5px solid #e8c97a;background:#fff7e8;color:#7a4a12;border-radius:999px;
+  font-family:inherit;font-weight:900;font-size:13px;padding:7px 13px;cursor:pointer;min-height:38px}
+.presetRow button.on{background:linear-gradient(#17a2b0,#0a6a74);border-color:#06454d;color:#fff;box-shadow:0 3px 0 #06454d}
+.detailToggle{width:100%;margin-top:10px;border:3px dashed #d9b96a;background:#fff7e8;color:#7a4a12;
+  border-radius:14px;font-family:inherit;font-weight:900;font-size:14.5px;padding:11px;cursor:pointer}
+.cardSummary{margin-top:8px;background:#fff7e8;border:2px solid #f0d9a8;border-radius:14px;padding:8px 11px;
+  font-size:12.5px;font-weight:800;line-height:1.65;color:#6b4a22;text-align:left}
+.cardSummary b{color:#7e150e}
+#lobbyScreen{padding:52px 18px 0;z-index:5;align-items:center;text-align:center;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#lobbyScreen>*{flex:none;width:100%}
+#lobbyScreen::after{content:"";display:block;flex:none;width:1px;
+  height:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lobbyCard{background:rgba(255,253,246,.97);border:3px solid #f0d9a8;border-radius:22px;
+  box-shadow:var(--shadow);padding:13px 14px;margin-top:12px;text-align:left}
+.lobbyCard h3{margin:0 0 8px;font-size:16px;color:#7e150e}
+.slotRow{display:flex;gap:9px}
+.slot{flex:1;min-width:0;border:3px solid #e8c97a;background:#fff7e8;border-radius:16px;padding:9px 10px}
+.slot.me{border-color:#0e7c86;background:#e2f5f2}
+.slot.empty{border-style:dashed;opacity:.75}
+.slot .slotRole{font-size:11px;font-weight:900;color:#7a4a12;letter-spacing:.06em}
+.slot .slotName{font-size:17px;font-weight:900;line-height:1.3;word-break:break-all}
+.slot .slotState{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.presenceDot{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;
+  border-radius:999px;padding:1px 9px;background:#e8e2d4;color:#6b4a22}
+.presenceDot::before{content:"";width:8px;height:8px;border-radius:50%;background:#a8adb3}
+.presenceDot.on{background:#dcf7e6;color:#0d7a3e}.presenceDot.on::before{background:#12a150}
+.presenceDot.stale{background:#fde9e4;color:#b3261a}.presenceDot.stale::before{background:#d63a2f}
+.readyBadge{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 9px;
+  background:#e8e2d4;color:#6b4a22}
+.readyBadge.on{background:#12a150;color:#fff}
+.lobbyNote{font-size:12.5px;font-weight:800;color:#6b4a22;line-height:1.6;margin-top:8px}
+.lobbyBtns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lobbyBtns .btn{width:100%;font-size:18px;padding:14px}
+#waitBanner{display:none;margin:6px 30px 0 6px;border-radius:16px;padding:8px 12px;
+  background:rgba(43,26,18,.92);color:#fff3d6;box-shadow:var(--shadow);border:3px solid #fff}
+#waitBanner.on{display:block}
+#waitBanner.mine{background:rgba(10,90,99,.95)}
+#waitBanner.urgent{background:rgba(169,31,31,.96)}
+#waitBanner .waitMain{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:900;font-size:15px}
+#waitBanner .waitSec{font-size:24px;color:#ffe27a;font-variant-numeric:tabular-nums;line-height:1}
+#waitBanner .waitSub{font-size:12px;font-weight:800;opacity:.95;line-height:1.5;margin-top:2px}
+#waitBar{height:8px;background:rgba(255,255,255,.28);border-radius:999px;overflow:hidden;margin-top:6px}
+#waitBar i{display:block;height:100%;background:linear-gradient(90deg,#ffc93c,#f08c00);border-radius:999px;transition:width .25s linear}
+#waitBanner.urgent #waitBar i{background:#fff}
+#rematchStatus{display:none;width:100%;margin-top:12px;background:#fff3d6;border:2.5px solid #e8c97a;
+  border-radius:14px;padding:9px 12px;font-size:13.5px;font-weight:900;line-height:1.6;color:#7a4a12}
+#rematchStatus.on{display:block}
+.pickSummary{margin-top:10px;width:100%;background:rgba(255,253,246,.94);border:3px solid #7fc9c2;
+  border-radius:16px;padding:8px 12px;box-shadow:var(--shadow);font-size:12.5px;font-weight:900;
+  color:#06454d;line-height:1.65;text-align:left}
+.pickSummary .codeBtns{display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle}
+.pickSummary .codeBtns button{border:2px solid #0e7c86;background:#fff;color:#06454d;border-radius:999px;
+  font-family:inherit;font-weight:900;font-size:12px;padding:4px 11px;cursor:pointer;min-height:32px}
 /* ---------- ゲーム画面（公開情報を絞った2ゾーン） ---------- */
 #gameScreen{z-index:4;padding-top:40px}
 /* 対戦画面の中身だけスクロールする。フィールド背景・右端タブ・トーストは固定のまま。
@@ -694,7 +762,7 @@ button{min-height:36px}
           placeholder="未入力なら「自分」" aria-label="自分の名前">
       </div>
       <div class="modeSwitch" role="group" aria-label="カードの増え方">
-        <div class="modeLabel">カードの増え方</div>
+        <div class="modeLabel">CPU戦のカードの増え方</div>
         <div class="modeBtns">
           <button type="button" data-card-mode="gradual">徐々に増える<small>勝つとカード追加</small></button>
           <button type="button" data-card-mode="all">最初から全部<small>全カードですぐ対戦</small></button>
@@ -702,7 +770,7 @@ button{min-height:36px}
         <div class="modeNote" data-mode-note></div>
       </div>
       <button class="btn" id="cpuBtn">CPUと対戦<small id="cpuSub">ステージ1｜勝つとカードが増える</small></button>
-      <button class="btn teal" id="pvpBtn">ルームマッチ<small id="pvpSub">合言葉で対戦｜全カード使える</small></button>
+      <button class="btn teal" id="pvpBtn">ルームマッチ<small id="pvpSub">合言葉で対戦｜14ターン制｜1ターン60秒</small></button>
       <div class="menuRow">
         <button class="btn ghost" id="howBtn">遊び方</button>
         <button class="btn ghost" id="cardsBtn">カード一覧</button>
@@ -713,16 +781,23 @@ button{min-height:36px}
       <span class="chip">スマホ対応</span><span class="chip">1回約3分</span><span class="chip">無料</span>
       <span class="chip" id="unlockChip">カード5種が使用可能</span>
     </div>
-    <div class="credit">効果音：効果音ラボ（カード購入「レジスターで精算」／カード使用「決定ボタンを押す12」／ヘルプを開く「決定ボタンを押す13」）</div>
+    <div class="credit">効果音：効果音ラボ</div>
   </section>
 
   <section class="screen" id="treasureScreen">
     <div class="pickTitle">自分のオタカラを選べ</div>
     <div class="pickSub">自分のオタカラは、買われたら負け。<br>選ぶとすぐ対戦開始。</div>
     <div class="enemyPickInfo" id="enemyPickInfo"></div>
+    <div class="pickSummary" id="pickSummary" style="display:none"></div>
     <div class="pickSectionLabel">自分のオタカラ（3つから1つ選ぶ）</div>
     <div class="pickList" id="pickList"></div>
     <button class="btn ghost" id="pickBackBtn" style="margin-top:14px;width:100%">タイトルへ戻る</button>
+  </section>
+
+  <section class="screen" id="lobbyScreen">
+    <div class="pickTitle">ロビー</div>
+    <div class="pickSub" id="lobbySub">相手を待っています</div>
+    <div id="lobbyBody" style="width:100%"></div>
   </section>
 
   <section class="screen" id="gameScreen">
@@ -736,6 +811,12 @@ button{min-height:36px}
       <div id="turnLabel">1ターン目</div>
       <button class="iconBtn" id="logBtn">ログ</button>
       <button class="iconBtn" id="soundBtn" aria-label="音のオン・オフ" aria-pressed="true">♪</button>
+    </div>
+
+    <div id="waitBanner" role="status" aria-live="polite">
+      <div class="waitMain"><span id="waitTitle"></span><span class="waitSec" id="waitSec"></span></div>
+      <div class="waitSub" id="waitSub"></div>
+      <div id="waitBar"><i id="waitBarFill" style="width:100%"></i></div>
     </div>
 
     <div class="zone" id="enemyZone">
@@ -785,13 +866,14 @@ button{min-height:36px}
       <div id="unlockBox"><div class="uTitle">新しいカードが使えるようになった！</div><div class="cardChips" id="unlockChips"></div></div>
     </div>
     <div class="modeSwitch" role="group" aria-label="カードの増え方" style="margin-top:14px">
-      <div class="modeLabel">次の対戦のカード</div>
+      <div class="modeLabel">次のCPU戦のカード</div>
       <div class="modeBtns">
         <button type="button" data-card-mode="gradual">徐々に増える<small>勝つとカード追加</small></button>
         <button type="button" data-card-mode="all">最初から全部<small>全カードですぐ対戦</small></button>
       </div>
       <div class="modeNote" data-mode-note></div>
     </div>
+    <div id="rematchStatus" role="status" aria-live="polite"></div>
     <div id="resultBtns">
       <button class="btn" id="nextBtn">次の相手へ</button>
       <div class="menuRow">
@@ -1532,9 +1614,12 @@ function treasureHTML(f,opp,item,isPlayer,delta){
 function render(){
   if(!G)return;
   const st=STAGES[G.stage-1];
+  /* ルームマッチは下のバナーに「14ターン制・いまNターン目・残り秒数」を出す。
+     上のラベルは短くして、スマホ幅で見切れないようにする */
   $("turnLabel").textContent=G.over?"決着":PVP
-    ?`合言葉対戦｜${G.turn}/${MAX_TURN}ターン｜${G.turnOwner==="player"?`あと${G.actions}枚`:`${PVP.oppName||"相手"}の番（待っています）`}`
-    :`${G.cardMode==="all"?"全部":"徐々に"}｜${G.turn}/${MAX_TURN}ターン｜${G.turnOwner==="player"?`あと${G.actions}枚`:"相手の番"}`;
+    ?`ルーム｜${G.turn}/${MAX_TURN}ターン｜${G.turnOwner==="player"?`あなたの番・あと${G.actions}枚`:`${PVP.oppName||"相手"}の番`}`
+    :`${MAX_TURN}ターン制｜${G.turn}/${MAX_TURN}｜${G.turnOwner==="player"?`あと${G.actions}枚`:"相手の番"}`;
+  if(PVP)pvpUpdateWaitBanner();else{const wb=$("waitBanner");if(wb)wb.classList.remove("on")}
   /* 使える札があったかどうかを記録する（無かったターンはドロボーの対象外） */
   if(G.turnOwner==="player"&&!G.over)refreshCouldUse(G.player);
   $("thiefWarn").textContent=
@@ -1572,6 +1657,9 @@ function render(){
   $("shopBtn").textContent=`ショップ（${G.shop.filter(Boolean).length}枚）`;
   $("endBtn").disabled=busy||G.over||G.turnOwner!=="player";
   $("handCount").textContent=`${G.player.hand.length} / ${handMax(G.player)}枚`;
+  const handLabelEl=document.querySelector("#handLabel span");
+  if(handLabelEl)handLabelEl.textContent=(PVP&&G.turnOwner!=="player"&&!G.over)
+    ?"手札（相手の番でもタップで読める）":"手札（タップで詳細）";
   const hand=$("hand");hand.innerHTML="";
   if(!G.player.hand.length){
     hand.innerHTML=`<div id="handEmpty">手札がない。ショップで買おう</div>`;
@@ -1580,13 +1668,13 @@ function render(){
     const id=entry.id,c=CARDS[id],el=document.createElement("button");el.type="button";
     const block=cardUseBlock(id,G.player,G.enemy,i);
     el.setAttribute("aria-label",`${c.name}。${c.desc}。使用額${fmt(effectiveUseCost(G.player,id))}円${entry.free?"。タダで買ったカード":""}${c.kind==="gamble"?`。${c.rarity}`:""}${block?`。今は使えない：${block.full}`:""}`);
-    el.className=`card ${cardClass(id)}`+(block||G.actions<=0?" cant":"");
+    el.className=`card ${cardClass(id)}`+(block||(G.turnOwner==="player"&&G.actions<=0)?" cant":"");
     el.style.animationDelay=(i*45)+"ms";
     el.innerHTML=`${PASSIVE_IDS.includes(id)?`<span class="skillCardBadge">スキル</span>`:c.kind==="field"?`<span class="fieldCardBadge">場所</span>`:""}${entry.free?`<span class="freeBadge">タダ</span>`:id==="kottouhin"?`<span class="ageBadge">売却 ${fmt(sellPrice(G.player,entry))}円</span>`:""}<div class="art">${cardArt(id)}</div>
       <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
       ${block?`<div class="blockReason">${block.short}</div>`:""}
       <div class="ccost">${c.kind==="gamble"?`最低 ${fmt(cardPlayCost(c,G.player,id))}円`:`使用 ${fmt(effectiveUseCost(G.player,id))}円`}</div>`;
-    el.onclick=()=>{if(busy||G.over||G.turnOwner!=="player")return;openZoom(i)};
+    el.onclick=()=>{if(G.over)return;if(G.turnOwner!=="player"&&!PVP)return;openZoom(i)};
     hand.appendChild(el);
   });
 }
@@ -1606,6 +1694,7 @@ window.closeModal=closeModal;
 let zoomStake=0;
 function openZoom(index){
   const entry=G.player.hand[index];if(!entry)return;
+  const viewOnly=!!(PVP&&G.turnOwner!=="player"); /* 相手の番は読むだけ。使う・売るはできない */
   const id=entry.id,c=CARDS[id];
   const isGamble=c.kind==="gamble";
   const effUse=effectiveUseCost(G.player,id);
@@ -1637,19 +1726,21 @@ function openZoom(index){
       <span class="costPill">${entry.free?"購入額（福袋でタダ）":entry.initial?"定価換算":"購入額"} <b>${fmt(entry.free?0:base)}円</b></span>
       <span class="costPill">自分のお金 <b>${fmt(G.player.seed)}円</b></span>
     </div>
-    ${isGamble?(stakeMax>=100?`<div class="stakeBox">
+    ${PVP?`<p id="pvpTimerNote" style="color:#0a5a63;font-weight:900;text-align:center"></p>`:""}
+    ${viewOnly?`<p style="color:#0a5a63;font-weight:900;text-align:center">${escHtml(PVP.oppName||"相手")}の番。いまは読むだけ。自分の番になったら使える。</p>`:""}
+    ${isGamble&&!viewOnly?(stakeMax>=100?`<div class="stakeBox">
       <div class="stakeHead"><b>掛金を決める</b><span class="stakeAmt" id="stakeAmt"></span></div>
       <input type="range" id="stakeRange" min="100" max="${stakeMax}" step="100" value="${zoomStake}"
         aria-label="掛金">
       <div class="stakeBtns" id="stakeBtns"></div>
       <div class="stakeSummary" id="stakeSummary"></div>
     </div>`:`<p style="color:#b3261a;font-weight:900;text-align:center">掛金が最低100円必要。使用額と合わせて${fmt(effUse+100)}円から使える。</p>`):""}
-    <button class="btn" id="zoomUse" ${noAction||waste?"disabled":""}>
-      ${waste||(noAction?"このターンはもう使えない（3枚まで）":`${fmt(effUse)}円払って使う`)}
+    <button class="btn" id="zoomUse" ${viewOnly||noAction||waste?"disabled":""}>
+      ${viewOnly?"相手の番（読むだけ）":waste||(noAction?"このターンはもう使えない（3枚まで）":`${fmt(effUse)}円払って使う`)}
     </button>
     <div class="btnRow">
-      <button class="btn ${isTenbai?"tenbai":"grey"}" id="recycleBtn" style="flex:1.35" ${sellable?"":"disabled"}>
-        ${entry.free?"タダで買ったカードは売れない":!sellable?"初期手札は売れない（先攻）":isTenbai?`転売 +${fmt(sell)}円（利益+${fmt(profit)}円）`:`リサイクル +${fmt(sell)}円`}
+      <button class="btn ${isTenbai?"tenbai":"grey"}" id="recycleBtn" style="flex:1.35" ${sellable&&!viewOnly?"":"disabled"}>
+        ${viewOnly?"相手の番は売れない":entry.free?"タダで買ったカードは売れない":!sellable?"初期手札は売れない（先攻）":isTenbai?`転売 +${fmt(sell)}円（利益+${fmt(profit)}円）`:`リサイクル +${fmt(sell)}円`}
       </button>
       <button class="btn ghost" onclick="closeModal()">閉じる</button>
     </div>
@@ -1689,7 +1780,7 @@ function openZoom(index){
     const entry=G.player.hand[index];if(!entry)return;
     const card=CARDS[entry.id];
     const stake=card.kind==="gamble"?zoomStake:0;
-    if(busy||G.actions<=0||G.player.seed<effectiveUseCost(G.player,entry.id)+stake)return;
+    if(busy||G.turnOwner!=="player"||G.actions<=0||G.player.seed<effectiveUseCost(G.player,entry.id)+stake)return;
     if(cardUseBlock(entry.id,G.player,G.enemy,index))return; /* 止まったら消費しない */
     closeModal();G.actions--;
     if(playCard(index,true,stake))afterPlayerCard();else{G.actions++;render()}
@@ -1748,7 +1839,8 @@ function openShop(){
   openModal(`
     <div class="shopHead"><h2 style="margin:0">あなたのショップ</h2>
       <span class="chip">自分のお金 ${fmt(f.seed)}円</span>
-      <span class="chip">自分の手札 ${f.hand.length}/${handMax(f)}枚</span></div>
+      <span class="chip">自分の手札 ${f.hand.length}/${handMax(f)}枚</span>
+      ${PVP?`<span class="chip" id="pvpTimerNote"></span>`:""}</div>
     <p style="margin:6px 0 0">カードは、買う時と使う時の両方でお金を払う。品揃えは毎ターン変わる。覚えたスキルの札は、もう出ない。</p>
     <div class="shopStatus">
       ${f.field==="field_fukubukuro"?`<span class="chip">${f.fukuFreeUsed?"福袋：このターンのタダは使用済み":"福袋：タダ残り1枚"}</span>`:""}
@@ -1841,8 +1933,8 @@ function openEffects(){
     ${effectsList(G.enemy,false)}
     <p style="font-size:12.5px;color:#6b4a22">フィールドは1人1つ。貼り直せる。貼り直すと前のフィールドはなくなる。スキルは、使った後その対戦中ずっと効果が続く。違うスキルは重ねられる。</p>
     ${PVP?`<div class="modeSwitch"><div class="modeLabel">合言葉対戦｜合言葉「${escHtml(PVP.code)}」</div>
-      <div class="modeNote">${escHtml(PVP.myName||myName())} vs ${escHtml(PVP.oppName||"相手")}｜相手の手札は枚数だけ見える</div></div>
-    <button class="btn grey" onclick="pvpLeave()">部屋を出る</button>`
+      <div class="modeNote">${escHtml(PVP.myName||myName())} vs ${escHtml(PVP.oppName||"相手")}｜${MAX_TURN}ターン制｜1ターン${PVP_TURN_SECONDS}秒｜相手の手札は枚数だけ見える</div></div>
+    <button class="btn grey" onclick="pvpConfirmLeave()">部屋を出る</button>`
     :`<div class="modeSwitch" role="group" aria-label="カードの増え方">
       <div class="modeLabel">カードの増え方（この対戦：${modeLabel(G.cardMode)}）</div>
       <div class="modeBtns">
@@ -1910,7 +2002,8 @@ function glossaryHTML(){
 function howHTML(){
   return `<div class="helpBody">
     <p><b>目的</b><br>赤い<b>相手のオタカラ</b>を買えば勝ち。青い<b>自分のオタカラ</b>を買われたら負け。</p>
-    <p><b>オタカラ選択</b><br>対戦前に、自分のオタカラを3つから選ぶ。相手のオタカラは選択画面で見られる。オタカラごとの効果と出やすいカードは、選択画面とカード一覧に書いてある。出やすいカードは、最初の手札とショップで3倍出やすい。</p>
+    <p><b>オタカラ選択</b><br>対戦前に、自分のオタカラを3つから選ぶ。CPU戦では相手のオタカラも選択画面で見られる。ルームマッチでは、両者が確定するまでお互いのオタカラは伏せられ、対戦開始と同時に公開される。オタカラごとの効果と出やすいカードは、選択画面とカード一覧に書いてある。出やすいカードは、最初の手札とショップで3倍出やすい。</p>
+    <p><b>ルームマッチ（合言葉対戦）</b><br>「部屋を作る」側が合言葉を相手に伝え、「部屋に入る」側が同じ合言葉を入れる。ロビーで両者の名前・準備状態・使うカードを確認してから、オタカラ選択に進む。使うカードはホストがロビーで決める。対戦は${MAX_TURN}ターン制で、1ターンの持ち時間は60秒。時間切れになると自動でターンが終わる。相手の番でも自分の手札はタップして読める。再戦は両者が同意した時だけ始まる。</p>
     <p><b>1ターンの流れ</b><br>自分のターン開始時に収入が入る。カードは3枚まで使える。カードの購入と売却は何回でもできる。自分のお金が相手のオタカラの価格に届けば、その場で買える。</p>
     <p><b>お金の使い方</b><br>カードは買う時と使う時の両方でお金を払う。相手のオタカラを買う時もお金を払う。</p>
     <p><b>手札とショップ</b><br>最初の手札は${START_HAND}枚。補充は自分のショップで買う。品揃えは毎ターン変わる。引き直しは毎ターン1回無料、2回目から200円。</p>
@@ -1925,7 +2018,7 @@ function howHTML(){
     <p><b>ギャンブルと掛金</b><br>掛金は使用額とは別に払う。カードを開いて掛金を選ぶ。当たれば掛金に倍率を掛けた額が戻り、外れれば掛金は没収される。確率・倍率・掛金の上限は、カードの説明文に書いてある。当たるたびに勢いが+1（最大3）し、次の払い戻しが勢い1につき20%増える（最大+60%）。外れると勢いは0に戻る。</p>
     <p><b>当たり税</b><br>自分のギャンブルの儲けが2,000円を超えた分に20%かかる。次の自分のターン開始時に払う。</p>
     <p><b>先攻と後攻</b><br>先攻と後攻は対戦ごとに決まる。後攻の人はお金+800円で、最初の手札も売れる。先攻の人の最初の手札は売れない。</p>
-    <p><b>カードの増え方</b><br>「徐々に増える」と「最初から全部」の2択。いつでも切り替えられ、次の対戦から反映される。</p>
+    <p><b>CPU戦のカードの増え方</b><br>「徐々に増える」と「最初から全部」の2択。いつでも切り替えられ、次のCPU戦から反映される。ルームマッチで使うカードは、部屋を作る時とロビーでホストが決める。</p>
     <p><b>使えないカード</b><br>条件を満たさないカードは灰色になり、理由が出る。使えないカードは消費されない。</p>
     <p><b>時間切れ</b><br>${MAX_TURN}ターンでどちらも買えなければ、買う力（お金＋売れる手札の売却額−借金の残り返済−当たり税）で、自分と相手の「あと何円」が小さい方の勝ち。同点は引き分け。投資中のお金は数えない。</p>
   </div>`;
@@ -2076,6 +2169,13 @@ window.openCardDetail=openCardDetail;
 function openTreasureSelect(){
   if(PVP){pvpRenderPick();return}
   $("pickBackBtn").textContent="タイトルへ戻る";
+  const pickTitle=document.querySelector("#treasureScreen .pickTitle");
+  if(pickTitle)pickTitle.textContent="自分のオタカラを選べ";
+  const pickSub=document.querySelector("#treasureScreen .pickSub");
+  if(pickSub)pickSub.innerHTML=`自分のオタカラは、買われたら負け。<br>選ぶとすぐ対戦開始。${MAX_TURN}ターン制。`;
+  const pickSummary=$("pickSummary");if(pickSummary)pickSummary.style.display="none";
+  const pickLabel=document.querySelector("#treasureScreen .pickSectionLabel");
+  if(pickLabel)pickLabel.textContent="自分のオタカラ（3つから1つ選ぶ）";
   const stage=currentStage(),st=STAGES[stage-1],et=TREASURES[st.treasure];
   $("enemyPickInfo").innerHTML=`<div class="eicon">${itemSVG(et.type)}</div>
     <div style="min-width:0"><b>相手：${st.enemy}</b>
@@ -2428,7 +2528,7 @@ function buyTreasure(isPlayer){
   setFxActor(null);
   shake();sfx.register();
   if(PVP&&PVP.state&&PVP.state.game){
-    PVP.state.phase="over";PVP.state.game.winner=PVP.role;PVP.state.game.draw=false;PVP.state.game.paid=paid;
+    PVP.state.phase="over";PVP.state.game.winner=PVP.role;PVP.state.game.draw=false;PVP.state.game.paid=paid;PVP.state.game.turnDeadline=null;
     pvpPush();PVP.shownResultVersion=PVP.version;
   }
   toast(isPlayer?`<b>購入成立。</b>あなたは相手のオタカラ「${G.enemyItem.name}」を<b>${fmt(paid)}円</b>で買った。`
@@ -2471,7 +2571,7 @@ function finish(playerWon,paid,refund,draw){
       <div class="row"><span>${label}は価格まで</span><b>${gapText(info)}</b></div>`;
   };
   $("resultRows").innerHTML=`
-    <div class="row"><span>${PVP?"対戦":"カードの増え方"}</span><b>${PVP?`合言葉対戦｜${escHtml(PVP.myName||myName())} vs ${escHtml(PVP.oppName||"相手")}`:modeLabel(G.cardMode||cardMode)}</b></div>
+    <div class="row"><span>${PVP?"対戦":"CPU戦のカード"}</span><b>${PVP?`ルームマッチ（${MAX_TURN}ターン制）｜${escHtml(PVP.myName||myName())} vs ${escHtml(PVP.oppName||"相手")}`:modeLabel(G.cardMode||cardMode)}</b></div>
     <div class="row"><span>${escHtml(myName())}のオタカラ</span><b>「${G.playerItem.name}」${G.playerItem.short}</b></div>
     <div class="row"><span>相手のオタカラ</span><b>「${G.enemyItem.name}」${G.enemyItem.short}</b></div>
     <div class="row"><span>オタカラの定価</span><b>${fmt(BASE_PRICE)}円</b></div>
@@ -2508,6 +2608,8 @@ function finish(playerWon,paid,refund,draw){
     $("nextBtn").textContent=PVP?"再戦（オタカラ選択へ）":draw?"もう一度対戦":playerWon?(stageByMode[mode]>=4?"もう一度対戦":"次の相手へ"):"もう一度挑戦";
   }
   $("homeBtn").textContent=PVP?"部屋を出る":"タイトルへ";
+  if(PVP)PVP.resultDisplayed=true;
+  pvpUpdateRematchUI();
   const resultMode=document.querySelector("#resultScreen .modeSwitch");
   if(resultMode)resultMode.style.display=PVP?"none":"";
   lastResultText=timeout
@@ -2528,7 +2630,7 @@ function endByTurns(){
   toast(`<b>${MAX_TURN}ターン</b>終了。買えた人はいない。自分は価格まで<b>${gapText(pInfo)}</b>、相手は<b>${gapText(eInfo)}</b>。${draw?"同点で<b>引き分け</b>。":playerWon?"判定で<b>あなた</b>の勝ち。":"判定で<b>相手</b>の勝ち。"}`,"event");
   if(PVP&&PVP.state&&PVP.state.game){
     PVP.state.phase="over";PVP.state.game.winner=draw?null:(playerWon?PVP.role:pvpOppRole());
-    PVP.state.game.draw=draw;PVP.state.game.paid=0;
+    PVP.state.game.draw=draw;PVP.state.game.paid=0;PVP.state.game.turnDeadline=null;
     pvpPush();PVP.shownResultVersion=PVP.version;
   }
   render();
@@ -2923,12 +3025,23 @@ async function finishEnemyTurn(skipThief){
   await startPlayerTurn();
 }
 
-/* ================= 合言葉対戦（Firebase） =================
+/* ================= ルームマッチ（合言葉対戦・Firebase） =================
    Firestore nebiki_rooms / ドキュメントID=合言葉。
    フィールドは host・guest・state(JSON文字列)・version・updatedAt の5つだけ。
+   流れ：入口（作る／入る）→ ロビー（名前・準備・使うカード確認）
+        → オタカラ選択（両者確定まで伏せて同時公開）→ 対戦（14ターン制・1ターン60秒）
+        → 結果（再戦は両者の同意で開始）。
    ランダムマッチは作らない。CPU戦はFirebaseなしで遊べる。 */
 const FIREBASE_CONFIG={apiKey:"AIzaSyDY71TQNCOEaKTIhnTN6vnzma4s0P2Deog",authDomain:"icedance-pairline.firebaseapp.com",projectId:"icedance-pairline",storageBucket:"icedance-pairline.firebasestorage.app",messagingSenderId:"785761992765",appId:"1:785761992765:web:fd2fbf5e70ba432ff4aa54"};
+const PVP_TURN_SECONDS=60;      /* 1ターンの持ち時間。切れたら自動でターン終了 */
+const PVP_TIMEOUT_GRACE_MS=5000;/* 相手の時間切れをこちらで進めるまでの猶予 */
+const PVP_HEARTBEAT_MS=5000;
+const PVP_STALE_MS=18000;       /* これだけ音沙汰がなければ切断かも、と出す */
 let firebaseDb=null,firebaseUid=null,firebasePromise=null;
+let pvpEntryMode="choice"; /* "choice" | "create" | "join" */
+let pvpCreateCode="";      /* 作る側の合言葉（自動生成） */
+let pvpCardsOpen=false;    /* カード選択の詳細を開いているか */
+let pvpHeartbeatTimer=null,pvpTickTimer=null,pvpPushChain=Promise.resolve();
 async function pvpEnsureFirebase(){
   if(firebaseDb&&firebaseUid)return firebaseDb;
   if(typeof firebase==="undefined"||!firebase.initializeApp)
@@ -2959,16 +3072,20 @@ function pvpSetStatus(msg,isError){
   if(el){el.textContent=msg;el.className="roomStatus"+(isError?" error":"")}
 }
 function pvpPreserveInputs(){
-  const n=$("pvpName"),c=$("pvpCode");
+  const n=$("pvpName"),c=$("pvpCode"),cc=$("pvpCreateCodeInput");
   if(n){playerName=n.value.trim().slice(0,10);const ti=$("playerNameInput");if(ti)ti.value=playerName}
   if(c)pvpInputCode=c.value.trim().toUpperCase();
+  if(cc)pvpCreateCode=cc.value.trim().toUpperCase();
 }
 function pvpValidateInputs(forCreate){
   pvpPreserveInputs();
-  if(!/^[A-Za-z0-9]{4,12}$/.test(pvpInputCode)){
-    pvpSetStatus("合言葉は英数字4〜12文字で入れてください。",true);return false;
+  const code=forCreate?pvpCreateCode:pvpInputCode;
+  if(!/^[A-Za-z0-9]{4,12}$/.test(code)){
+    pvpSetStatus(forCreate?"合言葉は英数字4〜12文字にしてください。「作り直す」で自動生成もできます。"
+                           :"合言葉は英数字4〜12文字で入れてください。相手から聞いた合言葉をそのまま入れてください。",true);
+    return false;
   }
-  pvpInputCode=pvpInputCode.toUpperCase();
+  if(forCreate)pvpCreateCode=pvpCreateCode.toUpperCase();else pvpInputCode=pvpInputCode.toUpperCase();
   if(forCreate&&pvpCardSelection.size===0){
     pvpSetStatus("使うカードが0種では対戦できません。カードを選んでください。",true);return false;
   }
@@ -2983,14 +3100,95 @@ function pvpErrorText(e){
     return `接続できませんでした（${code}）。通信環境を確認してください。CPU戦はそのまま遊べます。`;
   return `接続できませんでした。${code?code+"：":""}${msg}${msg.includes("CPU戦")?"":" CPU戦はそのまま遊べます。"}`;
 }
+function pvpGenerateCode(){
+  const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; /* 紛らわしい文字は除く */
+  let code="";
+  for(let i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  return code;
+}
+/* 使うカードのプリセット。詳細設定を開かなくても入口で決められる */
+const PVP_PRESETS=[
+ {key:"all",label:"全部",ids:null},
+ {key:"basic",label:"はじめの5種",ids:["discount","seed","tsuriage","scratch","field_labor"]},
+ {key:"discount",label:"割引バトル",ids:["discount","matomegai","sale","coupon","seed","tsuriage","neageyokoku","hoken","field_shotengai","field_neage"]},
+ {key:"gamble",label:"ギャンブル大会",ids:["scratch","keiba","pachinko","casino","takarakuji","torikaesu","field_gamble","seed","discount","tsuriage","hoken"]},
+];
+function pvpPresetIds(key){
+  const pr=PVP_PRESETS.find(x=>x.key===key);
+  return pr?(pr.ids||Object.keys(CARDS)).filter(id=>CARDS[id]):Object.keys(CARDS);
+}
+function pvpMatchingPreset(ids){
+  const set=new Set(ids);
+  for(const pr of PVP_PRESETS){
+    const pids=pvpPresetIds(pr.key);
+    if(pids.length===set.size&&pids.every(id=>set.has(id)))return pr;
+  }
+  return null;
+}
+function pvpCardSummaryHTML(ids,compact){
+  const total=Object.keys(CARDS).length;
+  const pr=pvpMatchingPreset(ids);
+  const head=`<b>使うカード ${ids.length} / ${total}種</b>${pr?`（${pr.label}）`:"（カスタム）"}`;
+  if(compact)return `<div class="cardSummary">${head}<br>中身はロビーで相手と一緒に確認できる。変えたい時は詳細設定から。</div>`;
+  const names=ids.filter(id=>CARDS[id]).map(id=>CARDS[id].name).join("・");
+  return `<div class="cardSummary">${head}<br>${escHtml(names||"なし")}</div>`;
+}
+function pvpPresetRowHTML(){
+  const cur=pvpMatchingPreset([...pvpCardSelection]);
+  return `<div class="presetRow" role="group" aria-label="使うカードのプリセット">`
+    +PVP_PRESETS.map(pr=>`<button type="button" class="${cur&&cur.key===pr.key?"on":""}"
+      aria-pressed="${cur&&cur.key===pr.key}" onclick="setPvpPreset('${pr.key}')">${pr.label}（${pvpPresetIds(pr.key).length}種）</button>`).join("")
+    +`</div>`;
+}
+function pvpCardTilesHTML(){
+  return unlockedCards(4).map(id=>{
+    const c=CARDS[id],on=pvpCardSelection.has(id);
+    return `<button type="button" class="cardTile pvpTile ${cardClass(id)}${on?" on":" off"}"
+      aria-pressed="${on}" onclick="togglePvpCard('${id}')"
+      aria-label="${c.name}を${on?"使わない":"使う"}。購入${fmt(c.buy)}円、使用${fmt(c.use)}円">
+      <span class="pvpState">${on?"使う":"使わない"}</span>
+      <span class="kind">${c.kindLabel}</span>${c.rarity?`<br><span class="rarity">${c.rarity.split(" ")[0]}</span>`:""}
+      <div class="art">${cardArt(id)}</div>
+      <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
+      <div class="ccosts">購入 <b>${fmt(c.buy)}円</b><br>使用 <b>${fmt(c.use)}円</b></div>
+    </button>`;
+  }).join("");
+}
+function pvpInviteText(code){
+  return `『値引き王カード』ルームマッチ\n合言葉「${code}」\n開いて「ルームマッチ」→「部屋に入る」から合言葉を入れてね。\n${MAX_TURN}ターン制・1ターン${PVP_TURN_SECONDS}秒・スマホ対応・無料`;
+}
+async function pvpCopyText(text,okMsg){
+  try{await navigator.clipboard.writeText(text);showToastHtml(escHtml(okMsg));return}
+  catch(e){}
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");ta.remove();
+    showToastHtml(escHtml(okMsg));
+  }catch(e){showToastHtml("コピーできなかった。合言葉をそのまま伝えてください。")}
+}
+function pvpCopyInvite(code){pvpCopyText(pvpInviteText(code||(PVP?PVP.code:pvpCreateCode)),"招待文をコピーした。相手に送ってね。")}
+function pvpCopyCode(code){pvpCopyText(code||(PVP?PVP.code:pvpCreateCode),"合言葉をコピーした。")}
+window.pvpCopyInvite=pvpCopyInvite;
+window.pvpCopyCode=pvpCopyCode;
+function pvpPhaseLabel(){
+  if(!PVP||!PVP.state)return "参加中";
+  return {lobby:"ロビー",pick:"オタカラ選択中",playing:"対戦中",over:"結果",left:"終了"}[PVP.state.phase]||"参加中";
+}
 function pvpNewRoomState(hostName,guestName){
-  return{v:1,phase:"pick",cards:[...pvpCardSelection].filter(id=>CARDS[id]),
+  return{v:2,phase:"lobby",cards:[...pvpCardSelection].filter(id=>CARDS[id]),
     names:{host:hostName,guest:guestName},treasures:{host:null,guest:null},
-    ready:{host:false,guest:false},game:null,leftBy:null};
+    ready:{host:false,guest:false},lobbyReady:{host:false,guest:false},
+    rematch:{host:false,guest:false},presence:{host:Date.now(),guest:0},
+    game:null,leftBy:null};
 }
 function pvpResetLocal(){
   if(PVP&&PVP.unsub){try{PVP.unsub()}catch(e){}}
+  if(pvpHeartbeatTimer){clearInterval(pvpHeartbeatTimer);pvpHeartbeatTimer=null}
+  if(pvpTickTimer){clearInterval(pvpTickTimer);pvpTickTimer=null}
   PVP=null;G=null;busy=false;logs=[];
+  const wb=$("waitBanner");if(wb)wb.classList.remove("on");
 }
 async function pvpCreateRoom(){
   if(PVP){pvpSetStatus(`合言葉「${PVP.code}」の部屋に参加中です。先に部屋を出てください。`,true);return}
@@ -2998,7 +3196,7 @@ async function pvpCreateRoom(){
   pvpSetStatus("部屋を作っています…");
   try{
     await pvpEnsureFirebase();
-    const code=pvpInputCode,ref=firebaseDb.collection("nebiki_rooms").doc(code);
+    const code=pvpCreateCode,ref=firebaseDb.collection("nebiki_rooms").doc(code);
     const myDisplayName=playerName||"ホスト";
     let result=null;
     await firebaseDb.runTransaction(async tx=>{
@@ -3006,14 +3204,14 @@ async function pvpCreateRoom(){
       if(snap.exists){
         const d=snap.data();
         if(d.host!==firebaseUid)
-          throw new Error("その合言葉の部屋は既にあります。別の合言葉にするか、「部屋に入る」を押してください。");
+          throw new Error("その合言葉の部屋は既にあります。「作り直す」で別の合言葉にするか、「部屋に入る」から入ってください。");
         const st=JSON.parse(d.state);
         if(st.phase==="left"){
-          st.phase="pick";st.treasures={host:null,guest:null};st.ready={host:false,guest:false};
-          st.game=null;st.leftBy=null;st.names.host=myDisplayName;st.cards=[...pvpCardSelection].filter(id=>CARDS[id]);
-          const data={host:firebaseUid,guest:d.guest||"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
+          const fresh=pvpNewRoomState(myDisplayName,(st.names&&st.names.guest)||"");
+          fresh.presence.guest=(st.presence&&st.presence.guest)||0;
+          const data={host:firebaseUid,guest:d.guest||"",state:JSON.stringify(fresh),version:(d.version||0)+1,updatedAt:Date.now()};
           tx.set(ref,data);result=data;
-        }else result=d;
+        }else result=d; /* 自分の部屋が残っていたら、そのまま戻る */
         return;
       }
       const state=pvpNewRoomState(myDisplayName,"");
@@ -3037,19 +3235,27 @@ async function pvpJoinRoom(){
     let result=null;
     await firebaseDb.runTransaction(async tx=>{
       const snap=await tx.get(ref);
-      if(!snap.exists)throw new Error("その合言葉の部屋が見つかりません。合言葉を確認するか、先に「部屋を作る」を押してください。");
+      if(!snap.exists)throw new Error("その合言葉の部屋が見つかりません。合言葉を確認してください。作る側が先に「部屋を作る」を押す必要があります。");
       const d=snap.data(),st=JSON.parse(d.state);
-      if(st.phase==="left")throw new Error("その部屋の対戦は終了しています。別の合言葉で部屋を作ってください。");
+      if(st.phase==="left")throw new Error("その部屋は終了しています。作る側に新しい合言葉で部屋を作ってもらってください。");
       if(d.host===firebaseUid||d.guest===firebaseUid){result=d;return}
-      if(d.guest)throw new Error("その部屋は満員です。別の合言葉を使ってください。");
-      st.names.guest=myDisplayName;
+      if(d.guest)throw new Error("その部屋は満員です（2人まで）。別の合言葉を使ってください。");
+      if(st.phase==="playing"||st.phase==="over")
+        throw new Error("その部屋は対戦中です。終わるまで待つか、別の合言葉を使ってください。");
+      st.names=st.names||{host:"",guest:""};st.names.guest=myDisplayName;
+      st.presence=st.presence||{host:0,guest:0};st.presence.guest=Date.now();
+      st.lobbyReady=st.lobbyReady||{host:false,guest:false};st.lobbyReady.guest=false;
+      if(st.phase==="pick"){ /* ゲストが抜けた後の部屋ならロビーからやり直す */
+        st.phase="lobby";st.treasures={host:null,guest:null};st.ready={host:false,guest:false};
+        st.lobbyReady={host:false,guest:false};
+      }
       const data={host:d.host,guest:firebaseUid,state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
       tx.set(ref,data);result=data;
     });
     if(result.host!==firebaseUid){playerName=myDisplayName;$("playerNameInput").value=playerName}
     pvpEnterRoom(code,result);
   }catch(e){
-    pvpSetStatus(e.message&&/(見つかりません|満員|終了しています)/.test(e.message)?e.message:pvpErrorText(e),true);
+    pvpSetStatus(e.message&&/(見つかりません|満員|終了しています|対戦中)/.test(e.message)?e.message:pvpErrorText(e),true);
   }
 }
 function pvpEnterRoom(code,data){
@@ -3058,6 +3264,7 @@ function pvpEnterRoom(code,data){
     hostUid:data.host,guestUid:data.guest||"",version:0,state:null,myName:"",oppName:"",
     seenFxSeq:0,seenLogSeq:-1,shownResultVersion:-1,applyingRemote:false,
     processingTurnStart:false,processedTurnStartSeq:-1,unsub:null,
+    resultDisplayed:false,endingTurn:false,forcingTimeout:false,timeoutKey:null,forcedKey:null,
     docRef:firebaseDb.collection("nebiki_rooms").doc(code)};
   prevPrices={player:null,enemy:null};priceFx={player:null,enemy:null};
   closeModal();
@@ -3069,27 +3276,93 @@ function pvpEnterRoom(code,data){
   },err=>{
     const msg=pvpErrorText(err);pvpStatus=msg;pvpStatusError=true;showToastHtml(escHtml(msg));
   });
+  pvpHeartbeat();
+  pvpHeartbeatTimer=setInterval(pvpHeartbeat,PVP_HEARTBEAT_MS);
+  pvpTickTimer=setInterval(pvpTick,250);
   updateTitle();
+}
+/* 接続確認：presenceだけを書き、versionは進めない。
+   対戦の書き込みと競合しても、相手の行動を消さないための形 */
+async function pvpHeartbeat(){
+  if(!PVP||!PVP.docRef||!firebaseDb)return;
+  const role=PVP.role,ref=PVP.docRef;
+  try{
+    await firebaseDb.runTransaction(async tx=>{
+      const snap=await tx.get(ref);if(!snap.exists)return;
+      const d=snap.data(),st=JSON.parse(d.state);
+      if(st.phase==="left")return;
+      st.presence=st.presence||{host:0,guest:0};
+      st.presence[role]=Date.now();
+      tx.set(ref,{host:d.host,guest:d.guest||"",state:JSON.stringify(st),
+        version:d.version||0,updatedAt:Date.now()});
+    });
+  }catch(e){/* 次の周期で再試行する */}
+}
+function pvpOppPresence(){
+  if(!PVP||!PVP.state)return{kind:"waiting",label:"参加待ち"};
+  const opp=pvpOppRole();
+  const joined=opp==="host"?!!PVP.hostUid:!!PVP.guestUid;
+  if(!joined||!PVP.oppName)return{kind:"waiting",label:"参加待ち"};
+  const ts=(PVP.state.presence&&PVP.state.presence[opp])||0;
+  if(!ts)return{kind:"unknown",label:"接続状態は不明"};
+  if(Date.now()-ts>PVP_STALE_MS)return{kind:"stale",label:"接続が切れているかも"};
+  return{kind:"on",label:"接続中"};
+}
+function pvpPresenceHTML(role){
+  const isMe=PVP&&role===PVP.role;
+  const joined=role==="host"?!!(PVP&&PVP.hostUid):!!(PVP&&PVP.guestUid);
+  if(!joined)return`<span class="presenceDot" data-presence="${role}">参加待ち</span>`;
+  if(isMe)return`<span class="presenceDot on" data-presence="${role}">接続中（自分）</span>`;
+  const pr=pvpOppPresence();
+  return`<span class="presenceDot${pr.kind==="on"?" on":pr.kind==="stale"?" stale":""}" data-presence="${role}">${pr.label}</span>`;
+}
+function pvpUpdatePresenceUI(){
+  if(!PVP)return;
+  document.querySelectorAll("[data-presence]").forEach(el=>{
+    const role=el.getAttribute("data-presence");
+    if(role===PVP.role)return;
+    const pr=pvpOppPresence();
+    el.className="presenceDot"+(pr.kind==="on"?" on":pr.kind==="stale"?" stale":"");
+    el.textContent=pr.label;
+  });
+  const clearBtn=$("pvpClearGuestBtn");
+  if(clearBtn)clearBtn.style.display=
+    (PVP.role==="host"&&PVP.guestUid&&pvpOppPresence().kind==="stale")?"":"none";
+  if(G&&PVP.state&&PVP.state.phase==="playing")pvpUpdateWaitBanner();
 }
 function pvpApplyData(data,force){
   if(!PVP||!data)return;
   const version=data.version||0;
   if(version<PVP.version)return; /* 古いstateで対戦を巻き戻さない */
-  if(!force&&version<=PVP.version)return;
-  PVP.version=version;PVP.hostUid=data.host;PVP.guestUid=data.guest||"";
-  if(data.host===PVP.uid)PVP.role="host";
-  else if(data.guest===PVP.uid)PVP.role="guest";
   let state;
   try{state=JSON.parse(data.state)}catch(e){return}
   pvpSanitizeState(state);
+  if(!force&&version===PVP.version){
+    /* versionが同じ更新は接続確認だけ。中身は取り替えず、表示だけ更新する */
+    if(PVP.state)PVP.state.presence=state.presence;
+    pvpUpdatePresenceUI();
+    return;
+  }
+  const prevPhase=PVP.state?PVP.state.phase:null;
+  const prevTurnOwner=(PVP.state&&PVP.state.game)?PVP.state.game.turnOwner:null;
+  PVP.version=version;PVP.hostUid=data.host;PVP.guestUid=data.guest||"";
+  if(data.host===PVP.uid)PVP.role="host";
+  else if(data.guest===PVP.uid)PVP.role="guest";
   PVP.state=state;
   PVP.myName=state.names[PVP.role]||myName();
   PVP.oppName=state.names[pvpOppRole()]||"";
   if(PVP.myName)playerName=PVP.myName;
   pvpCardSelection=new Set((state.cards||[]).filter(id=>CARDS[id]));
   updateTitle();
+  if(state.phase==="lobby"){
+    G=null;busy=false;PVP.resultDisplayed=false;
+    pvpRenderLobby();
+    if(state.lobbyReady.host&&state.lobbyReady.guest&&PVP.guestUid&&PVP.role==="host")
+      pvpAdvanceLobby();
+    return;
+  }
   if(state.phase==="pick"){
-    G=null;busy=false;
+    G=null;busy=false;PVP.resultDisplayed=false;
     pvpRenderPick();
     if(state.ready.host&&state.ready.guest&&PVP.role==="host")pvpStartGame();
     return;
@@ -3109,7 +3382,7 @@ function pvpApplyData(data,force){
     if(newLogs.length){
       const last=newLogs[newLogs.length-1];
       PVP.seenLogSeq=Math.max(PVP.seenLogSeq,...newLogs.map(l=>l.seq));
-      if(last.actor!==PVP.role)showToastHtml(last.html);
+      if(last.actor!==PVP.role&&state.phase==="playing")showToastHtml(last.html);
     }
     if(g.lastFx&&g.lastFx.seq>PVP.seenFxSeq){
       PVP.seenFxSeq=g.lastFx.seq;
@@ -3120,7 +3393,25 @@ function pvpApplyData(data,force){
         setFxActor(null);PVP.applyingRemote=false;
       }
     }
+    if(state.phase==="over"&&PVP.resultDisplayed){
+      /* 結果画面にいる間は、再戦の同意状態だけ更新する（対戦画面へ引き戻さない） */
+      pvpUpdateRematchUI();
+      return;
+    }
     show("gameScreen");render();
+    if(state.phase==="playing"&&(prevPhase==="pick"||prevPhase==="lobby")){
+      /* 伏せていたオタカラは、対戦開始と同時に両者へ公開される */
+      setFxActor(null);
+      bigFx("オタカラ決定！！",
+        `${PVP.myName}「${G.playerItem.name}」\n${PVP.oppName}「${G.enemyItem.name}」`,"decide");
+      showToastHtml(`<b>オタカラ公開。</b>${escHtml(PVP.myName)}は「${G.playerItem.name}」、${escHtml(PVP.oppName||"相手")}は「${G.enemyItem.name}」。`
+        +(g.first===PVP.role?"<b>先攻はあなた。</b>":"<b>先攻は相手。</b>あなたは後攻ボーナスでお金+800円。"));
+      if(g.first===PVP.role){sfx.coin();if(navigator.vibrate)navigator.vibrate(60)}
+    }else if(state.phase==="playing"&&prevTurnOwner&&prevTurnOwner!==PVP.role
+             &&g.turnOwner===PVP.role&&g.turnStartFor!==PVP.role){
+      showToastHtml(`<b>あなたの番。</b>${MAX_TURN}ターン制｜いま${g.turn}ターン目。持ち時間は${PVP_TURN_SECONDS}秒。`);
+      sfx.coin();if(navigator.vibrate)navigator.vibrate(60);
+    }
     if(state.phase==="over"){
       if(PVP.shownResultVersion!==version){
         PVP.shownResultVersion=version;
@@ -3136,15 +3427,28 @@ function pvpApplyData(data,force){
 function pvpSanitizeState(state){
   if(!state||typeof state!=="object")return;
   state.names=state.names||{host:"",guest:""};
+  state.treasures=state.treasures||{host:null,guest:null};
+  state.ready=state.ready||{host:false,guest:false};
+  state.lobbyReady=state.lobbyReady||{host:false,guest:false};
+  state.rematch=state.rematch||{host:false,guest:false};
+  state.presence=state.presence||{host:0,guest:0};
+  state.cards=Array.isArray(state.cards)?state.cards.filter(id=>CARDS[id]):Object.keys(CARDS);
   for(const role of["host","guest"]){
     state.names[role]=String(state.names[role]||"").slice(0,20);
-    if(state.treasures&&state.treasures[role]&&!TREASURES[state.treasures[role]])state.treasures[role]=null;
+    if(state.treasures[role]&&!TREASURES[state.treasures[role]])state.treasures[role]=null;
+    state.ready[role]=!!state.ready[role];
+    state.lobbyReady[role]=!!state.lobbyReady[role];
+    state.rematch[role]=!!state.rematch[role];
+    state.presence[role]=Number.isFinite(state.presence[role])?state.presence[role]:0;
   }
   const g=state.game;
   if(!g)return;
   const num=(v,d)=>Number.isFinite(v)?v:d;
   g.turn=Math.max(1,Math.min(MAX_TURN+1,num(g.turn,1)));
   g.actions=Math.max(0,Math.min(3,num(g.actions,3)));
+  if(!["host","guest"].includes(g.turnOwner))g.turnOwner="host";
+  if(!["host","guest"].includes(g.first))g.first=g.turnOwner;
+  g.turnDeadline=Number.isFinite(g.turnDeadline)&&g.turnDeadline>0?g.turnDeadline:null;
   g.logs=Array.isArray(g.logs)?g.logs.slice(-90).map(l=>({
     turn:num(l&&l.turn,1),actor:["host","guest","event"].includes(l&&l.actor)?l.actor:"event",
     html:sanitizeLogHtml(l&&l.html||""),seq:num(l&&l.seq,0)})):[];
@@ -3194,48 +3498,229 @@ function pvpSyncLocalToState(){
   g.shops[role]=G.shop;g.rerollFree[role]=G.rerollFreeUsed;
   g.logs=logs;
 }
+/* 書き込みは直列化し、相手の新しい書き込み（時間切れ処理・退出など）を
+   古い自分の状態で上書きしない。競合したら相手の状態を取り直す */
 function pvpPush(){
   if(!PVP||!PVP.docRef)return Promise.resolve();
   pvpSyncLocalToState();
   PVP.version=(PVP.version||0)+1;
-  const data={host:PVP.hostUid,guest:PVP.guestUid||"",
+  const snapshot={code:PVP.code,ref:PVP.docRef,host:PVP.hostUid,guest:PVP.guestUid||"",
     state:JSON.stringify(PVP.state,(k,v)=>k.startsWith("_")?undefined:v),
-    version:PVP.version,updatedAt:Date.now()};
-  return PVP.docRef.set(data).catch(e=>{showToastHtml(escHtml(pvpErrorText(e)))});
+    version:PVP.version,baseVersion:PVP.version-1};
+  pvpPushChain=pvpPushChain.then(async()=>{
+    let aborted=false;
+    try{
+      await firebaseDb.runTransaction(async tx=>{
+        const snap=await tx.get(snapshot.ref);
+        if(!snap.exists){aborted=true;return}
+        const d=snap.data();
+        if((d.version||0)>snapshot.baseVersion){aborted=true;return}
+        tx.set(snapshot.ref,{host:snapshot.host,guest:snapshot.guest,state:snapshot.state,
+          version:snapshot.version,updatedAt:Date.now()});
+      });
+    }catch(e){showToastHtml(escHtml(pvpErrorText(e)));return}
+    if(aborted&&PVP&&PVP.code===snapshot.code){
+      try{
+        const snap=await snapshot.ref.get();
+        if(snap.exists&&PVP&&PVP.code===snapshot.code)pvpApplyData(snap.data(),true);
+      }catch(e){}
+    }
+  });
+  return pvpPushChain;
 }
+/* ---------- ロビー ---------- */
+function pvpSlotHTML(role){
+  const state=PVP.state;
+  const name=state.names[role];
+  const joined=role==="host"?!!PVP.hostUid:!!PVP.guestUid;
+  const ready=!!state.lobbyReady[role];
+  return `<div class="slot${role===PVP.role?" me":""}${joined&&name?"":" empty"}">
+    <div class="slotRole">${role==="host"?"ホスト（部屋を作った人）":"ゲスト（後から入る人）"}${role===PVP.role?"｜自分":""}</div>
+    <div class="slotName">${joined&&name?escHtml(name):"参加待ち…"}</div>
+    <div class="slotState">${pvpPresenceHTML(role)}
+      <span class="readyBadge${ready?" on":""}">${ready?"準備OK":"準備中"}</span></div>
+  </div>`;
+}
+function pvpRenderLobby(){
+  if(!PVP||!PVP.state)return;
+  const lobbyScroll=$("lobbyScreen").classList.contains("on")?$("lobbyScreen").scrollTop:0;
+  const state=PVP.state,role=PVP.role;
+  const myReady=!!state.lobbyReady[role];
+  const oppReady=!!state.lobbyReady[pvpOppRole()];
+  const guestIn=!!PVP.guestUid&&!!PVP.oppName||role==="guest";
+  $("lobbySub").innerHTML=`合言葉「${escHtml(PVP.code)}」｜あなたは${role==="host"?"ホスト":"ゲスト"}<br>`
+    +(!guestIn?"招待文を送って、相手の参加を待とう。"
+      :myReady&&oppReady?"両者準備OK。オタカラ選択へ進みます。"
+      :myReady?"準備OK。相手の準備を待っています…"
+      :oppReady?"相手は準備OK。内容を確認して「準備OK」を押そう。"
+      :"名前と使うカードを確認して、「準備OK」を押そう。");
+  const cards=state.cards||[];
+  const hostEdit=role==="host";
+  $("lobbyBody").innerHTML=`
+    <div class="codeBox"><span class="codeLabel">合言葉</span>
+      <span class="codeText">${escHtml(PVP.code)}</span>
+      <span class="codeBtns">
+        <button type="button" onclick="pvpCopyInvite()">招待文をコピー</button>
+        <button type="button" onclick="pvpCopyCode()">合言葉だけコピー</button>
+      </span></div>
+    <div class="ruleChips">
+      <span class="chip">${MAX_TURN}ターン制</span>
+      <span class="chip">1ターン${PVP_TURN_SECONDS}秒</span>
+      <span class="chip">オタカラは同時公開</span>
+      <span class="chip">使うカード ${cards.length}種</span>
+    </div>
+    <div class="lobbyCard"><h3>参加者</h3>
+      <div class="slotRow">${pvpSlotHTML("host")}${pvpSlotHTML("guest")}</div>
+      <div class="lobbyNote">両者が「準備OK」になると、オタカラ選択へ進む。オタカラは両者が確定するまで伏せられ、対戦開始と同時に公開される。</div>
+    </div>
+    <div class="lobbyCard"><h3>使うカード${hostEdit?"（ホストが決める）":"（ホストの設定）"}</h3>
+      ${pvpCardSummaryHTML(cards)}
+      ${hostEdit?`${pvpPresetRowHTML()}
+        <button type="button" class="detailToggle" aria-expanded="${pvpCardsOpen}"
+          onclick="togglePvpCardsOpen()">${pvpCardsOpen?"詳細設定を閉じる":"詳細設定：カードを1枚ずつ選ぶ"}</button>
+        ${pvpCardsOpen?`<div class="btnRow pvpBulk">
+            <button type="button" class="btn teal" onclick="setPvpCards(true)">全部使う</button>
+            <button type="button" class="btn grey" onclick="setPvpCards(false)">全部外す</button>
+          </div><div class="cardGrid">${pvpCardTilesHTML()}</div>`:""}
+        <div class="lobbyNote">カードを変えると、両者の準備OKは一度取り消される。確認し直してから準備OKを押そう。</div>`
+      :`<div class="lobbyNote">使うカードはホストが決める。気になるカードがあれば、準備OKの前にホストへ伝えよう。</div>`}
+    </div>
+    <div class="lobbyBtns">
+      <button type="button" class="btn ${myReady?"grey":""}" onclick="pvpToggleLobbyReady()">
+        ${myReady?"準備を取り消す":"準備OK"}</button>
+      <button type="button" class="btn grey" id="pvpClearGuestBtn" style="display:none"
+        onclick="pvpClearGuest()">相手の枠を空ける（切断している場合）</button>
+      <button type="button" class="btn ghost" onclick="pvpConfirmLeave()">部屋を出る</button>
+    </div>`;
+  show("lobbyScreen");
+  $("lobbyScreen").scrollTop=lobbyScroll;
+  pvpUpdatePresenceUI();
+}
+async function pvpToggleLobbyReady(){
+  if(!PVP||!PVP.state||PVP.state.phase!=="lobby")return;
+  const role=PVP.role,ref=PVP.docRef;
+  try{
+    let out=null;
+    await firebaseDb.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      if(!snap.exists)throw new Error("部屋が見つかりません。");
+      const d=snap.data(),st=JSON.parse(d.state);
+      if(st.phase!=="lobby")throw new Error("既に次の画面へ進んでいます。");
+      st.lobbyReady=st.lobbyReady||{host:false,guest:false};
+      st.lobbyReady[role]=!st.lobbyReady[role];
+      if(st.lobbyReady.host&&st.lobbyReady.guest&&d.guest){
+        st.phase="pick";st.treasures={host:null,guest:null};st.ready={host:false,guest:false};
+      }
+      out={host:d.host,guest:d.guest||"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
+      tx.set(ref,out);
+    });
+    pvpApplyData(out,true);
+  }catch(e){showToastHtml(escHtml(pvpErrorText(e)))}
+}
+async function pvpAdvanceLobby(){
+  /* 両者準備OKなのにロビーのまま残っていた場合の保険（通常は準備OKの書き込みで進む） */
+  if(!PVP||PVP.role!=="host")return;
+  const ref=PVP.docRef;
+  try{
+    let out=null;
+    await firebaseDb.runTransaction(async tx=>{
+      const snap=await tx.get(ref);if(!snap.exists)return;
+      const d=snap.data(),st=JSON.parse(d.state);
+      if(st.phase!=="lobby"||!d.guest||!(st.lobbyReady&&st.lobbyReady.host&&st.lobbyReady.guest))return;
+      st.phase="pick";st.treasures={host:null,guest:null};st.ready={host:false,guest:false};
+      out={host:d.host,guest:d.guest||"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
+      tx.set(ref,out);
+    });
+    if(out)pvpApplyData(out,true);
+  }catch(e){}
+}
+async function pvpUpdateLobbyCards(ids){
+  if(!PVP||PVP.role!=="host"||!PVP.state||PVP.state.phase!=="lobby")return;
+  if(!ids.length){showToastHtml("使うカードが0種では対戦できません。");return}
+  const ref=PVP.docRef;
+  try{
+    let out=null;
+    await firebaseDb.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      if(!snap.exists)throw new Error("部屋が見つかりません。");
+      const d=snap.data(),st=JSON.parse(d.state);
+      if(st.phase!=="lobby")throw new Error("対戦が始まっているので、カードは変えられません。");
+      st.cards=ids.filter(id=>CARDS[id]);
+      st.lobbyReady={host:false,guest:false}; /* 変えたら確認し直し */
+      out={host:d.host,guest:d.guest||"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
+      tx.set(ref,out);
+    });
+    pvpApplyData(out,true);
+  }catch(e){showToastHtml(escHtml(pvpErrorText(e)))}
+}
+async function pvpClearGuest(){
+  if(!PVP||PVP.role!=="host")return;
+  const ref=PVP.docRef;
+  try{
+    let out=null;
+    await firebaseDb.runTransaction(async tx=>{
+      const snap=await tx.get(ref);if(!snap.exists)return;
+      const d=snap.data(),st=JSON.parse(d.state);
+      const ts=(st.presence&&st.presence.guest)||0;
+      if(!d.guest||Date.now()-ts<=PVP_STALE_MS)return; /* 接続中なら空けない */
+      st.phase="lobby";st.names.guest="";st.treasures={host:null,guest:null};
+      st.ready={host:false,guest:false};st.lobbyReady={host:false,guest:false};
+      st.rematch={host:false,guest:false};st.game=null;st.leftBy=null;
+      out={host:d.host,guest:"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
+      tx.set(ref,out);
+    });
+    if(out){pvpApplyData(out,true);showToastHtml("相手の枠を空けた。招待文を送り直そう。")}
+    else showToastHtml("相手はまだ接続しているようなので、枠は空けなかった。");
+  }catch(e){showToastHtml(escHtml(pvpErrorText(e)))}
+}
+window.pvpToggleLobbyReady=pvpToggleLobbyReady;
+window.pvpClearGuest=pvpClearGuest;
+/* ---------- オタカラ選択（伏せて同時公開） ---------- */
 function pvpRenderPick(){
   if(!PVP||!PVP.state)return;
+  const pickScroll=$("treasureScreen").classList.contains("on")?$("treasureScreen").scrollTop:0;
   const state=PVP.state,role=PVP.role,opp=pvpOppRole();
-  const oppTreasure=state.treasures[opp]?TREASURES[state.treasures[opp]]:null;
   const myTreasure=state.treasures[role];
+  const myReady=!!state.ready[role],oppReady=!!state.ready[opp];
   $("pickBackBtn").textContent="部屋を出る";
+  const title=document.querySelector("#treasureScreen .pickTitle");
+  if(title)title.textContent="自分のオタカラを選べ";
   const sub=document.querySelector("#treasureScreen .pickSub");
-  if(sub)sub.innerHTML=`合言葉「${escHtml(PVP.code)}」｜あなたは${role==="host"?"ホスト":"ゲスト"}。<br>自分のオタカラを選ぶと準備完了。`;
+  if(sub)sub.innerHTML=`合言葉「${escHtml(PVP.code)}」｜あなたは${role==="host"?"ホスト":"ゲスト"}｜${MAX_TURN}ターン制<br>`
+    +`相手のオタカラは伏せている。両者が確定したら、同時公開で対戦開始。`;
   $("enemyPickInfo").innerHTML=PVP.oppName
-    ?`<div class="eicon">${oppTreasure?itemSVG(oppTreasure.type):""}</div>
+    ?`<div class="eicon" aria-hidden="true" style="font-size:44px;font-weight:900;text-align:center;color:#ffe27a;line-height:1.2">？</div>
       <div style="min-width:0"><b>相手：${escHtml(PVP.oppName)}</b>
-      <span class="eline">${oppTreasure?`相手のオタカラ「${oppTreasure.name}」`:"相手はオタカラ選択中"}</span>
-      ${oppTreasure?`<span class="eline">${oppTreasure.enemyLine}</span>
-      <span class="eline">出やすいカード：${oppTreasure.favoredShort}</span>`:""}
-      <span class="eline">${state.ready[opp]?"相手は準備完了":"相手の準備待ち"}</span></div>`
+      <span class="eline">相手のオタカラ：？？？（伏せている）</span>
+      <span class="eline">${oppReady?"相手は選択済み。あなたの確定を待っています":"相手は選択中…"}</span>
+      <span class="eline">${pvpPresenceHTML(opp)}</span></div>`
     :`<div style="min-width:0"><b>相手待ち…</b>
       <span class="eline">合言葉「${escHtml(PVP.code)}」を相手に伝えて、「部屋に入る」を押してもらってください。</span></div>`;
+  const summary=$("pickSummary");
+  if(summary){
+    summary.style.display="";
+    summary.innerHTML=`${escHtml(PVP.myName||myName())}（自分）：${myReady?`「${TREASURES[myTreasure].name}」で確定済み`:"未確定"}`
+      +`｜${escHtml(PVP.oppName||"相手")}：${oppReady?"確定済み（内容は伏せている）":"選択中"}<br>`
+      +`使うカード ${(state.cards||[]).length}種｜${MAX_TURN}ターン制｜1ターン${PVP_TURN_SECONDS}秒`
+      +`<span class="codeBtns"><button type="button" onclick="pvpCopyInvite()">招待文をコピー</button></span>`;
+  }
   const label=document.querySelector("#treasureScreen .pickSectionLabel");
-  if(label)label.textContent=state.ready[role]
-    ?`準備完了。${PVP.oppName?`${PVP.oppName}の準備を待っています…`:"相手の参加を待っています…"}`
+  if(label)label.textContent=myReady
+    ?`確定済み。${oppReady?"まもなく同時公開…":`${PVP.oppName||"相手"}の確定を待っています…（選び直しもできる）`}`
     :"自分のオタカラ（3つから1つ選ぶ）";
   $("pickList").innerHTML=TREASURE_IDS.map(id=>{
     const t=TREASURES[id];
     return `<button type="button" class="pickCard${id===myTreasure?" last":""}"
-      onclick="chooseTreasure('${id}')" aria-label="自分のオタカラに「${t.name}」を選んで準備完了。${t.line}。出やすいカードは${t.favoredShort}。">
+      onclick="chooseTreasure('${id}')" aria-label="自分のオタカラに「${t.name}」を選んで確定。${t.line}。出やすいカードは${t.favoredShort}。相手には伏せられる。">
       <span class="picon">${itemSVG(t.type)}</span>
-      <span class="pmeta"><span class="pname">${t.name}${id===myTreasure?"<small>選択中</small>":""}</span>
+      <span class="pmeta"><span class="pname">${t.name}${id===myTreasure?"<small>確定済み</small>":""}</span>
       <span class="pline" style="display:block">${t.line}</span>
       <span class="pfav" style="display:block">出やすいカード：${t.favoredShort}</span></span>
       <span class="pgo" aria-hidden="true">›</span>
     </button>`;
   }).join("");
   show("treasureScreen");
+  $("treasureScreen").scrollTop=pickScroll;
 }
 async function pvpChooseTreasure(id){
   if(!PVP||!PVP.state||PVP.state.phase!=="pick")return;
@@ -3274,16 +3759,22 @@ function pvpStartGame(){
   const shops={host:[drawCard(pool,fighters.host),drawCard(pool,fighters.host),drawCard(pool,fighters.host)],
                guest:[drawCard(pool,fighters.guest),drawCard(pool,fighters.guest),drawCard(pool,fighters.guest)]};
   state.game={turn:1,actions:3,turnOwner:first,first,over:false,winner:null,draw:false,paid:0,
-    turnStartFor:null,turnStartSeq:0,fighters,shops,rerollFree:{host:true,guest:true},
+    turnStartFor:null,turnStartSeq:0,turnDeadline:Date.now()+PVP_TURN_SECONDS*1000,
+    fighters,shops,rerollFree:{host:true,guest:true},
     logs:[],lastFx:null,fxSeq:0,logSeq:0};
   state.phase="playing";
+  state.rematch={host:false,guest:false};
+  PVP.resultDisplayed=false;PVP.shownResultVersion=-1;
+  PVP.seenFxSeq=0;PVP.seenLogSeq=-1;PVP.processedTurnStartSeq=-1;
+  PVP.timeoutKey=null;PVP.forcedKey=null;
   prevPrices={player:null,enemy:null};priceFx={player:null,enemy:null};
   pvpBuildLocalG();
   show("gameScreen");
   setFxActor(null);
   bigFx("オタカラ決定！！",
     `${PVP.myName}「${G.playerItem.name}」\n${PVP.oppName}「${G.enemyItem.name}」`,"decide");
-  toast(`<b>オタカラ決定。</b>あなたは「${G.playerItem.name}」（${G.playerItem.line}）。相手は「${G.enemyItem.name}」（${G.enemyItem.enemyLine}）。<br>`
+  toast(`<b>オタカラ公開。</b>あなたは「${G.playerItem.name}」（${G.playerItem.line}）。相手は「${G.enemyItem.name}」（${G.enemyItem.enemyLine}）。<br>`
+    +`<b>${MAX_TURN}ターン制。</b>1ターンの持ち時間は${PVP_TURN_SECONDS}秒。<br>`
     +(first===PVP.role
     ?`<b>先攻はあなた。</b>相手は後攻ボーナスでお金+800円。先攻の最初の手札は売れない。`
     :`<b>先攻は相手。</b>あなたは後攻ボーナスでお金+800円。最初の手札も売れる。`),"event");
@@ -3293,10 +3784,15 @@ function pvpStartGame(){
 async function pvpProcessTurnStart(seq){
   if(!PVP||!G||PVP.processingTurnStart||PVP.processedTurnStartSeq===seq)return;
   PVP.processedTurnStartSeq=seq;PVP.processingTurnStart=true;busy=true;
+  if($("zoomUse"))closeModal(); /* 相手の番に読んでいた手札詳細は閉じて、自分の番を知らせる */
   G.turnOwner="player";G.actions=3;G.rerollFreeUsed=true;
   const msgs=startTurnEffects(G.player,G.enemy,true);
   refreshShop();
-  if(PVP.state&&PVP.state.game)PVP.state.game.turnStartFor=null;
+  if(PVP.state&&PVP.state.game){
+    PVP.state.game.turnStartFor=null;
+    PVP.state.game.turnDeadline=Date.now()+PVP_TURN_SECONDS*1000;
+  }
+  PVP.timeoutKey=null;
   render();
   if(rollInvestigation(G.player)){
     setFxActor("event");
@@ -3310,61 +3806,238 @@ async function pvpProcessTurnStart(seq){
     await pvpEndTurn(true);
     return;
   }
-  toast((msgs.length?msgs.join("<br>")+"<br>":"")+`<b>${G.turn}ターン目。あなたの番。</b>`
+  toast((msgs.length?msgs.join("<br>")+"<br>":"")+`<b>${G.turn}ターン目。あなたの番。</b>持ち時間は${PVP_TURN_SECONDS}秒。`
     +(G.turn>=MAX_TURN-2?`<br><b>あと${MAX_TURN-G.turn+1}ターン。</b>買えなければ「あと何円」で判定。同点は引き分け。`:"")
     +(G.player.noUseStreak>=2?"<br><b>使わないとドロボーがお金を盗んでいく。</b>":G.player.noUseStreak>=1?"<br><b>あと2ターンでドロボーが盗んでいく。</b>":""),"player");
+  sfx.coin();if(navigator.vibrate)navigator.vibrate(60);
   render();busy=false;PVP.processingTurnStart=false;
   pvpPush();
 }
 async function pvpEndTurn(skipThief){
-  if(!PVP||!G||G.over)return;
+  if(!PVP||!G||G.over||PVP.endingTurn)return;
+  PVP.endingTurn=true;
   busy=true;closeModal();
-  if(!skipThief){
-    const msg=thiefCheck(G.player,true);
+  try{
+    if(!skipThief){
+      const msg=thiefCheck(G.player,true);
+      render();
+      if(msg){toast(msg,"event");await wait(1700)}
+      if(!PVP||!G||G.over)return;
+    }
+    G.player.saleRemaining=0; /* セールはそのターンだけ */
+    if(G.first==="enemy"){ /* 後手の自分が終わったら1周 */
+      G.turn++;
+      if(G.turn>MAX_TURN){endByTurns();return}
+    }
+    G.turnOwner="enemy";G.actions=3;
+    PVP.state.game.turnStartFor=pvpOppRole();
+    PVP.state.game.turnStartSeq=(PVP.state.game.turnStartSeq||0)+1;
+    PVP.state.game.turnDeadline=Date.now()+PVP_TURN_SECONDS*1000;
+    PVP.forcedKey=null;
     render();
-    if(msg){toast(msg,"event");await wait(1700)}
-    if(!PVP||!G||G.over)return;
+    showToastHtml(`${escHtml(PVP.oppName||"相手")}の番です。持ち時間は${PVP_TURN_SECONDS}秒。手札はタップして読めます。`);
+    pvpPush();
+  }finally{
+    if(PVP)PVP.endingTurn=false;
   }
-  G.player.saleRemaining=0; /* セールはそのターンだけ */
-  if(G.first==="enemy"){ /* 後手の自分が終わったら1周 */
-    G.turn++;
-    if(G.turn>MAX_TURN){endByTurns();return}
+}
+/* ---------- 持ち時間・待ち表示・切断検知 ---------- */
+function pvpTurnRemainSec(){
+  if(!PVP||!PVP.state||!PVP.state.game||!PVP.state.game.turnDeadline)return null;
+  return Math.ceil((PVP.state.game.turnDeadline-Date.now())/1000);
+}
+function pvpUpdateWaitBanner(){
+  const wb=$("waitBanner");if(!wb)return;
+  if(!PVP||!G||G.over||!PVP.state||PVP.state.phase!=="playing"){
+    wb.classList.remove("on");return;
   }
-  G.turnOwner="enemy";G.actions=3;
-  PVP.state.game.turnStartFor=pvpOppRole();
-  PVP.state.game.turnStartSeq=(PVP.state.game.turnStartSeq||0)+1;
-  render();
-  showToastHtml(`${escHtml(PVP.oppName||"相手")}の番です。待っています…`);
-  pvpPush();
+  const mine=G.turnOwner==="player";
+  const remain=pvpTurnRemainSec();
+  const pr=pvpOppPresence();
+  wb.className="on"+(mine?" mine":"")+(remain!==null&&remain<=10?" urgent":"");
+  $("waitTitle").textContent=mine
+    ?`あなたの番｜${MAX_TURN}ターン制・いま${G.turn}ターン目`
+    :`${PVP.oppName||"相手"}の番｜${MAX_TURN}ターン制・いま${G.turn}ターン目`;
+  $("waitSec").textContent=remain===null?"":remain>0?`残り${remain}秒`:"時間切れ";
+  $("waitSub").textContent=mine
+    ?(remain!==null&&remain<=10?"持ち時間が切れると、自動でターンが終わる。"
+      :`持ち時間は1ターン${PVP_TURN_SECONDS}秒。カードは3枚まで使える。`)
+    :(pr.kind==="stale"
+      ?"相手の接続が切れているかも。持ち時間が切れたら、自動であなたの番に進む。手札はタップして読める。"
+      :remain!==null&&remain<=0
+        ?"相手は時間切れ。まもなく自動であなたの番に進む。"
+        :"待っている間も、手札はタップして読める。自分の番になったら知らせる。");
+  const fill=$("waitBarFill");
+  if(fill)fill.style.width=(remain===null?100:Math.max(0,Math.min(100,remain/PVP_TURN_SECONDS*100)))+"%";
+  const note=$("pvpTimerNote");
+  if(note)note.textContent=remain===null?`${MAX_TURN}ターン制・いま${G.turn}ターン目`
+    :`${mine?"あなたの番":"相手の番"}｜残り${Math.max(0,remain)}秒｜${MAX_TURN}ターン制・いま${G.turn}ターン目`;
+}
+let pvpTickCount=0;
+function pvpTick(){
+  if(!PVP)return;
+  pvpTickCount++;
+  if(pvpTickCount%4===0)pvpUpdatePresenceUI(); /* 1秒ごと */
+  if(!G||!PVP.state||PVP.state.phase!=="playing"||G.over)return;
+  pvpUpdateWaitBanner();
+  const deadline=PVP.state.game&&PVP.state.game.turnDeadline;
+  if(!deadline)return;
+  const now=Date.now();
+  if(G.turnOwner==="player"){
+    if(now>=deadline&&!busy&&!PVP.processingTurnStart&&!PVP.endingTurn
+       &&PVP.timeoutKey!==deadline){
+      PVP.timeoutKey=deadline;
+      closeModal();
+      showToastHtml(`<b>持ち時間切れ。</b>あなたのターンは自動で終わります。`);
+      sfx.bad();if(navigator.vibrate)navigator.vibrate([60,40,60]);
+      pvpEndTurn(false);
+    }
+  }else{
+    if(now>=deadline+PVP_TIMEOUT_GRACE_MS&&PVP.forcedKey!==deadline&&!PVP.forcingTimeout){
+      PVP.forcedKey=deadline;
+      pvpForceOpponentTimeout(deadline);
+    }
+  }
+}
+/* 相手が時間切れでも進まない時（タブを閉じた等）は、こちらでターンを進める。
+   書き込み直前に相手の番・期限切れを再確認するので、相手の行動とは競合しない */
+function pvpPureJudgement(f,role,first){
+  const handValue=(f.hand||[]).reduce((sum,e)=>{
+    if(e.free)return sum;
+    if(e.initial&&role===first)return sum; /* 先攻の初期手札は売れない */
+    const base=e.paid||CARDS[e.id].buy;
+    return sum+Math.ceil(base*(f.field==="field_tenbai"?1.7:0.7))
+      +(e.id==="kottouhin"?Math.min(1000,(e.age||0)*200):0);
+  },0);
+  const debt=(f.debts||[]).reduce((sum,d)=>sum+d.left*(f.field==="field_bank"?700:d.amount),0);
+  const power=f.seed+handValue-debt-(f.pendingTax||0);
+  return{power,gap:f.price-power};
+}
+async function pvpForceOpponentTimeout(deadline){
+  if(!PVP||PVP.forcingTimeout)return;
+  PVP.forcingTimeout=true;
+  const ref=PVP.docRef,me=PVP.role,opp=pvpOppRole();
+  try{
+    let out=null;
+    await firebaseDb.runTransaction(async tx=>{
+      const snap=await tx.get(ref);if(!snap.exists)return;
+      const d=snap.data(),st=JSON.parse(d.state);
+      if(st.phase!=="playing"||!st.game)return;
+      const g=st.game;
+      if(g.turnOwner!==opp)return; /* 相手が既に進めていた */
+      if(!g.turnDeadline||Date.now()<g.turnDeadline+PVP_TIMEOUT_GRACE_MS)return;
+      const f=g.fighters[opp];
+      let note="";
+      if(f.usedThisTurn)f.noUseStreak=0;
+      else if(f.couldUseThisTurn){
+        f.noUseStreak=(f.noUseStreak||0)+1;
+        if(f.noUseStreak>=3){
+          f.noUseStreak=0;
+          const steal=Math.min(f.seed,Math.max(500,Math.min(3000,Math.ceil(f.seed*.25/100)*100)));
+          f.seed-=steal;f.mood="shock";
+          note=`ドロボーが<b>${fmt(steal)}円</b>盗んでいった。`;
+        }
+      }
+      f.saleRemaining=0;f.stunned=false;
+      g.logs=Array.isArray(g.logs)?g.logs:[];
+      g.logSeq=g.logSeq||0;
+      g.logs.push({turn:g.turn,actor:"event",seq:g.logSeq++,
+        html:`<b>${escHtml(st.names[opp]||"相手")}</b>は持ち時間（${PVP_TURN_SECONDS}秒）切れでターンが終わった。${note}`});
+      if(g.logs.length>90)g.logs=g.logs.slice(-90);
+      if(g.turnOwner!==g.first){ /* 後手が終わったら1周 */
+        g.turn++;
+        if(g.turn>MAX_TURN){
+          const pi=pvpPureJudgement(g.fighters[me],me,g.first);
+          const oi=pvpPureJudgement(g.fighters[opp],opp,g.first);
+          st.phase="over";g.over=true;g.draw=pi.gap===oi.gap;
+          g.winner=g.draw?null:(pi.gap<oi.gap?me:opp);g.paid=0;g.turnDeadline=null;
+          out={host:d.host,guest:d.guest||"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
+          tx.set(ref,out);return;
+        }
+      }
+      g.turnOwner=me;g.actions=3;
+      g.turnStartFor=me;g.turnStartSeq=(g.turnStartSeq||0)+1;
+      g.turnDeadline=Date.now()+PVP_TURN_SECONDS*1000;
+      out={host:d.host,guest:d.guest||"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
+      tx.set(ref,out);
+    });
+    if(out){
+      showToastHtml(`<b>${escHtml(PVP.oppName||"相手")}は時間切れ。</b>あなたの番に進みました。`);
+      pvpApplyData(out,true);
+    }
+  }catch(e){/* 次のsnapshotで状態を取り直す */}
+  finally{if(PVP)PVP.forcingTimeout=false}
+}
+/* ---------- 再戦（両者の同意）・退出 ---------- */
+function pvpUpdateRematchUI(){
+  const box=$("rematchStatus"),btn=$("nextBtn");
+  if(!box||!btn)return;
+  if(!PVP||!PVP.state||PVP.state.phase!=="over"){
+    box.className="";box.textContent="";return;
+  }
+  const mine=!!PVP.state.rematch[PVP.role];
+  const theirs=!!PVP.state.rematch[pvpOppRole()];
+  box.className="on";
+  box.textContent=mine&&theirs?"両者同意。オタカラ選択へ進みます。"
+    :mine?`再戦を希望した。${PVP.oppName||"相手"}の同意を待っています…`
+    :theirs?`${PVP.oppName||"相手"}が再戦を希望している。同意するとオタカラ選択へ進む。`
+    :"再戦は、両者が希望した時だけ始まる。";
+  btn.textContent=mine&&theirs?"オタカラ選択へ…"
+    :mine?"再戦希望を取り消す"
+    :theirs?"再戦に同意する":"再戦を希望する";
+  btn.disabled=!!(mine&&theirs);
 }
 async function pvpRematch(){
-  if(!PVP)return;
-  const ref=PVP.docRef;
+  if(!PVP||!PVP.state||PVP.state.phase!=="over")return;
+  const role=PVP.role,ref=PVP.docRef;
   try{
     let out=null;
     await firebaseDb.runTransaction(async tx=>{
       const snap=await tx.get(ref);
       if(!snap.exists)throw new Error("部屋が見つかりません。");
       const d=snap.data(),st=JSON.parse(d.state);
-      st.phase="pick";st.treasures={host:null,guest:null};st.ready={host:false,guest:false};
-      st.game=null;st.leftBy=null;
+      if(st.phase!=="over")throw new Error("既に次の画面へ進んでいます。");
+      st.rematch=st.rematch||{host:false,guest:false};
+      st.rematch[role]=!st.rematch[role];
+      if(st.rematch.host&&st.rematch.guest){
+        st.phase="pick";st.treasures={host:null,guest:null};st.ready={host:false,guest:false};
+        st.rematch={host:false,guest:false};st.game=null;st.leftBy=null;
+      }
       out={host:d.host,guest:d.guest||"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()};
       tx.set(ref,out);
     });
-    PVP.shownResultVersion=-1;PVP.seenFxSeq=0;PVP.seenLogSeq=-1;PVP.processedTurnStartSeq=-1;
     closeModal();
     pvpApplyData(out,true);
+    pvpUpdateRematchUI();
   }catch(e){showToastHtml(escHtml(pvpErrorText(e)))}
 }
+function pvpConfirmLeave(){
+  if(!PVP){closeModal();return}
+  const phase=PVP.state?PVP.state.phase:"lobby";
+  const note=phase==="playing"?"対戦はその場で終了し、相手にも「部屋を出た」と伝わる。"
+    :phase==="over"?"結果画面から出て、部屋も終了する。相手は再戦できない。"
+    :PVP.role==="host"?"部屋自体が終了する。相手は入り直せない。"
+    :"自分の枠が空く。ホストは別の相手を招待できる。";
+  openModal(`<h2>部屋を出る？</h2>
+    <p>合言葉「${escHtml(PVP.code)}」の部屋を出る。${note}</p>
+    <div class="btnRow">
+      <button type="button" class="btn grey" onclick="pvpLeave()">部屋を出る</button>
+      <button type="button" class="btn" onclick="closeModal()">やめる</button>
+    </div>`,"hasClose");
+}
+window.pvpConfirmLeave=pvpConfirmLeave;
 async function pvpLeave(){
   if(!PVP){closeModal();updateTitle();show("titleScreen");return}
   const ref=PVP.docRef,role=PVP.role,state=PVP.state;
   try{
-    if(state&&state.phase==="pick"&&role==="guest"){
+    if(state&&(state.phase==="lobby"||state.phase==="pick")&&role==="guest"){
       await firebaseDb.runTransaction(async tx=>{
         const snap=await tx.get(ref);if(!snap.exists)return;
         const d=snap.data(),st=JSON.parse(d.state);
-        st.names.guest="";st.treasures.guest=null;st.ready.guest=false;
+        st.phase="lobby";st.names.guest="";st.treasures={host:null,guest:null};
+        st.ready={host:false,guest:false};st.lobbyReady={host:false,guest:false};
+        st.rematch={host:false,guest:false};
+        if(st.presence)st.presence.guest=0;
         tx.set(ref,{host:d.host,guest:"",state:JSON.stringify(st),version:(d.version||0)+1,updatedAt:Date.now()});
       });
     }else if(state&&state.phase!=="left"){
@@ -3399,82 +4072,161 @@ function updateTitle(){
   $("titleItem").innerHTML=itemSVG(TREASURES[st.treasure].type);
   $("cpuSub").textContent=`ステージ${stage}｜${st.enemy}｜相手のオタカラ「${TREASURES[st.treasure].name}」`
     +(cardMode==="all"?"｜全カードが使える":stage<4?"｜勝つとカード追加":"｜全カードが使える");
-  $("unlockChip").textContent=`${modeLabel(cardMode)}：カード${poolForMode(cardMode,stage).length}種が使える`;
-  $("pvpSub").textContent=PVP?`合言葉「${PVP.code}」で対戦中`:`合言葉で対戦｜カード${pvpCardSelection.size}種選択中`;
+  $("unlockChip").textContent=`CPU戦（${modeLabel(cardMode)}）：カード${poolForMode(cardMode,stage).length}種`;
+  $("pvpSub").textContent=PVP?`合言葉「${PVP.code}」｜${pvpPhaseLabel()}`
+    :`合言葉で対戦｜${MAX_TURN}ターン制｜1ターン60秒`;
   document.querySelectorAll("[data-card-mode]").forEach(btn=>{
     const on=btn.getAttribute("data-card-mode")===cardMode;
     btn.classList.toggle("on",on);
     btn.setAttribute("aria-pressed",String(on));
   });
   document.querySelectorAll("[data-mode-note]").forEach(el=>{
-    el.textContent=cardMode==="all"
-      ?`いまは「最初から全部」｜全${unlockedCards(4).length}種｜ステージ${stage}`
-      :`いまは「徐々に増える」｜カード${unlockedCards(stage).length}種｜ステージ${stage}`;
+    el.textContent=(cardMode==="all"
+      ?`CPU戦は「最初から全部」｜全${unlockedCards(4).length}種｜ステージ${stage}`
+      :`CPU戦は「徐々に増える」｜カード${unlockedCards(stage).length}種｜ステージ${stage}`)
+      +"。ルームマッチには影響しない";
   });
 }
 function cardChipsHTML(ids,locked){
   return `<div class="cardChips">`+ids.map(id=>
     `<span class="${CARDS[id].kind==="field"?"field":""}${locked?" locked":""}">${CARDS[id].name}</span>`).join("")+`</div>`;
 }
-/* ルームマッチ（合言葉対戦）のカード選択。通信対戦はサーバー版で作る前提で、
-   ここでは使えるカードの選択だけをこの画面で保持する */
-function togglePvpCard(id){
+/* ルームマッチの入口：「部屋を作る」と「部屋に入る」を分ける。
+   作る側は合言葉を自動生成して招待文をコピーできる。使うカードは
+   プリセットで決め、1枚ずつの選択は詳細設定に畳む（ロビーでも変えられる） */
+function togglePvpCardsOpen(){
   pvpPreserveInputs();
-  if(pvpCardSelection.has(id))pvpCardSelection.delete(id);else pvpCardSelection.add(id);
-  const y=$("sheet").scrollTop; /* 下の方の札を切り替えても、画面が上に戻らないようにする */
-  openPvp();$("sheet").scrollTop=y;
+  pvpCardsOpen=!pvpCardsOpen;
+  if(PVP&&PVP.state&&PVP.state.phase==="lobby")pvpRenderLobby();
+  else openPvp();
 }
-function setPvpCards(all){
-  pvpPreserveInputs();
-  pvpCardSelection=all?new Set(Object.keys(CARDS)):new Set();
+window.togglePvpCardsOpen=togglePvpCardsOpen;
+function pvpApplyCardSelection(nextSet){
+  /* 部屋の中（ホスト・ロビー）なら相手にも反映する。入口ではこの画面で保持する */
+  if(PVP&&PVP.state&&PVP.state.phase==="lobby"){
+    if(PVP.role!=="host"){showToastHtml("使うカードはホストが決めます。");return}
+    pvpCardSelection=new Set(nextSet);
+    pvpUpdateLobbyCards([...nextSet]);
+    return;
+  }
+  pvpCardSelection=new Set(nextSet);
   const y=$("sheet").scrollTop;
   openPvp();$("sheet").scrollTop=y;
 }
+function togglePvpCard(id){
+  pvpPreserveInputs();
+  const next=new Set(pvpCardSelection);
+  if(next.has(id))next.delete(id);else next.add(id);
+  if(next.size===0){showToastHtml("使うカードが0種では対戦できません。");return}
+  pvpApplyCardSelection(next);
+}
+function setPvpCards(all){
+  pvpPreserveInputs();
+  if(!all){showToastHtml("使うカードが0種では対戦できません。プリセットから選んでください。");return}
+  pvpApplyCardSelection(new Set(Object.keys(CARDS)));
+}
+function setPvpPreset(key){
+  pvpPreserveInputs();
+  pvpApplyCardSelection(new Set(pvpPresetIds(key)));
+}
 window.togglePvpCard=togglePvpCard;
 window.setPvpCards=setPvpCards;
+window.setPvpPreset=setPvpPreset;
+function setPvpEntryMode(mode){
+  pvpPreserveInputs();
+  pvpEntryMode=mode;
+  if(mode==="create"&&!pvpCreateCode)pvpCreateCode=pvpGenerateCode();
+  pvpStatus="";pvpStatusError=false;
+  openPvp();
+}
+window.setPvpEntryMode=setPvpEntryMode;
+function regeneratePvpCode(){
+  pvpPreserveInputs();
+  pvpCreateCode=pvpGenerateCode();
+  openPvp();
+  showToastHtml(`新しい合言葉「${escHtml(pvpCreateCode)}」を作った。`);
+}
+window.regeneratePvpCode=regeneratePvpCode;
 function openPvp(){
   if($("modal").classList.contains("on"))pvpPreserveInputs();
-  const ids=unlockedCards(4), total=ids.length, count=pvpCardSelection.size;
   updateTitle();
-  const tiles=ids.map(id=>{
-    const c=CARDS[id], on=pvpCardSelection.has(id);
-    return `<button type="button" class="cardTile pvpTile ${cardClass(id)}${on?" on":" off"}"
-      aria-pressed="${on}" onclick="togglePvpCard('${id}')"
-      aria-label="${c.name}を${on?"使わない":"使う"}。購入${fmt(c.buy)}円、使用${fmt(c.use)}円">
-      <span class="pvpState">${on?"使う":"使わない"}</span>
-      <span class="kind">${c.kindLabel}</span>${c.rarity?`<br><span class="rarity">${c.rarity.split(" ")[0]}</span>`:""}
-      <div class="art">${cardArt(id)}</div>
-      <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
-      <div class="ccosts">購入 <b>${fmt(c.buy)}円</b><br>使用 <b>${fmt(c.use)}円</b></div>
-    </button>`;
-  }).join("");
-  const status=PVP?`合言葉「${PVP.code}」で${PVP.role==="host"?"ホスト":"ゲスト"}として参加中です。`
-    :(pvpStatus||"合言葉を決めて部屋を作るか、相手の合言葉で入ってください。");
-  openModal(`<h2>ルームマッチ（合言葉対戦）</h2>
-    <p>同じ<b>合言葉</b>を入れた2人で対戦する。ランダムマッチはない。先に入った人がホスト、後から入った人がゲスト。対戦前に、各自が自分のオタカラを3つから選ぶ。</p>
-    <p class="pvpNote">名前と対戦状態はFirebaseへ送信される。相手の手札の中身は見えず、枚数だけ見える。</p>
-    <div class="roomForm">
+  const nameField=`<div class="roomForm">
       <label for="pvpName">名前</label>
       <input id="pvpName" type="text" maxlength="10" autocomplete="off" value="${escHtml(playerName)}" placeholder="未入力ならホスト／ゲスト">
+    </div>`;
+  const rules=`<div class="ruleChips">
+      <span class="chip">${MAX_TURN}ターン制</span>
+      <span class="chip">1ターン${PVP_TURN_SECONDS}秒</span>
+      <span class="chip">オタカラは同時公開</span>
+    </div>
+    <p class="pvpNote">名前と対戦状態はFirebaseへ送信される。相手の手札の中身は見えず、枚数だけ見える。ランダムマッチはない。</p>`;
+  if(PVP){
+    openModal(`<h2>ルームマッチ（合言葉対戦）</h2>
+      <div class="roomStatus" id="pvpStatus" role="status" aria-live="polite">合言葉「${escHtml(PVP.code)}」で${PVP.role==="host"?"ホスト":"ゲスト"}として参加中（${pvpPhaseLabel()}）。</div>
+      ${rules}
+      <button type="button" class="btn" onclick="closeModal()">対戦画面に戻る</button>
+      <button type="button" class="btn grey" onclick="pvpConfirmLeave()">部屋を出る</button>`,"hasClose");
+    return;
+  }
+  if(pvpEntryMode==="choice"){
+    openModal(`<h2>ルームマッチ（合言葉対戦）</h2>
+      <p>同じ<b>合言葉</b>の2人で対戦する。まず、どちらか選ぼう。</p>
+      ${nameField}
+      <div class="entryChoice">
+        <button type="button" class="btn" onclick="setPvpEntryMode('create')">部屋を作る<small>合言葉を自動で作って、相手を招待する</small></button>
+        <button type="button" class="btn teal" onclick="setPvpEntryMode('join')">部屋に入る<small>相手から聞いた合言葉を入れる</small></button>
+      </div>
+      ${rules}
+      <button class="btn ghost" onclick="closeModal()">閉じる</button>`,"hasClose");
+    return;
+  }
+  const status=pvpStatus||(pvpEntryMode==="create"
+    ?"合言葉と使うカードを決めて「部屋を作る」を押すと、ロビーへ進む。"
+    :"相手から聞いた合言葉を入れて「部屋に入る」を押すと、ロビーへ進む。使うカードはロビーで確認できる。");
+  if(pvpEntryMode==="create"){
+    if(!pvpCreateCode)pvpCreateCode=pvpGenerateCode();
+    const count=pvpCardSelection.size,total=Object.keys(CARDS).length;
+    openModal(`<h2>部屋を作る</h2>
+      <p>合言葉を相手に伝えて、「部屋に入る」から入ってもらおう。招待文をコピーして送るのが早い。</p>
+      ${nameField}
+      <div class="codeBox"><span class="codeLabel">合言葉</span>
+        <span class="codeText">${escHtml(pvpCreateCode)}</span>
+        <span class="codeBtns">
+          <button type="button" onclick="pvpCopyInvite('${escHtml(pvpCreateCode)}')">招待文をコピー</button>
+          <button type="button" onclick="regeneratePvpCode()">作り直す</button>
+        </span></div>
+      <div class="roomForm">
+        <label for="pvpCreateCodeInput">合言葉を自分で決める場合（英数字4〜12文字）</label>
+        <input id="pvpCreateCodeInput" type="text" maxlength="12" autocomplete="off" autocapitalize="characters"
+          value="${escHtml(pvpCreateCode)}" aria-label="合言葉">
+      </div>
+      <div class="pvpHead"><b>使うカード</b><span class="chip" aria-live="polite">${count} / ${total}種</span></div>
+      ${pvpPresetRowHTML()}
+      ${pvpCardSummaryHTML([...pvpCardSelection],true)}
+      <button type="button" class="detailToggle" aria-expanded="${pvpCardsOpen}"
+        onclick="togglePvpCardsOpen()">${pvpCardsOpen?"詳細設定を閉じる":"詳細設定：カードを1枚ずつ選ぶ"}</button>
+      ${pvpCardsOpen?`<p class="pvpNote">カードをタップすると、使う／使わないを切り替えられる。ロビーでも変えられる。</p>
+        <div class="cardGrid">${pvpCardTilesHTML()}</div>`:""}
+      ${rules}
+      <div class="roomStatus${pvpStatusError?" error":""}" id="pvpStatus" role="status" aria-live="polite">${escHtml(status)}</div>
+      <button type="button" class="btn" onclick="pvpCreateRoom()">この合言葉で部屋を作る</button>
+      <button type="button" class="btn ghost" onclick="setPvpEntryMode('choice')">戻る</button>`,"hasClose");
+    return;
+  }
+  /* join */
+  openModal(`<h2>部屋に入る</h2>
+    <p>相手から聞いた<b>合言葉</b>を入れてください。大文字・小文字は区別しない。</p>
+    ${nameField}
+    <div class="roomForm">
       <label for="pvpCode">合言葉（英数字4〜12文字）</label>
       <input id="pvpCode" type="text" maxlength="12" autocomplete="off" autocapitalize="characters"
-        value="${escHtml(pvpInputCode)}" placeholder="例：NEBIKI2026">
+        value="${escHtml(pvpInputCode)}" placeholder="例：NEBIKI" aria-label="合言葉">
     </div>
-    <div class="roomStatus${pvpStatusError&&!PVP?" error":""}" id="pvpStatus" role="status" aria-live="polite">${escHtml(status)}</div>
-    ${PVP?`<button type="button" class="btn grey" onclick="pvpLeave()">部屋を出る</button>`
-      :`<div class="btnRow">
-          <button type="button" class="btn" onclick="pvpCreateRoom()">部屋を作る</button>
-          <button type="button" class="btn teal" onclick="pvpJoinRoom()">部屋に入る</button>
-        </div>`}
-    <div class="pvpHead"><b>使えるカード</b><span class="chip" aria-live="polite">${count} / ${total}種</span></div>
-    <p class="pvpNote">対人は最初から全カード使える前提で、ここで絞れる。部屋を作った人の選択が両者に適用される。カードをタップすると、使う／使わないを切り替えられる。</p>
-    <div class="btnRow pvpBulk">
-      <button type="button" class="btn teal" onclick="setPvpCards(true)">全部使う</button>
-      <button type="button" class="btn grey" onclick="setPvpCards(false)">全部外す</button>
-    </div>
-    <div class="cardGrid">${tiles}</div>
-    ${count===0?`<p style="color:#b3261a;font-weight:900">0種では対戦できない。使うカードを選ぼう。</p>`:""}
-    <button class="btn" onclick="closeModal()">閉じる</button>`,"hasClose");
+    <p class="pvpNote">使うカードはホストの設定になる。入った後のロビーで、両者の名前・準備状態と一緒に確認できる。</p>
+    ${rules}
+    <div class="roomStatus${pvpStatusError?" error":""}" id="pvpStatus" role="status" aria-live="polite">${escHtml(status)}</div>
+    <button type="button" class="btn teal" onclick="pvpJoinRoom()">部屋に入る</button>
+    <button type="button" class="btn ghost" onclick="setPvpEntryMode('choice')">戻る</button>`,"hasClose");
 }
 function init(){
   $("awning").innerHTML="<i></i>".repeat(14);
@@ -3486,12 +4238,12 @@ function init(){
     btn.onclick=()=>{setCardMode(btn.getAttribute("data-card-mode"))};
   });
   $("cpuBtn").onclick=()=>{pvpResetLocal();openTreasureSelect()};
-  $("pickBackBtn").onclick=()=>{if(PVP){pvpLeave();return}updateTitle();show("titleScreen")};
+  $("pickBackBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}updateTitle();show("titleScreen")};
   $("pvpBtn").onclick=()=>{openPvp()};
   $("howBtn").onclick=()=>{openHelp("how",false)};
   $("cardsBtn").onclick=()=>{openHelp("cards",false)};
   $("helpBtn").onclick=()=>{openHelp("glossary",false)};
-  $("quitBtn").onclick=()=>{if(PVP){pvpLeave();return}if(busy)return;G=null;closeModal();updateTitle();show("titleScreen")};
+  $("quitBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}if(busy)return;G=null;closeModal();updateTitle();show("titleScreen")};
   const syncSoundBtns=()=>{
     $("soundBtn").textContent=soundOn?"♪":"×";
     $("soundBtn").setAttribute("aria-pressed",String(soundOn));
@@ -3522,7 +4274,7 @@ function init(){
     endPlayerTurn(false);
   };
   $("nextBtn").onclick=()=>{if(PVP){pvpRematch();return}openTreasureSelect()};
-  $("homeBtn").onclick=()=>{if(PVP){pvpLeave();return}updateTitle();show("titleScreen")};
+  $("homeBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}updateTitle();show("titleScreen")};
   $("copyBtn").onclick=async()=>{
     try{await navigator.clipboard.writeText(lastResultText);
       $("copyBtn").textContent="コピーした！";
@@ -3530,6 +4282,7 @@ function init(){
     setTimeout(()=>$("copyBtn").textContent="結果をコピー",1800);
   };
   $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PVP)pvpHeartbeat()});
 }
 init();
 </script>
