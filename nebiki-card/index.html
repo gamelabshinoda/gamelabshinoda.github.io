@@ -1560,6 +1560,20 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
 /* 右端タブは画面内に完全に収める（右端に密着、はみ出しなし） */
 #sideTabs{right:0;max-width:32px}
 .sideTab{box-sizing:border-box;max-width:32px}
+/* 手札カードは固定高さにしない。短い画面（Xの内蔵ブラウザ等）で
+   高さ76pxに絵・名前・金額札が収まらず、金色の金額札が下端で
+   見切れていた。min-height＋中身に合わせた自動高さにして、
+   名前が2行になる5枚手札でも金額札まで全部見えるようにする */
+#hand .card{height:auto;min-height:102px}
+#hand .card .cname,#hand .card .ccost{flex:none}
+#hand .card .ccost{line-height:1.35}
+@media (max-height:820px){
+  #hand .card{min-height:94px}
+}
+@media (max-height:700px){
+  #hand .card{min-height:88px;padding:4px 2px}
+  #hand .card .art{width:26px}
+}
 </style>
 </head>
 <body>
@@ -1732,8 +1746,8 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
        対戦中「ゆっくり急げ！」(BGM-125)。タイトル画面下部に「BGM:MusMus」と表示する -->
   <audio id="titleBgm" preload="metadata" loop></audio>
   <audio id="battleBgm" preload="metadata" loop></audio>
-</div>
-<script src="bgm-title-1.js"></script><script src="bgm-title-2.js"></script><script src="bgm-title-3.js"></script><script src="bgm-battle-1.js"></script><script src="bgm-battle-2.js"></script><script>document.getElementById("titleBgm").src=window.__NEBIKI_TITLE_BGM;document.getElementById("battleBgm").src=window.__NEBIKI_BATTLE_BGM;</script><script>
+</div><script src="bgm-title-1.js"></script><script src="bgm-title-2.js"></script><script src="bgm-title-3.js"></script><script src="bgm-battle-1.js"></script><script src="bgm-battle-2.js"></script><script>document.getElementById("titleBgm").src=window.__NEBIKI_TITLE_BGM;document.getElementById("battleBgm").src=window.__NEBIKI_BATTLE_BGM;</script>
+<script>
 "use strict";
 const BASE_PRICE=14000, MAX_TURN=14, INCOME=900, HAND_MAX=5, START_HAND=3, REROLL_COST=200;
 /* buy=購入額 / use=使用額。両方ともお金で払う。
@@ -2711,33 +2725,59 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden)stopBgm();
   else if(bgmWanted&&soundOn)startBgm();
 });
+/* ファイル効果音の再生。iPhoneでは preload が効かず、未読み込みの
+   要素へ currentTime=0 してから play すると再生が始まらないことが
+   ある（購入音が聞こえなかった）。最初の操作で読み込みを始めておき、
+   鳴らす時は要素を複製して頭から再生する。複製が失敗したら元の
+   要素、それも失敗したら代替の電子音を、聞こえる大きさで鳴らす */
+let fileSfxWarmed=false;
+function warmFileSfx(){
+  if(fileSfxWarmed)return;fileSfxWarmed=true;
+  ["registerSfx","cardUseSfx","helpOpenSfx"].forEach(id=>{
+    const a=$(id);
+    if(a&&a.readyState<2){try{a.load()}catch(e){}}
+  });
+}
+function playFileSfx(id,volume,fallback){
+  const base=$(id);
+  if(!base){fallback();return}
+  try{ensureAudio()}catch(e){}
+  let a;
+  try{a=base.cloneNode();a.removeAttribute("id")}catch(e){a=base}
+  try{
+    a.preload="auto";a.volume=volume;
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>{
+      if(a!==base){
+        try{base.volume=volume;const q=base.play();
+          if(q&&q.catch)q.catch(fallback)}
+        catch(e){fallback()}
+      }else fallback();
+    });
+  }catch(e){fallback()}
+}
 const sfx={
   /* カード使用音：効果音ラボ「決定ボタンを押す12」。購入音（レジスター）とは別 */
   cardUse(){
     sfxSeq++;
     if(!soundOn)return;
-    const a=$("cardUseSfx");
-    try{a.volume=.5;a.currentTime=0;const p=a.play();
-      if(p&&p.catch)p.catch(()=>beep(698,.15,"triangle",.05,587))}
-    catch(e){beep(698,.15,"triangle",.05,587)}
+    playFileSfx("cardUseSfx",.5,()=>beep(698,.15,"triangle",.05,587));
   },
   /* ヘルプを開く音：効果音ラボ「決定ボタンを押す13」 */
   helpOpen(){
     sfxSeq++;
     if(!soundOn)return;
-    const a=$("helpOpenSfx");
-    try{a.volume=.3;a.currentTime=0;const p=a.play();
-      if(p&&p.catch)p.catch(()=>beep(1175,.12,"sine",.03))}
-    catch(e){beep(1175,.12,"sine",.03)}
+    playFileSfx("helpOpenSfx",.3,()=>beep(1175,.12,"sine",.03));
   },
   /* カード使用時のお金の音：短い硬貨の音（購入音のレジスターとは別） */
   coin(){beep(1318,.09,"triangle",.032)},
-  register(){ /* カード購入音：効果音ラボ「レジスターで精算」 */
+  register(){ /* カード購入音：効果音ラボ「レジスターで精算」。BGMに埋もれないよう最大音量 */
     sfxSeq++;
     if(!soundOn)return;
-    const a=$("registerSfx");
-    try{a.volume=.45;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>sfx.coin())}
-    catch(e){sfx.coin()}
+    playFileSfx("registerSfx",1,()=>{
+      beep(1318,.12,"triangle",.09);
+      beep(1760,.2,"triangle",.09,null,.09);
+    });
   },
   bad(){beep(220,.2,"triangle",.04,150)},
   priceUp(){beep(587,.16,"sine",.028,523)}, /* 値上げは静かに低い1音だけ */
@@ -3323,6 +3363,7 @@ function bindShopPanel(){
 }
 function openShopPanel(){
   if(!G)return;
+  warmFileSfx(); /* 買う前に購入音（レジスター）を読み込んでおく */
   shopPanelOpen=true;
   openModal(shopPanelHTML(),"hasClose shopSheet");
   bindShopPanel();
@@ -6134,6 +6175,7 @@ function init(){
   /* BGMはタイトル画面から鳴らす。自動再生が止められた場合は最初の操作で開始する */
   const kickBgm=e=>{
     if(e.target&&e.target.closest&&e.target.closest("#soundBtn,#soundBtnTitle"))return;
+    warmFileSfx(); /* 購入音などが最初の1回目から鳴るよう先に読み込む */
     if(soundOn)startBgm();
   };
   document.addEventListener("pointerdown",kickBgm);
