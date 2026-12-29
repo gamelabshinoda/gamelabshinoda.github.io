@@ -750,6 +750,15 @@ button{min-height:36px}
 #unlockBox.on{display:block}
 #unlockBox .uTitle{font-weight:900;color:var(--teal2)}
 #resultBtns{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#resultBtns .btn{min-height:54px}
+#shareBtn{width:100%;min-height:64px;font-size:22px;padding:12px 10px;line-height:1.25}
+#shareBtn small{display:block;font-size:12.5px;font-weight:900;opacity:.92;margin-top:2px}
+#resultBtns .menuRow .btn{flex:1;min-width:0;font-size:16.5px;padding:12px 4px;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn.xPost{background:#14100c;color:#fff}
+.sharePreview{width:100%;border:3.5px solid var(--ink);border-radius:14px;display:block;
+  box-shadow:5px 5px 0 rgba(28,20,16,.88);background:#fff3d2}
+.shareNote{font-size:13px;font-weight:800;color:#6b4a22;line-height:1.6;margin:10px 0 0}
 @media (max-height:820px){
   .logo h1{font-size:44px}
   .logo .tag{font-size:12px;padding:4px 10px}
@@ -1969,11 +1978,13 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
     </div>
     <div id="rematchStatus" role="status" aria-live="polite"></div>
     <div id="resultBtns">
-      <button class="btn" id="nextBtn">次の相手へ</button>
+      <button class="btn gold" id="shareBtn">結果を共有<small>結果カード画像付きで送れる</small></button>
       <div class="menuRow">
+        <a class="btn xPost" id="xPostBtn" href="https://x.com/intent/post" target="_blank" rel="noopener">Xに投稿</a>
         <button class="btn teal" id="copyBtn">結果をコピー</button>
-        <button class="btn ghost" id="homeBtn">タイトルへ</button>
       </div>
+      <button class="btn" id="nextBtn">次の相手へ</button>
+      <button class="btn ghost" id="homeBtn">タイトルへ</button>
     </div>
   </section>
 
@@ -2201,6 +2212,10 @@ function currentStage(){return stageByMode[cardMode]}
 function poolForMode(mode,stageNum){return mode==="all"?unlockedCards(4):unlockedCards(stageNum)}
 function modeLabel(mode){return mode==="all"?"最初から全部":"徐々に増える"}
 let G=null, busy=false, soundOn=true, audioCtx=null, lastResultText="", logs=[];
+/* 共有用。公開URLは文面と結果カード画像にそのまま入れる */
+const SHARE_URL="https://gamelabshinoda.github.io/nebiki-card/";
+let lastResultShare=null; /* 結果画面の共有データ（finishで作る） */
+let playedHistory=[]; /* 使った札の記録。決め手は勝った側の最後の札から取る */
 let PVP=null; /* 合言葉対戦の状態。CPU戦ではnull */
 let pvpInputCode="", pvpStatus="", pvpStatusError=false;
 const $=id=>document.getElementById(id);
@@ -2521,7 +2536,9 @@ function useDotanba(isPlayer,roll){
     G.dotanbaInterrupt=null;
   f.dotanbaChance=DOTANBA_BASE_CHANCE; /* 使ったら次回は最初に戻る（表示は50%） */
   f.dotanbaUses=(f.dotanbaUses||0)+1;
-  f.usedThisTurn=true;f.noUseStreak=0; /* カードを使った扱い。3枚の枠は消費しない */
+  f.usedThisTurn=true;f.noUseStreak=0;
+  playedHistory.push({side:isPlayer?"player":"enemy",id:"dotanba",turn:G.turn});
+  /* カードを使った扱い。3枚の枠は消費しない */
   const r=typeof roll==="number"?roll:Math.random();
   const who=isPlayer?"あなた":"相手",target=isPlayer?"相手":"あなた";
   let result,fxSub,msg;
@@ -2685,7 +2702,8 @@ function applyInterruptDecision(){
       msg=`<b>${who}</b>は<b>上前はね</b>！${target}のギャンブルの儲け<b>${fmt(pending.profit)}円</b>の30%＝<b>${fmt(skim)}円</b>をくすね、${who}のオタカラが<b>+${fmt(rise)}円</b>値上がりした（価格${fmt(f.price)}円）。${target}の儲けは<b>${fmt(pending.profit-skim)}円</b>に減った。使用額${fmt(cost)}円、カルマ+5。${warn}`;
     }
   }
-  if(used)msg+=ingaReward(f)+akumeiReward(f,opp,who); /* 因果応報・悪名：横取り・上前はねも妨害 */
+  if(used){playedHistory.push({side:pending.defender,id:pending.type,turn:G.turn});
+    msg+=ingaReward(f)+akumeiReward(f,opp,who)} /* 因果応報・悪名：横取り・上前はねも妨害 */
   G.pendingInterrupt=null;
   G.lastInterruptResult={seq:pending.seq,type:pending.type,used,cardId:pending.cardId||null};
   /* ルームマッチ：待ち時間の分だけターンの持ち時間を延ばす */
@@ -4916,7 +4934,7 @@ function startGame(treasureId){
   G.commonShop=newCommonShop(pool,[G.player,G.enemy],1);
   refreshPersonalShop();
   G.enemyPersonalShop=drawPersonalShop(pool,G.enemy);
-  busy=first==="enemy";logs=[];logFilter="all";resetInterruptLocal();
+  busy=first==="enemy";logs=[];logFilter="all";playedHistory=[];resetInterruptLocal();
   prevPrices={player:null,enemy:null};priceFx={player:null,enemy:null};
   resetNumberFx();hideActionFx();
   show("gameScreen");
@@ -5287,6 +5305,7 @@ function playCard(index,isPlayer,stake,targetIndex){
     return false;
   }
   f.usedThisTurn=true;f.noUseStreak=0;
+  playedHistory.push({side:isPlayer?"player":"enemy",id,turn:G.turn});
   if(DISCOUNT_IDS.includes(id))f.usedDiscountThisTurn=true;
   if(id==="tsuriage")f.usedTsuriageThisTurn=true;
   const before=snapState();
@@ -5482,10 +5501,7 @@ function finish(playerWon,paid,refund,draw){
   pvpUpdateRematchUI();
   const resultMode=document.querySelector("#resultScreen .modeSwitch");
   if(resultMode)resultMode.style.display=PVP?"none":"";
-  lastResultText=timeout
-    ?`『値引き王カード』は買えた人がいないまま時間切れ。自分は価格まで${gapText(pInfo)}、相手は${gapText(eInfo)}で${draw?"引き分け":playerWon?"判定勝ち":"判定負け"}。称号は「${title}」。スマホ対応・約3分・無料 #値引き王カード`
-    :(playerWon?`『値引き王カード』で自分のオタカラ「${G.playerItem.name}」を守り、相手のオタカラ「${G.enemyItem.name}」を${fmt(paid)}円で買って勝利！称号は「${title}」、残ったお金は${fmt(p.seed)}円。スマホ対応・約3分・無料 #値引き王カード`
-              :`『値引き王カード』で自分のオタカラ「${G.playerItem.name}」を買われて敗北。称号は「${title}」、残ったお金は${fmt(p.seed)}円。スマホ対応・約3分・無料 #値引き王カード`);
+  buildResultShare(playerWon,paid,draw,title,score);
   busy=false;updateTitle();show("resultScreen");
 }
 function endByTurns(){
@@ -5506,6 +5522,266 @@ function endByTurns(){
   render();
   setTimeout(()=>finish(playerWon,0,0,draw),fxMs(2350));
 }
+/* ================= 結果の共有 =================
+   結果カード画像（1200×630）をその場で描いて、スマホの共有シートへ
+   画像付きで渡す。対応していない環境では、画像の保存と文面コピーに
+   切り替える（プレビューを出して長押し保存もできるようにする） */
+function decisiveCard(playerWon,draw){
+  const side=draw?null:(playerWon?"player":"enemy");
+  const usable=id=>id==="dotanba"||(CARDS[id]&&id!=="common_reset"&&id!=="zaiko_yama");
+  const fromHist=[...playedHistory].reverse()
+    .find(h=>usable(h.id)&&(!side||h.side===side));
+  if(fromHist)return fromHist.id;
+  /* 合言葉対戦で相手が使った札は自分の画面の記録に無いので、ログから拾う */
+  const actor=side?(PVP?(side==="player"?PVP.role:pvpOppRole()):side):null;
+  const names=Object.keys(CARDS).filter(usable)
+    .map(id=>({id,name:CARDS[id].name})).concat([{id:"dotanba",name:"ドタンバカード"}]);
+  for(const entry of [...logs].reverse()){
+    if(actor&&entry.actor!==actor)continue;
+    const text=String(entry.html||"").replace(/<[^>]+>/g,"");
+    if(/見送った/.test(text))continue;
+    if(/買った|購入/.test(text)&&!/横取り|上前はね/.test(text))continue;
+    let best=null;
+    for(const n of names){
+      const at=text.indexOf(n.name);
+      if(at<0)continue;
+      if(!best||at<best.at||(at===best.at&&n.name.length>best.name.length))
+        best={id:n.id,name:n.name,at};
+    }
+    if(best)return best.id;
+  }
+  return null;
+}
+function buildResultShare(playerWon,paid,draw,title,score){
+  const myChar=playerChar(G.playerAvatar);
+  const oppChar=PVP?playerChar(G.enemyAvatar):null;
+  const st=PVP?null:STAGES[G.stage-1];
+  const decId=decisiveCard(playerWon,draw);
+  const item=draw?G.enemyItem:(playerWon?G.enemyItem:G.playerItem);
+  lastResultShare={
+    won:!!playerWon,draw:!!draw,paid:paid||0,turn:G.turn,title,score,
+    myName:myName(),oppName:PVP?(PVP.oppName||"相手"):st.enemy,
+    myChar:myChar?{img:myChar.img,color:myChar.color,label:myChar.label,pos:myChar.pos}:null,
+    oppChar:oppChar?{img:oppChar.img,color:oppChar.color,label:oppChar.label,pos:oppChar.pos}
+      :st?{img:st.img,color:st.color,pos:st.pos,
+        label:draw?"互角だった":playerWon?`${st.short}に勝った！`:`${st.short}に敗れた…`}:null,
+    item:{name:item.name,img:item.img},
+    itemLabel:draw?"両方のオタカラ":(playerWon?"相手のオタカラ":"自分のオタカラ"),
+    myItemName:G.playerItem.name,enemyItemName:G.enemyItem.name,
+    decisive:decId?{id:decId,
+      name:decId==="dotanba"?"ドタンバカード":CARDS[decId].name,
+      kind:decId==="dotanba"?"割り込み":CARDS[decId].kindLabel,
+      icon:ICON_SRC[decId]||null,
+      mine:draw?null:!!playerWon}:null,
+  };
+  lastResultText=shareText(lastResultShare);
+  const x=$("xPostBtn");
+  if(x)x.href="https://x.com/intent/post?text="+encodeURIComponent(lastResultText);
+}
+function shareText(d){
+  const dec=d.decisive
+    ?(d.won||d.draw?`決め手は「${d.decisive.name}」。`:`相手の決め手は「${d.decisive.name}」。`):"";
+  let head;
+  if(d.draw)head=`『値引き王カード』は引き分け。${dec}（${d.turn}ターン）`;
+  else if(d.won&&d.paid)head=`『値引き王カード』で勝利！${dec}相手のオタカラ「${d.enemyItemName}」を${fmt(d.paid)}円で購入（${d.turn}ターン目）。`;
+  else if(d.won)head=`『値引き王カード』で判定勝ち！${dec}（${d.turn}ターン）`;
+  else if(d.paid)head=`『値引き王カード』で敗北…${dec}自分のオタカラ「${d.myItemName}」を買われた（${d.turn}ターン目）。`;
+  else head=`『値引き王カード』で判定負け…${dec}（${d.turn}ターン）`;
+  return `${head}\nスマホ対応・無料・1戦約5分\n${SHARE_URL} #値引き王カード`;
+}
+async function copyTextToClipboard(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    const ok=document.execCommand("copy");ta.remove();return !!ok;
+  }catch(e){return false}
+}
+function loadShareImg(src){
+  return new Promise(resolve=>{
+    if(!src){resolve(null);return}
+    const img=new Image();let done=false;
+    const finish=v=>{if(!done){done=true;resolve(v)}};
+    img.onload=()=>finish(img);img.onerror=()=>finish(null);
+    setTimeout(()=>finish(null),4000);
+    img.src=src;
+  });
+}
+const SHARE_FONT='"Zen Kaku Gothic New","M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif';
+function shareRoundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function sharePanel(ctx,x,y,w,h,fill){
+  ctx.fillStyle="rgba(28,20,16,.88)";
+  shareRoundRect(ctx,x+8,y+8,w,h,20);ctx.fill();
+  ctx.fillStyle=fill;shareRoundRect(ctx,x,y,w,h,20);ctx.fill();
+  ctx.lineWidth=6;ctx.strokeStyle="#1c1410";ctx.stroke();
+}
+function shareFitFont(ctx,text,maxW,size,weight){
+  let s=size;
+  ctx.font=`${weight||900} ${s}px ${SHARE_FONT}`;
+  while(s>16&&ctx.measureText(text).width>maxW){
+    s-=2;ctx.font=`${weight||900} ${s}px ${SHARE_FONT}`;
+  }
+  return s;
+}
+function shareDrawCover(ctx,img,x,y,w,h,pos){
+  if(!img)return;
+  const parts=String(pos||"50% 50%").split(/\s+/);
+  const px=(parseFloat(parts[0])||50)/100,py=(parseFloat(parts[1])||50)/100;
+  const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+  const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+  ctx.save();shareRoundRect(ctx,x,y,w,h,14);ctx.clip();
+  ctx.drawImage(img,x+(w-dw)*px,y+(h-dh)*py,dw,dh);
+  ctx.restore();
+}
+function shareChip(ctx,x,y,text,fill,color){
+  ctx.font=`900 30px ${SHARE_FONT}`;
+  const w=ctx.measureText(text).width+36;
+  ctx.fillStyle=fill;shareRoundRect(ctx,x,y,w,52,26);ctx.fill();
+  ctx.lineWidth=4;ctx.strokeStyle="#1c1410";ctx.stroke();
+  ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(text,x+w/2,y+28);
+  return w;
+}
+async function makeResultCardBlob(d){
+  try{await Promise.race([document.fonts.ready,
+    new Promise(r=>setTimeout(r,1200))])}catch(e){}
+  const [myImg,oppImg,itemImg,decImg]=await Promise.all([
+    loadShareImg(d.myChar&&d.myChar.img),loadShareImg(d.oppChar&&d.oppChar.img),
+    loadShareImg(d.item.img),loadShareImg(d.decisive&&d.decisive.icon)]);
+  const cv=document.createElement("canvas");cv.width=1200;cv.height=630;
+  const ctx=cv.getContext("2d");
+  const ink="#1c1410";
+  ctx.fillStyle="#fff3d2";ctx.fillRect(0,0,1200,630);
+  /* 商店街のひさし */
+  for(let i=0;i<16;i++){ctx.fillStyle=i%2?"#fff6df":"#e1313d";
+    ctx.fillRect(i*75,0,75,34)}
+  ctx.fillStyle=ink;ctx.fillRect(0,34,1200,6);
+  ctx.strokeStyle=ink;ctx.lineWidth=10;ctx.strokeRect(5,5,1190,620);
+  /* 左：勝敗と決め手 */
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#0b9595";shareRoundRect(ctx,48,62,238,48,24);ctx.fill();
+  ctx.lineWidth=4;ctx.strokeStyle=ink;ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font=`900 29px ${SHARE_FONT}`;ctx.textAlign="center";
+  ctx.fillText("値引き王カード",167,96);
+  const resultWord=d.draw?"引き分け":d.won?"勝利！":"敗北…";
+  ctx.textAlign="left";
+  ctx.font=`900 128px ${SHARE_FONT}`;
+  ctx.fillStyle=d.draw?"#b97a00":d.won?"#e1313d":"#066b6b";
+  ctx.fillText(resultWord,44,238);
+  ctx.lineWidth=3;ctx.strokeStyle=ink;ctx.strokeText(resultWord,44,238);
+  const sub=d.draw?"どちらのオタカラも買えなかった"
+    :d.won&&d.paid?`「${d.enemyItemName}」を${fmt(d.paid)}円で購入！`
+    :d.won?"買えた人はいない。判定で勝ち。"
+    :d.paid?`自分の「${d.myItemName}」を買われた…`
+    :"買えた人はいない。判定で負け。";
+  shareFitFont(ctx,sub,500,36);
+  ctx.fillStyle=ink;ctx.fillText(sub,48,292);
+  let chipX=48;
+  chipX+=shareChip(ctx,chipX,314,`${d.turn}ターン`,"#fffdf4",ink)+14;
+  shareChip(ctx,chipX,314,`称号：${d.title}`,"#fdbf36",ink);
+  sharePanel(ctx,48,392,504,138,"#fffdf4");
+  if(d.decisive){
+    if(decImg){ctx.save();shareRoundRect(ctx,66,404,92,114,10);ctx.clip();
+      ctx.drawImage(decImg,66,404,92,114);ctx.restore();
+      ctx.lineWidth=4;ctx.strokeStyle=ink;
+      shareRoundRect(ctx,66,404,92,114,10);ctx.stroke();
+    }else{
+      ctx.fillStyle="#14100c";shareRoundRect(ctx,66,404,92,114,10);ctx.fill();
+      ctx.lineWidth=4;ctx.strokeStyle="#f5b921";ctx.stroke();
+      ctx.fillStyle="#ffd94d";ctx.font=`900 44px ${SHARE_FONT}`;
+      ctx.textAlign="center";ctx.fillText("ド",112,478);ctx.textAlign="left";
+    }
+    ctx.textAlign="left";
+    ctx.fillStyle="#9c1622";ctx.font=`900 27px ${SHARE_FONT}`;
+    ctx.fillText(d.decisive.mine===false?"相手の決め手の札":"決め手の札",178,440);
+    shareFitFont(ctx,`「${d.decisive.name}」`,356,46);
+    ctx.fillStyle=ink;ctx.fillText(`「${d.decisive.name}」`,176,494);
+  }else{
+    ctx.textAlign="left";
+    ctx.fillStyle="#9c1622";ctx.font=`900 27px ${SHARE_FONT}`;
+    ctx.fillText("決着",72,440);
+    ctx.fillStyle=ink;ctx.font=`900 42px ${SHARE_FONT}`;
+    ctx.fillText(d.paid?"オタカラ購入で決着":"時間切れ判定で決着",72,496);
+  }
+  /* 右：自分・オタカラ・相手 */
+  const cols=[
+    {img:myImg,pos:d.myChar&&d.myChar.pos,color:(d.myChar&&d.myChar.color)||"#0b9595",
+     name:d.myName,note:(d.myChar&&d.myChar.label)||""},
+    {img:itemImg,pos:"50% 50%",color:"#fdbf36",name:d.item.name,note:d.itemLabel},
+    {img:oppImg,pos:d.oppChar&&d.oppChar.pos,color:(d.oppChar&&d.oppChar.color)||"#e1313d",
+     name:d.oppName,note:(d.oppChar&&d.oppChar.label)||""},
+  ];
+  cols.forEach((c,i)=>{
+    const x=592+i*192,y=62,w=176,h=468;
+    sharePanel(ctx,x,y,w,h,"#fffdf4");
+    ctx.fillStyle=c.color;shareRoundRect(ctx,x+10,y+10,w-20,330,14);ctx.fill();
+    shareDrawCover(ctx,c.img,x+10,y+10,w-20,330,c.pos);
+    ctx.lineWidth=4;ctx.strokeStyle=ink;
+    shareRoundRect(ctx,x+10,y+10,w-20,330,14);ctx.stroke();
+    ctx.fillStyle=c.color;ctx.fillRect(x+3,y+352,w-6,58);
+    ctx.fillStyle=ink;ctx.fillRect(x+3,y+352,w-6,5);
+    shareFitFont(ctx,c.name,w-18,32);
+    ctx.fillStyle="#fff";ctx.textAlign="center";
+    ctx.fillText(c.name,x+w/2,y+394);
+    shareFitFont(ctx,c.note,w-16,23,800);
+    ctx.fillStyle="#6b4a22";ctx.fillText(c.note,x+w/2,y+442);
+    ctx.textAlign="left";
+  });
+  /* 下帯：ゲーム名とURL */
+  ctx.fillStyle=ink;ctx.fillRect(10,552,1180,68);
+  ctx.fillStyle="#ffe9b8";ctx.font=`900 27px ${SHARE_FONT}`;
+  ctx.fillText("値引き王カード｜スマホ対応・無料・1戦約5分",36,595);
+  ctx.font=`800 21px ${SHARE_FONT}`;ctx.fillStyle="#fff";
+  ctx.textAlign="right";ctx.fillText(SHARE_URL,1164,596);ctx.textAlign="left";
+  return new Promise((resolve,reject)=>{
+    cv.toBlob(b=>b?resolve(b):reject(new Error("画像を作れなかった")),"image/png");
+  });
+}
+let shareBlobUrl="";
+async function shareResult(){
+  const d=lastResultShare;if(!d)return;
+  const btn=$("shareBtn"),label=btn.innerHTML;
+  btn.disabled=true;btn.innerHTML="結果カードを作っています…";
+  try{
+    const blob=await makeResultCardBlob(d);
+    const file=new File([blob],"nebiki-card-result.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({title:"値引き王カード",text:lastResultText,files:[file]});
+      btn.innerHTML="共有した！";
+      setTimeout(()=>{btn.innerHTML=label;btn.disabled=false},1800);
+      return;
+    }
+    /* 共有シートに画像を渡せない環境：保存と文面コピーに切り替える */
+    if(shareBlobUrl)URL.revokeObjectURL(shareBlobUrl);
+    shareBlobUrl=URL.createObjectURL(blob);
+    const copied=await copyTextToClipboard(lastResultText);
+    openModal(`<h2>結果カード</h2>
+      <img class="sharePreview" src="${shareBlobUrl}" alt="結果カード画像">
+      <p class="shareNote">${copied?"共有文面はコピー済み。":""}画像は保存ボタンか、長押しで保存できる。保存した画像と文面を貼って投稿してね。</p>
+      <div class="btnRow">
+        <a class="btn gold" href="${shareBlobUrl}" download="nebiki-card-result.png"
+          style="display:flex;align-items:center;justify-content:center;text-decoration:none">画像を保存</a>
+        <button class="btn teal" onclick="shareCopyText(this)">文面をコピー</button>
+      </div>
+      <button class="btn ghost" onclick="closeModal()">閉じる</button>`,"hasClose");
+  }catch(e){
+    if(e&&e.name==="AbortError"){/* 共有シートを閉じただけ */}
+    else showToastHtml("共有できなかった。「結果をコピー」から文面だけ送れる。");
+  }finally{
+    if(btn.innerHTML==="結果カードを作っています…"){btn.innerHTML=label;btn.disabled=false}
+  }
+}
+async function shareCopyText(btn){
+  const ok=await copyTextToClipboard(lastResultText);
+  btn.textContent=ok?"コピーした！":"コピーできなかった";
+  setTimeout(()=>{btn.textContent="文面をコピー"},1800);
+}
+window.shareCopyText=shareCopyText;
 /* ================= AI ================= */
 function aiScoreBase(id){
   const f=G.enemy,p=G.player,stage=G.stage;
@@ -6196,7 +6472,7 @@ function pvpCardTilesHTML(){
   }).join("");
 }
 function pvpInviteText(code){
-  return `『値引き王カード』ルームマッチ\n合言葉「${code}」\n開いて「ルームマッチ」→「部屋に入る」から合言葉を入れてね。\n${MAX_TURN}ターン制・1ターン${PVP_TURN_SECONDS}秒・スマホ対応・無料`;
+  return `『値引き王カード』ルームマッチで対戦しよう！\n合言葉「${code}」\n${SHARE_URL}\n開いて「ルームマッチ」→「部屋に入る」から合言葉を入れてね。相手のオタカラを買えば勝ち、買われたら負け。\nスマホ対応・無料・1戦約5分（${MAX_TURN}ターン制・1ターン${PVP_TURN_SECONDS}秒）`;
 }
 async function pvpCopyText(text,okMsg){
   try{await navigator.clipboard.writeText(text);showToastHtml(escHtml(okMsg));return}
@@ -6433,7 +6709,7 @@ function pvpApplyData(data,force){
     return;
   }
   if((state.phase==="playing"||state.phase==="over")&&state.game){
-    if(prevPhase==="pick"||prevPhase==="lobby"){resetNumberFx();hideActionFx()}
+    if(prevPhase==="pick"||prevPhase==="lobby"){resetNumberFx();hideActionFx();playedHistory=[]}
     pvpBuildLocalG();
     const g=state.game;
     const newLogs=(g.logs||[]).filter(l=>l.seq>PVP.seenLogSeq);
@@ -6981,6 +7257,7 @@ function pvpStartGame(){
   PVP.seenFxSeq=0;PVP.seenActionSeq=0;PVP.seenLogSeq=-1;PVP.processedTurnStartSeq=-1;
   PVP.timeoutKey=null;PVP.forcedKey=null;
   prevPrices={player:null,enemy:null};priceFx={player:null,enemy:null};
+  playedHistory=[];
   resetNumberFx();hideActionFx();resetInterruptLocal();
   pvpBuildLocalG();
   show("gameScreen");
@@ -7583,10 +7860,10 @@ function init(){
   };
   $("nextBtn").onclick=()=>{if(PVP){pvpRematch();return}openTreasureSelect()};
   $("homeBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}updateTitle();show("titleScreen")};
+  $("shareBtn").onclick=()=>shareResult();
   $("copyBtn").onclick=async()=>{
-    try{await navigator.clipboard.writeText(lastResultText);
-      $("copyBtn").textContent="コピーした！";
-    }catch(e){$("copyBtn").textContent="コピーできなかった"}
+    const ok=await copyTextToClipboard(lastResultText);
+    $("copyBtn").textContent=ok?"コピーした！":"コピーできなかった";
     setTimeout(()=>$("copyBtn").textContent="結果をコピー",1800);
   };
   /* ショップは×ボタンだけで閉じる。カード詳細は外側タップでも一覧に戻るだけ */
