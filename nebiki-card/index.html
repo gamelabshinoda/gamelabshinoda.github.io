@@ -3638,7 +3638,9 @@ function floatDelta(key,delta,idx){
 /* ================= 音と演出 ================= */
 function ensureAudio(){
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==="suspended"){
+  /* iPhoneでは通話や画面ロックの後に "interrupted" になることがある。
+     suspended の時だけ再開すると、そのまま無音になるので running 以外は全部再開を試みる */
+  if(audioCtx.state!=="running"){
     const p=audioCtx.resume();
     if(p&&p.catch)p.catch(()=>{});
   }
@@ -3784,36 +3786,124 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden)stopBgm();
   else if(bgmWanted&&soundOn)startBgm();
 });
-/* ファイル効果音の再生。iPhoneでは preload が効かず、未読み込みの
-   要素へ currentTime=0 してから play すると再生が始まらないことが
-   ある（購入音が聞こえなかった）。最初の操作で読み込みを始めておき、
-   鳴らす時は要素を複製して頭から再生する。複製が失敗したら元の
-   要素、それも失敗したら代替の電子音を、聞こえる大きさで鳴らす */
-let fileSfxWarmed=false;
+/* ファイル効果音の再生。購入音（レジスター）がスマホで鳴らなかった対策。
+   前の方式は鳴らすたびに画面に無い複製要素を作って play していたが、
+   iPhoneのWebViewでは複製要素が無音のまま再生扱いになり、失敗にも
+   ならないため代替音も鳴らなかった。
+   今は3段構えにする。
+   1) 本命：音源を先に読み込んでデコードし、BGMと同じWebAudio経由で鳴らす
+   2) 予備：画面に置いたままの audio 要素（重なり用に3つ）で鳴らす。
+      最初のタップで無音再生して各要素の再生許可を取っておく
+   3) 最後：どちらも鳴り始めなければ代替の電子音を鳴らす（無音にしない） */
+const FILE_SFX_IDS=["registerSfx","cardUseSfx","helpOpenSfx"];
+const fileSfxPools={};   /* id -> 画面に置いた audio 要素の配列 */
+const fileSfxBuffers={}; /* id -> デコード済みバッファ（null=読み込み中 false=失敗） */
+function fileSfxPool(id){
+  if(fileSfxPools[id])return fileSfxPools[id];
+  const base=$(id);
+  if(!base||!base.parentNode)return null;
+  const pool=[base];
+  for(let i=0;i<2;i++){
+    const c=base.cloneNode();
+    c.removeAttribute("id");c.preload="auto";
+    base.parentNode.insertBefore(c,base.nextSibling);
+    pool.push(c);
+  }
+  fileSfxPools[id]=pool;
+  return pool;
+}
+function loadFileSfxBuffer(id){
+  if(fileSfxBuffers[id]!==undefined)return;
+  const base=$(id);
+  if(!base){fileSfxBuffers[id]=false;return}
+  fileSfxBuffers[id]=null;
+  try{
+    ensureAudio();
+    fetch(base.getAttribute("src"))
+      .then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
+      .then(buf=>audioCtx.decodeAudioData(buf))
+      .then(decoded=>{fileSfxBuffers[id]=decoded})
+      .catch(()=>{fileSfxBuffers[id]=false});
+  }catch(e){fileSfxBuffers[id]=false}
+}
+/* 最初のタップ（とショップを開いた時・音をONに戻した時）に呼ぶ。
+   デコードを始めておき、要素は無音で一瞬再生して再生許可を取る。
+   許可が取れた要素は印を付けて二度と触らない。買う操作と重なっても
+   本再生側が muted を外すので、こちらの後始末で止めることはない */
 function warmFileSfx(){
-  if(fileSfxWarmed)return;fileSfxWarmed=true;
-  ["registerSfx","cardUseSfx","helpOpenSfx"].forEach(id=>{
-    const a=$(id);
-    if(a&&a.readyState<2){try{a.load()}catch(e){}}
+  FILE_SFX_IDS.forEach(id=>{
+    loadFileSfxBuffer(id);
+    const pool=fileSfxPool(id);
+    if(!pool)return;
+    pool.forEach(a=>{
+      if(a.readyState<2){try{a.load()}catch(e){}}
+      if(a.dataset.primed||a.dataset.priming||!a.paused)return;
+      a.dataset.priming="1";
+      try{
+        a.muted=true;
+        const p=a.play();
+        const done=ok=>{
+          delete a.dataset.priming;
+          if(ok)a.dataset.primed="1";
+          if(a.muted){ /* 本再生が始まっていたら muted は外れている */
+            try{a.pause();if(a.readyState>=2)a.currentTime=0}catch(e){}
+            a.muted=false;
+          }
+        };
+        if(p&&p.then)p.then(()=>done(true),()=>done(false));
+        else done(true);
+      }catch(e){delete a.dataset.priming;a.muted=false}
+    });
   });
 }
-function playFileSfx(id,volume,fallback){
-  const base=$(id);
-  if(!base){fallback();return}
-  try{ensureAudio()}catch(e){}
-  let a;
-  try{a=base.cloneNode();a.removeAttribute("id")}catch(e){a=base}
+function playFileSfxElement(id,volume,fallback){
+  const pool=fileSfxPool(id);
+  if(!pool||!pool.length){fallback();return}
+  const a=pool.find(el=>el.paused)||pool[0];
+  let settled=false;
+  const fail=()=>{
+    if(settled)return;settled=true;
+    try{a.pause()}catch(e){}
+    fallback();
+  };
   try{
-    a.preload="auto";a.volume=volume;
+    a.muted=false;a.volume=volume;
+    /* 未読み込みの要素へ currentTime=0 すると再生が始まらないことがある */
+    if(a.readyState>=2){try{a.currentTime=0}catch(e){}}
     const p=a.play();
-    if(p&&p.catch)p.catch(()=>{
-      if(a!==base){
-        try{base.volume=volume;const q=base.play();
-          if(q&&q.catch)q.catch(fallback)}
-        catch(e){fallback()}
-      }else fallback();
-    });
-  }catch(e){fallback()}
+    if(p&&p.catch)p.catch(fail);
+  }catch(e){fail();return}
+  /* 無音のまま再生扱いになる環境向けの見張り。鳴り始めていなければ
+     要素を止めて代替音へ切り替える（後から重なって鳴らないように） */
+  setTimeout(()=>{
+    if(settled)return;
+    if(a.paused&&!a.ended&&a.currentTime<0.05)fail();
+    else settled=true;
+  },350);
+}
+function playFileSfx(id,volume,fallback){
+  let settled=false;
+  const fail=()=>{if(settled)return;settled=true;fallback()};
+  try{ensureAudio()}catch(e){}
+  const buf=fileSfxBuffers[id];
+  if(buf&&audioCtx){
+    try{
+      const src=audioCtx.createBufferSource();src.buffer=buf;
+      const g=audioCtx.createGain();g.gain.value=volume;
+      src.connect(g).connect(audioCtx.destination);
+      src.start();
+      if(audioCtx.state==="running"){settled=true;return}
+      /* 再開待ち。少し待っても鳴らなければ要素再生へ切り替える */
+      setTimeout(()=>{
+        if(settled)return;
+        if(audioCtx.state==="running"){settled=true;return}
+        try{src.stop()}catch(e){}
+        playFileSfxElement(id,volume,fail);
+      },300);
+      return;
+    }catch(e){/* 要素再生へ落とす */}
+  }
+  playFileSfxElement(id,volume,fail);
 }
 const sfx={
   /* カード使用音：効果音ラボ「決定ボタンを押す12」。購入音（レジスター）とは別 */
@@ -3834,8 +3924,8 @@ const sfx={
     sfxSeq++;
     if(!soundOn)return;
     playFileSfx("registerSfx",1,()=>{
-      beep(1318,.12,"triangle",.09);
-      beep(1760,.2,"triangle",.09,null,.09);
+      beep(1318,.12,"triangle",.14);
+      beep(1760,.22,"triangle",.14,null,.09);
     });
   },
   bad(){beep(220,.2,"triangle",.04,150)},
@@ -8165,7 +8255,7 @@ function init(){
     $("soundBtnTitle").setAttribute("aria-pressed",String(soundOn));
   };
   const toggleSound=()=>{soundOn=!soundOn;syncSoundBtns();
-    if(soundOn){startBgm();sfx.coin()}else stopBgm()};
+    if(soundOn){warmFileSfx();startBgm();sfx.coin()}else stopBgm()};
   $("soundBtn").onclick=toggleSound;
   $("soundBtnTitle").onclick=toggleSound;
   /* BGMはタイトル画面から鳴らす。自動再生が止められた場合は最初の操作で開始する */
