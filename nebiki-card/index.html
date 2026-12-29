@@ -1347,7 +1347,7 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
 .shopCard.large .cdesc{max-width:100%;overflow-wrap:anywhere}
 .shopBoughtNote{margin-top:8px;background:#dcf7e6;border:2.5px solid #12a150;color:#0d7a3e;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:900;line-height:1.45;text-align:center}
 .shopCard.large .buyCardBtn{margin-top:5px;width:100%;font-size:14px;padding:9px 1px;border-radius:11px;white-space:nowrap}
-.shopCard.large .buyCardBtn small{display:block;font-size:10px;font-weight:900}
+.shopCard.large .buyCardBtn small{display:block;font-size:9px;font-weight:900;letter-spacing:-.02em}
 .shopCard.large.sold{cursor:default}
 .shopCard.large .soldNote{font-size:11.5px;font-weight:900;color:#6b4a22;line-height:1.4;
   min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -1790,6 +1790,28 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
   .actionInner{animation:none!important}
   .float{animation:none!important;opacity:1}
 }
+
+/* ===== 割り込み札（横取り・上前はね）と妨害の表示 ===== */
+.interruptBadge{position:absolute;top:-7px;left:-5px;background:#1b2f73;color:#fff;font-size:9.5px;font-weight:900;
+  border:2px solid #fff;border-radius:999px;padding:1px 7px;box-shadow:0 3px 7px rgba(20,35,90,.45);white-space:nowrap;z-index:1}
+#hand .card[class*="g-"] .ccost.surikae{background:#b3261a;color:#fff;box-shadow:0 0 0 2px #fff,0 3px 7px rgba(150,20,10,.5)}
+.costPill.surikae{background:#fde9e4;border-color:#d63a2f;color:#b3261a}
+.costPill.surikae b{color:#b3261a}
+#interruptNote{display:none;margin:6px 8px 0;background:linear-gradient(160deg,#27439e,#1b2f73);color:#fff;
+  border:3.5px solid #ffd94d;border-radius:16px;padding:9px 12px;font-weight:900;font-size:14.5px;line-height:1.5;
+  text-align:center;box-shadow:0 6px 16px rgba(20,35,90,.4)}
+#interruptNote.on{display:block}
+.sheet.interruptSheet{border:4px solid #1b2f73;background:linear-gradient(#eef3ff,#fffdf6);text-align:center}
+.interruptKicker{display:inline-block;background:#1b2f73;color:#ffd94d;font-weight:900;font-size:13px;
+  letter-spacing:.14em;border-radius:999px;padding:3px 16px}
+.sheet.interruptSheet h2{font-size:32px;color:#1b2f73;margin:8px 0 4px;line-height:1.2}
+.interruptArt{width:104px;margin:8px auto 2px;aspect-ratio:4/5;border:3.5px solid #1b2f73;border-radius:14px;overflow:hidden;background:#eef3ff}
+.interruptArt img,.interruptArt svg{width:100%;height:100%;display:block;object-fit:cover}
+.interruptText{font-size:16px;font-weight:900;line-height:1.65;color:var(--ink);margin:8px 0 2px}
+.interruptText b{color:#b3261a;font-variant-numeric:tabular-nums}
+.interruptSub{font-size:13px;font-weight:800;line-height:1.55;color:#44507a;margin:4px 0 0}
+.shopBlockBanner{margin-top:10px;background:#1b2f73;color:#fff;border:3px solid #ffd94d;border-radius:14px;
+  padding:9px 12px;font-weight:900;font-size:14.5px;line-height:1.55;text-align:center}
 </style>
 </head>
 <body>
@@ -1910,6 +1932,8 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
       <div id="dotanbaNote" role="status" aria-live="polite"></div>
     </div>
 
+    <div id="interruptNote" role="status" aria-live="polite"></div>
+
     <div id="handWrap">
       <div id="handLabel"><span>手札（タップで詳細）</span><span id="thiefWarn" style="color:#b3261a"></span><span id="handCount"></span></div>
       <div id="handBlockNote" role="alert"></div>
@@ -1985,8 +2009,8 @@ const PACKS=[
   cards:["discount","seed","tsuriage","scratch","field_gamble","common_reset"]},
  {name:"割引を伸ばすカード",learn:"割引を重ねて、一気に安くできる",
   cards:["matomegai","heiten","nebikirensa","field_shotengai","field_fukubukuro","sale","neageyokoku"]},
- {name:"相手とお金のカード",learn:"相手を止めたり、借金・投資・ギャンブルでお金を回せる",
-  cards:["goudatsu","zaiko_oshitsuke","tefuda_arashi","shakkin","toshi","keiba","pachinko","hoken","ryogae","kottouhin"]},
+ {name:"相手とお金のカード",learn:"相手を止めたり、借金・投資・ギャンブルでお金を回せる。横取り・上前はねの割り込みも使える",
+  cards:["goudatsu","zaiko_oshitsuke","tefuda_arashi","yokodori","uwamae","nefuda_surikae","jama_na_kyaku","shakkin","toshi","keiba","pachinko","hoken","ryogae","kottouhin"]},
  {name:"複雑で強いカード",learn:"スキルや偽札・転売など、複雑で強い札が使える",
   cards:["coupon","haipin","torikaesu","kyuuryoubi","hanjo","mamori","nisatsu","field_tenbai","field_black","casino","takarakuji"]},
 ];
@@ -2028,6 +2052,10 @@ const CARDS={
  mamori:{name:"守りの構え",kind:"attack",kindLabel:"スキル",desc:"【スキル】値上げカードを使うたび、次の値上げが3%分強くなる（最大+6%分）。値上げしないターンで0に戻る",w:6,buy:250,use:300},
  zaiko_oshitsuke:{name:"在庫処分押し付け",kind:"attack",kindLabel:"妨害",desc:"相手の手札に「在庫の山」を1枚入れる。使えず、売ると100円になるだけの邪魔カード。カルマ+10",w:5,buy:100,use:200},
  tefuda_arashi:{name:"手札荒らし",kind:"attack",kindLabel:"妨害",desc:"相手の手札を裏向きのまま1枚選んで捨てさせる。カルマ+5",w:5,buy:300,use:300},
+ yokodori:{name:"横取り",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手がショップ（共通棚・専用棚）でカードを買った時、その購入価格＋追加300円を払って自分の手札に入れる。相手は買えず、お金も減らない。カルマ+5。自分の番には使えない",shopDesc:"相手が買ったカードを横取りする割り込み札",w:5,buy:300,use:0},
+ uwamae:{name:"上前はね",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手のギャンブルが当たった時、儲けの30%をくすねて自分のオタカラがその分値上がりする（上限21,000円）。相手の儲けは30%減る。カルマ+5。自分の番には使えない",shopDesc:"相手のギャンブル当選の儲けをくすねる割り込み札",w:5,buy:300,use:300},
+ nefuda_surikae:{name:"値札すり替え",kind:"attack",kindLabel:"妨害",desc:"相手の手札を裏向きのまま1枚選んで、そのカードの使用価格を2倍にする（重ねるとさらに2倍）。カルマ+5",shopDesc:"相手の手札1枚の使用価格を2倍にする",w:5,buy:300,use:300},
+ jama_na_kyaku:{name:"邪魔な客",kind:"attack",kindLabel:"妨害",desc:"相手は次の自分のターン、ショップでカードを買えない（棚は見える）。カルマ+5",shopDesc:"相手の次のターンはショップで買えなくする",w:5,buy:300,use:300},
  /* 在庫の山はショップでは買えない邪魔カード。PACKSに入れないので
     ショップ・初期手札・使うカード選択には出ない */
  zaiko_yama:{name:"在庫の山",kind:"junk",kindLabel:"邪魔",desc:"使えない。売ると100円になるだけ",w:0,buy:100,use:0},
@@ -2204,13 +2232,24 @@ function newFighter(seed,income,treasure){return{seed,incomeBase:income||INCOME,
   couponSavedTotal:0,saleRemaining:0,fukuFreeUsed:false,momentum:0,
   neageBoost:false,debts:[],invests:[],pendingTax:0,gambleWin:0,tenbaiProfit:0,mood:"normal",turnsTaken:0,
   soldCount:0,missStreak:0,comeback:0,dotanbaChance:65,dotanbaReady:false,dotanbaRollTurn:-1,dotanbaResult:null,dotanbaUses:0,
-  karma:0,stunned:false,noUseStreak:0,usedThisTurn:false,couldUseThisTurn:false}}
+  karma:0,stunned:false,noUseStreak:0,usedThisTurn:false,couldUseThisTurn:false,shopBlocked:false,shopBlockNoted:false}}
 /* クーポン：カード使用額が半額。節約できる合計は最大2,000円 */
 function couponRemaining(f){return hasPassive(f,"coupon")?Math.max(0,2000-(f.couponSavedTotal||0)):0}
-function effectiveUseCost(f,id){
-  const use=CARDS[id].use;
+function effectiveUseCost(f,id,entry){
+  const use=CARDS[id].use*(entry&&entry.useMult?entry.useMult:1); /* 値札すり替えで2倍・4倍… */
   if(!f||id==="coupon"||!hasPassive(f,"coupon"))return use;
   return use-Math.min(Math.ceil(use/2),couponRemaining(f));
+}
+function useCostText(id,f,entry){
+  if(id==="yokodori")return "割り込み時 購入価格＋300円";
+  if(id==="uwamae")return `割り込み時 ${fmt(effectiveUseCost(f,id,entry))}円`;
+  return `使う時 ${fmt(effectiveUseCost(f,id,entry))}円`;
+}
+/* 一覧タイル用の短い表示（見切れ防止） */
+function useCostShortText(id){
+  if(id==="yokodori")return "割り込み時 +300円";
+  if(id==="uwamae")return `割り込み時 ${fmt(CARDS.uwamae.use)}円`;
+  return `使用 <b>${fmt(CARDS[id].use)}円</b>`;
 }
 /* セール：このターン、ショップの購入額が半額。節約できる合計は最大1,200円。
    福袋フィールド：毎ターン最初の1枚だけ購入額0円。タダの分にはセールを重ねない */
@@ -2249,10 +2288,10 @@ function gambleBack(c,stake,f){
   const base=c.consolation?Math.round(stake*c.consolation/10)*10:0;
   return f&&f.treasure==="gem"?Math.max(base,Math.round(stake/2/10)*10):base;
 }
-function cardPlayCost(c,f,id){return (f&&id?effectiveUseCost(f,id):c.use)+(isStakeGamble(c)?100:0)} /* ギャンブルは最低掛金100円も必要 */
+function cardPlayCost(c,f,id,entry){return (f&&id?effectiveUseCost(f,id,entry):c.use*(entry&&entry.useMult?entry.useMult:1))+(isStakeGamble(c)?100:0)} /* ギャンブルは最低掛金100円も必要 */
 function refreshCouldUse(f){
   const opp=G?(f===G.player?G.enemy:G.player):null;
-  if(f.hand.some((e,i)=>opp?!cardUseBlock(e.id,f,opp,i):f.seed>=cardPlayCost(CARDS[e.id],f,e.id)))
+  if(f.hand.some((e,i)=>opp?!cardUseBlock(e.id,f,opp,i):f.seed>=cardPlayCost(CARDS[e.id],f,e.id,e)))
     f.couldUseThisTurn=true;
 }
 /* 手札は {id,paid} 。paid=実際に払った購入額（初期手札は定価換算）。
@@ -2501,6 +2540,263 @@ function useDotanba(isPlayer,roll){
   if(PVP&&isPlayer)pvpPush();
   return true;
 }
+/* ================= 割り込み札（横取り・上前はね） =================
+   相手がショップで買った時／ギャンブルで当たった時、手札に割り込み札が
+   あれば「使う／見送る」を選べる。見送れば札は残る。
+   情報漏れ対策：割り込み札を持っているかどうかに関係なく、購入と
+   ギャンブル当選では毎回同じ待ち時間（1.2秒、演出2倍では0.6秒）を入れ、
+   行動した側には「相手が考え中…」と出す。持っていない・払えない・
+   見送る場合は、その待ち時間が終わってから購入／当選が確定する。
+   確認はボタンで即決し、自動では進まない（待ち時間より長く考えた場合だけ、
+   その分だけ確定が遅れる）。
+   購入・当選そのものは先に反映し、待ち時間の間は行動した側を止める
+   （買った札を使う・オタカラを買う・ターン終了はできない）。
+   横取りが決まれば札を移して買い手へ返金し、上前はねが決まれば
+   儲けの30%を引いて守る側のオタカラを値上げする。
+   ルームマッチでは pendingInterrupt を同期し、守る側の画面で決めて返す。
+   待ち時間の間、ターンの持ち時間は止まる（確定時にその分延ばす）。 */
+const INTERRUPT_IDS=["yokodori","uwamae"];
+const INTERRUPT_WAIT_MS=1200;
+let interruptDecision=null;      /* {seq,use,silent,after} 守る側の決定 */
+let interruptTimer=null;
+let interruptSettledResolve=null;
+let interruptSettledPromise=Promise.resolve();
+let interruptPromptOpen=false;
+let interruptPromptSeq=-1;
+function interruptEntry(f,type){return f?f.hand.find(e=>e.id===type)||null:null}
+function interruptUseCost(f,type){
+  const entry=interruptEntry(f,type);
+  return type==="uwamae"?effectiveUseCost(f,"uwamae",entry):0;
+}
+/* 守る側が割り込み確認を出せる状態か。払えない時は確認を出さず、
+   持っていない時と同じ待ち時間で確定させる（手札を漏らさない） */
+function canInterrupt(pending){
+  if(!pending||!G)return false;
+  const f=pending.defender==="player"?G.player:G.enemy;
+  if(!interruptEntry(f,pending.type))return false;
+  if(pending.type==="yokodori")return f.seed>=(pending.price||0)+300;
+  return f.seed>=interruptUseCost(f,"uwamae")&&(pending.skim||0)>0;
+}
+function createPendingInterrupt(data){
+  if(!G||G.over||G.pendingInterrupt)return null;
+  G.interruptSeq=(G.interruptSeq||0)+1;
+  const pending=Object.assign({},data,{
+    seq:G.interruptSeq,
+    createdAt:Date.now(),
+    waitUntil:Date.now()+fxMs(INTERRUPT_WAIT_MS),
+  });
+  G.pendingInterrupt=pending;
+  interruptDecision=null;
+  interruptSettledPromise=new Promise(r=>{interruptSettledResolve=r});
+  return pending;
+}
+function settleInterruptPromise(){
+  if(interruptSettledResolve){const fn=interruptSettledResolve;interruptSettledResolve=null;fn()}
+}
+function resetInterruptLocal(){
+  if(interruptTimer){clearTimeout(interruptTimer);interruptTimer=null}
+  interruptDecision=null;interruptPromptOpen=false;interruptPromptSeq=-1;
+  settleInterruptPromise();
+}
+/* 守る側の決定を受け付け、待ち時間が終わってから確定させる */
+function decideInterrupt(use,silent,after){
+  const pending=G&&G.pendingInterrupt;
+  if(!pending)return;
+  if(interruptDecision&&interruptDecision.seq===pending.seq)return;
+  interruptDecision={seq:pending.seq,use:!!use,silent:!!silent,after:after||null};
+  const remain=Math.max(0,(pending.waitUntil||0)-Date.now());
+  if(interruptTimer)clearTimeout(interruptTimer);
+  if(remain>0)interruptTimer=setTimeout(applyInterruptDecision,remain);
+  else applyInterruptDecision();
+}
+function applyInterruptDecision(){
+  if(interruptTimer){clearTimeout(interruptTimer);interruptTimer=null}
+  const pending=G&&G.pendingInterrupt;
+  if(!pending||!interruptDecision||interruptDecision.seq!==pending.seq)return;
+  const decision=interruptDecision;
+  interruptDecision=null;
+  interruptPromptOpen=false;
+  const before=snapState();
+  const defenderIsPlayer=pending.defender==="player";
+  const f=defenderIsPlayer?G.player:G.enemy;
+  const opp=defenderIsPlayer?G.enemy:G.player;
+  const who=defenderIsPlayer?"あなた":"相手";
+  const target=defenderIsPlayer?"相手":"あなた";
+  const cardName=CARDS[pending.type].name;
+  let used=false,msg="",sub="";
+  if(decision.use&&canInterrupt(pending)){
+    const entry=interruptEntry(f,pending.type);
+    if(pending.type==="yokodori"){
+      let idx=Number.isInteger(pending.handIndex)?pending.handIndex:-1;
+      if(!opp.hand[idx]||opp.hand[idx].id!==pending.cardId)
+        idx=opp.hand.map((e,i)=>i).filter(i=>opp.hand[i].id===pending.cardId).pop();
+      if(idx>=0){
+        const stolen=opp.hand.splice(idx,1)[0];
+        f.hand.splice(f.hand.indexOf(entry),1);
+        const pay=(pending.price||0)+300;
+        f.seed-=pay;
+        opp.seed+=(pending.price||0); /* 買い手のお金は減らない */
+        /* 買い手側の購入特典（福袋・セール・商売繁盛）はなかったことにする */
+        if(pending.free)opp.fukuFreeUsed=false;
+        if(pending.saleSaving)opp.saleRemaining=(opp.saleRemaining||0)+pending.saleSaving;
+        if(pending.hanjoApplied)opp.prosperity=Math.max(0,(opp.prosperity||0)-80);
+        opp.boughtThisTurn=!!pending.boughtBefore;
+        stolen.paid=pay;delete stolen.free;delete stolen.initial;
+        f.hand.push(stolen);
+        const warn=addKarma(f,5);
+        used=true;
+        sub=`${target}が買った『${CARDS[pending.cardId].name}』を横取り！\n${fmt(pay)}円払った｜${target}は買えず、お金は戻った`;
+        msg=`<b>${who}</b>は<b>横取り</b>！${target}が買った「${CARDS[pending.cardId].name}」を<b>${fmt(pay)}円</b>（購入価格${fmt(pending.price||0)}円＋追加300円）で横取りした。${target}は買えず、お金は減らない。カルマ+5。${warn}`;
+      }
+    }else{
+      const cost=interruptUseCost(f,"uwamae");
+      f.hand.splice(f.hand.indexOf(entry),1);
+      f.seed-=cost;
+      const couponSaving=CARDS.uwamae.use*(entry.useMult||1)-cost;
+      if(couponSaving>0)f.couponSavedTotal=(f.couponSavedTotal||0)+couponSaving;
+      const skim=pending.skim||0;
+      opp.seed-=skim;
+      opp.gambleWin=(opp.gambleWin||0)-skim;
+      /* 当たり税は、くすねた後の儲けで計算し直す */
+      const newTax=(pending.profit-skim)>2000
+        ?Math.round(((pending.profit-skim)-2000)*.2/10)*10:0;
+      opp.pendingTax=Math.max(0,(opp.pendingTax||0)-((pending.tax||0)-newTax));
+      const priceBefore=f.price; /* 守る側の自分のオタカラが値上がりする */
+      f.price=Math.min(PRICE_MAX,f.price+skim);
+      const rise=f.price-priceBefore;
+      const warn=addKarma(f,5);
+      used=true;
+      sub=`${target}の儲け${fmt(pending.profit)}円の30%＝${fmt(skim)}円をくすねた！\n${who}のオタカラ +${fmt(rise)}円 → ${fmt(f.price)}円`;
+      msg=`<b>${who}</b>は<b>上前はね</b>！${target}のギャンブルの儲け<b>${fmt(pending.profit)}円</b>の30%＝<b>${fmt(skim)}円</b>をくすね、${who}のオタカラが<b>+${fmt(rise)}円</b>値上がりした（価格${fmt(f.price)}円）。${target}の儲けは<b>${fmt(pending.profit-skim)}円</b>に減った。使用額${fmt(cost)}円、カルマ+5。${warn}`;
+    }
+  }
+  G.pendingInterrupt=null;
+  G.lastInterruptResult={seq:pending.seq,type:pending.type,used,cardId:pending.cardId||null};
+  /* ルームマッチ：待ち時間の分だけターンの持ち時間を延ばす */
+  if(PVP&&PVP.state&&PVP.state.game&&PVP.state.game.turnDeadline&&pending.createdAt)
+    PVP.state.game.turnDeadline+=Math.min(10*60*1000,Math.max(0,Date.now()-pending.createdAt));
+  if(used){
+    sfx.bigWin();shake();
+    showAction({actor:pending.defender,
+      title:`${actorName(pending.defender)}が『${cardName}』で割り込んだ！`,
+      sub,cardId:pending.type,kind:"割り込み",tier:2,ms:2100,
+      chips:diffChips(before,{hand:true})});
+    toast(msg,pending.defender);
+  }else if(!decision.silent){
+    showAction({actor:pending.defender,
+      title:`${actorName(pending.defender)}は『${cardName}』を見送った`,
+      sub:"札は手札に残る",cardId:pending.type,kind:"割り込み",ms:1300});
+    toast(`<b>${who}</b>は<b>${cardName}</b>を見送った。札は手札に残る。`,pending.defender);
+  }
+  render();
+  settleInterruptPromise();
+  if(decision.after)decision.after(used,pending);
+}
+/* 割り込み確認（守る側がプレイヤーの時）。大きく出して、ボタンで即決する */
+function openInterruptPrompt(pending){
+  if(!pending||interruptPromptSeq===pending.seq)return;
+  interruptPromptSeq=pending.seq;
+  interruptPromptOpen=true;
+  const f=G.player;
+  let title,text,sub,useLabel;
+  if(pending.type==="yokodori"){
+    const pay=(pending.price||0)+300;
+    title="横取りする？";
+    text=`相手が「${CARDS[pending.cardId].name}」を買った！<br><b>${fmt(pay)}円</b>（購入価格${fmt(pending.price||0)}円＋追加300円）払えば、自分の手札に入る。`;
+    sub="相手は買えず、お金も減らない。カルマ+5。見送れば横取りは手札に残る。";
+    useLabel=`${fmt(pay)}円払って横取り！`;
+  }else{
+    const cost=interruptUseCost(f,"uwamae");
+    const rise=Math.min(PRICE_MAX,G.player.price+(pending.skim||0))-G.player.price;
+    title="上前はねする？";
+    text=`相手のギャンブルが当たった！儲け<b>${fmt(pending.profit)}円</b>の30%＝<b>${fmt(pending.skim)}円</b>をくすねて、自分のオタカラが<b>+${fmt(rise)}円</b>値上がりする。`;
+    sub=`相手の儲けは${fmt(pending.profit-pending.skim)}円に減る。使用額${fmt(cost)}円、カルマ+5。見送れば上前はねは手札に残る。`;
+    useLabel=`上前はね！（${fmt(cost)}円）`;
+  }
+  openModal(`
+    <span class="interruptKicker">割り込み！</span>
+    <h2>${title}</h2>
+    <div class="interruptArt">${cardArt(pending.type)}</div>
+    <p class="interruptText">${text}</p>
+    <p class="interruptSub">${sub}</p>
+    <div class="btnRow" style="margin-top:14px">
+      <button type="button" class="btn" id="interruptUseBtn">${useLabel}</button>
+      <button type="button" class="btn ghost" id="interruptPassBtn">見送る</button>
+    </div>`,"interruptSheet");
+  sfx.bigWin();
+  if(navigator.vibrate)navigator.vibrate([60,40,60]);
+  const useBtn=$("interruptUseBtn"),passBtn=$("interruptPassBtn");
+  const choose=use=>{
+    useBtn.disabled=true;passBtn.disabled=true;
+    useBtn.textContent=use?"割り込み確定中…":"見送り確定中…";
+    resolvePlayerInterrupt(use);
+  };
+  useBtn.onclick=()=>choose(true);
+  passBtn.onclick=()=>choose(false);
+}
+function resolvePlayerInterrupt(use){
+  const pending=G&&G.pendingInterrupt;
+  if(!pending||pending.defender!=="player")return;
+  decideInterrupt(use,false,()=>{
+    closeModal();
+    if(PVP)pvpAfterInterruptResolve(pending);
+  });
+}
+window.resolvePlayerInterrupt=resolvePlayerInterrupt;
+/* CPU戦：CPUの行動に対して、プレイヤーが割り込めるか確認する。
+   持っていない・払えない時は、同じ待ち時間が終わるまで待ってから進む */
+async function awaitPlayerInterrupt(){
+  const pending=G&&G.pendingInterrupt;
+  if(!pending||pending.defender!=="player")return;
+  if(canInterrupt(pending)){
+    openInterruptPrompt(pending);
+    await interruptSettledPromise;
+  }else{
+    decideInterrupt(false,true,null);
+    await interruptSettledPromise;
+  }
+}
+/* CPUが守る側の判断。見送る時は手札を漏らさないよう黙って確定させる */
+function cpuDecideInterrupt(after){
+  const pending=G&&G.pendingInterrupt;
+  if(!pending||pending.defender!=="enemy"){if(after)after(false,pending);return}
+  let use=false;
+  if(canInterrupt(pending)){
+    const st=STAGES[G.stage-1];
+    if(pending.type==="yokodori"){
+      /* 高いカード（購入価格500円以上）だけ、確率で横取りする。
+         オタカラを買える時はお金を温存する */
+      if(CARDS[pending.cardId].buy>=500&&G.enemy.seed<G.enemy.price){
+        const value=aiScore(pending.cardId);
+        const chance=Math.max(.35,Math.min(.85,.30+value/160))-st.mistake*.25;
+        use=Math.random()<chance;
+      }
+    }else{
+      const skim=pending.skim||0;
+      const chance=(skim>=600?.9:skim>=300?.75:skim>=150?.5:.25)-st.mistake*.3;
+      use=Math.random()<chance;
+    }
+  }
+  decideInterrupt(use,!use,after);
+}
+/* ルームマッチ：守る側の画面で、確認を出すか、同じ待ち時間で確定させる */
+function maybeHandlePendingInterrupt(){
+  if(!PVP||!G||!G.pendingInterrupt)return;
+  const pending=G.pendingInterrupt;
+  if(pending.defender!=="player")return;
+  if(interruptDecision&&interruptDecision.seq===pending.seq)return;
+  if(canInterrupt(pending))openInterruptPrompt(pending);
+  else decideInterrupt(false,true,()=>pvpAfterInterruptResolve(pending));
+}
+function pvpAfterInterruptResolve(pending){
+  /* ギャンブル当選の後は、ドタンバ抽選も守る側の画面で判定する */
+  if(pending&&pending.type==="uwamae"&&G&&!G.over){
+    const r=rollDotanbaInterrupt(true);
+    if(r&&r.drawn)render();
+  }
+  render();
+  if(PVP)pvpPush();
+}
 /* 使っても発動しない／無駄になる条件。手札の灰色表示・詳細・ショップ・CPUで共通に使う。
    ここで止まる札は消費されない */
 function cardUseBlock(id,f,opp,index){
@@ -2511,6 +2807,14 @@ function cardUseBlock(id,f,opp,index){
     return{short:"相手の手札いっぱい",full:"相手の手札がいっぱいで、在庫の山は入らない"};
   if(id==="tefuda_arashi"&&opp&&opp.hand.length===0)
     return{short:"相手の手札なし",full:"相手の手札が0枚で、捨てさせる札がない"};
+  if(id==="nefuda_surikae"&&opp&&opp.hand.length===0)
+    return{short:"相手の手札なし",full:"相手の手札が0枚で、値札をすり替える札がない"};
+  if(id==="jama_na_kyaku"&&opp&&opp.shopBlocked)
+    return{short:"もう邪魔な客がいる",full:"相手にはもう邪魔な客がいる。次の相手のターンはショップで買えない"};
+  if(INTERRUPT_IDS.includes(id))
+    return{short:"割り込み専用",full:id==="yokodori"
+      ?"横取りは割り込み専用。相手がショップでカードを買った時に確認が出る。自分の番には使えない"
+      :"上前はねは割り込み専用。相手のギャンブルが当たった時に確認が出る。自分の番には使えない"};
   if(PASSIVE_IDS.includes(id)&&hasPassive(f,id))
     return{short:"発動中",full:`スキル「${c.name}」は発動中`};
   if(id==="hoken"&&f.shield)
@@ -2533,10 +2837,11 @@ function cardUseBlock(id,f,opp,index){
     return{short:"相手のお金なし",full:"相手のお金が0円。奪えるものがない"};
   if(id==="toshi"&&G&&G.turn>MAX_TURN-3)
     return{short:"戻る前に終了",full:`投資は3ターン後に戻る。${MAX_TURN}ターンでは戻らないので使えない`};
-  if(f.seed<cardPlayCost(c,f,id)){
-    const need=cardPlayCost(c,f,id)-f.seed;
+  const entryForCost=index>=0&&f.hand[index]&&f.hand[index].id===id?f.hand[index]:null;
+  if(f.seed<cardPlayCost(c,f,id,entryForCost)){
+    const need=cardPlayCost(c,f,id,entryForCost)-f.seed;
     if(isStakeGamble(c))
-      return{short:"お金不足",full:`使用額${fmt(effectiveUseCost(f,id))}円＋最低掛金100円で、最低${fmt(cardPlayCost(c,f,id))}円必要。あと${fmt(need)}円足りない`};
+      return{short:"お金不足",full:`使用額${fmt(effectiveUseCost(f,id,entryForCost))}円＋最低掛金100円で、最低${fmt(cardPlayCost(c,f,id,entryForCost))}円必要。あと${fmt(need)}円足りない`};
     if(id==="toshi")
       return{short:"お金不足",full:`預け金1,000円が必要。あと${fmt(need)}円足りない`};
     return{short:"お金不足",full:`自分のお金が${fmt(need)}円足りない`};
@@ -2614,6 +2919,14 @@ function dynamicNote(id,f,opp,entry){
       if((f.momentum||0)>0)notes.push(`勢い<b>${f.momentum}</b>：次の払い戻しが<b>+${f.momentum*20}%</b>。外れると勢いは0に戻る`);
       else notes.push("当たると<b>勢い+1</b>（最大3）。次の払い戻しが勢い1につき20%増える（最大+60%）");
       return notes.join("<br>")}
+    case "yokodori":return `相手がショップでカードを買った直後に、使うか見送るか確認が出る。払う額はそのカードの<b>購入価格＋300円</b>。相手は買えず、お金も減らない。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
+    case "uwamae":return `相手のギャンブルが当たった直後に、使うか見送るか確認が出る。儲けの<b>30%</b>をくすねて自分のオタカラがその分値上がりする（上限${fmt(PRICE_MAX)}円）。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
+    case "nefuda_surikae":return opp
+      ?`相手の手札は<b>${opp.hand.length}枚</b>。${opp.hand.length?"使うと裏向きのまま1枚選んで、そのカードの使用価格を<b>2倍</b>にする（相手の画面では金額札が赤く×2表示）":"すり替える札がない"}。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`
+      :"";
+    case "jama_na_kyaku":return opp&&opp.shopBlocked
+      ?`相手にはもう邪魔な客がいる。次の相手のターンはショップで買えない`
+      :`使うと、相手は次の自分のターン、ショップでカードを買えなくなる（棚は見える）。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
     default:return "";
   }
 }
@@ -2838,6 +3151,29 @@ function fieldIcon(id){
 /* アイコン画像がない札だけ記号で表示する（80x100）。手札荒らしも
    商店街ポスター風イラストを切り分けた 手札荒らしのアイコン画像（176x220）を使う */
 const SYMBOL_ART={
+ yokodori:`<rect x="3" y="3" width="74" height="94" rx="10" fill="#1b2f73" stroke="#0e1a45" stroke-width="5"/>
+   <rect x="24" y="14" width="34" height="46" rx="6" fill="#fff7e8" stroke="#ffd94d" stroke-width="4" transform="rotate(10 41 37)"/>
+   <path d="M12 62 Q30 48 48 58 L66 44" fill="none" stroke="#ffd94d" stroke-width="7" stroke-linecap="round"/>
+   <path d="M54 40 L68 42 L62 56Z" fill="#ffd94d"/>
+   <text x="40" y="90" font-size="21" font-weight="900" fill="#fff" text-anchor="middle">横取り</text>`,
+ uwamae:`<rect x="3" y="3" width="74" height="94" rx="10" fill="#1b2f73" stroke="#0e1a45" stroke-width="5"/>
+   <circle cx="30" cy="42" r="17" fill="#ffd94d" stroke="#b97a00" stroke-width="4"/>
+   <text x="30" y="50" font-size="18" font-weight="900" fill="#9a6a00" text-anchor="middle">円</text>
+   <path d="M44 58 Q58 50 62 30" fill="none" stroke="#7dff5e" stroke-width="7" stroke-linecap="round"/>
+   <path d="M50 28 L64 24 L64 40Z" fill="#7dff5e"/>
+   <text x="40" y="90" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">上前はね</text>`,
+ nefuda_surikae:`<rect x="3" y="3" width="74" height="94" rx="10" fill="#1b2f73" stroke="#0e1a45" stroke-width="5"/>
+   <path d="M16 16 L42 16 L66 40 L42 66 L16 42Z" fill="#fff7e8" stroke="#d63a2f" stroke-width="4.5" stroke-linejoin="round"/>
+   <circle cx="28" cy="28" r="5" fill="#fff" stroke="#d63a2f" stroke-width="3.5"/>
+   <text x="45" y="54" font-size="19" font-weight="900" fill="#b3261a" text-anchor="middle">×2</text>
+   <text x="40" y="90" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">値札替</text>`,
+ jama_na_kyaku:`<rect x="3" y="3" width="74" height="94" rx="10" fill="#1b2f73" stroke="#0e1a45" stroke-width="5"/>
+   <path d="M12 30 L68 30 L60 14 L20 14Z" fill="#d63a2f"/>
+   <path d="M24 14 L28 30 M40 14 L40 30 M56 14 L52 30" stroke="#fff" stroke-width="5"/>
+   <circle cx="40" cy="46" r="11" fill="#ffe3c2"/>
+   <path d="M22 72 Q26 56 40 56 Q54 56 58 72Z" fill="#ffd94d"/>
+   <path d="M18 38 L62 70 M62 38 L18 70" stroke="#ff5a4d" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+   <text x="40" y="90" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">邪魔な客</text>`,
  zaiko_yama:`<rect x="6" y="6" width="68" height="88" rx="10" fill="#e8e2d8" stroke="#6f675c" stroke-width="5"/>
    <rect x="12" y="62" width="34" height="26" rx="4" fill="#cbb99e" stroke="#6f675c" stroke-width="4"/>
    <rect x="38" y="62" width="30" height="26" rx="4" fill="#bfae94" stroke="#6f675c" stroke-width="4"/>
@@ -3474,7 +3810,8 @@ function zoneHTML(name,f,isPlayer){
       ${chainBonus(f)>0?`<span class="stackBadge">連鎖+${chainBonus(f)}%分</span>`:""}
       ${stanceBonus(f)>0?`<span class="stackBadge">構え+${stanceBonus(f)}%分</span>`:""}
       ${prosperityBonus(f)>0?`<span class="stackBadge">繁盛+${fmt(prosperityBonus(f))}円</span>`:""}
-      ${(f.saleRemaining||0)>0?`<span class="saleBadge">セール中｜購入額半額（あと${fmt(f.saleRemaining)}円まで）</span>`:""}</div>
+      ${(f.saleRemaining||0)>0?`<span class="saleBadge">セール中｜購入額半額（あと${fmt(f.saleRemaining)}円まで）</span>`:""}
+      ${f.shopBlocked?`<span class="saleBadge" style="background:linear-gradient(#27439e,#1b2f73);color:#fff;box-shadow:0 2px 0 #0e1a45">邪魔な客｜${G&&((isPlayer&&G.turnOwner==="player")||(!isPlayer&&G.turnOwner==="enemy"))?"このターンは買えない":"次のターンは買えない"}</span>`:""}</div>
     <div class="seedRow"><span class="seedLabel">お金</span>
       <span class="seedNum"><span class="countNum" data-count="seed-${isPlayer?"player":"enemy"}">${fmt(f.seed)}</span><small>円</small></span>
       <span class="income">毎ターン+${fmt(nextIncome(f))}円</span></div>
@@ -3630,8 +3967,20 @@ function render(){
       ?`<b>買われそう！</b>自分の番の最初か、相手の行動後に抽選<br>${dMeta}`
       :`ドタンバ：抽選まであと${fmt(dInfo.gapToThreshold)}円<br>${dMeta}`;
   }
+  /* 割り込み待ち：行動した側には毎回「相手が考え中…」と出す。
+     守る側がCPUの時は、手札を漏らさないよう種類は出さない */
+  const iNote=$("interruptNote");
+  if(iNote){
+    const pend=G.pendingInterrupt;
+    if(pend&&!G.over&&(pend.actor==="player"||(pend.defender==="player"&&canInterrupt(pend)))){
+      iNote.className="on";
+      iNote.textContent=pend.defender==="player"
+        ?`割り込み！『${CARDS[pend.type].name}』を使うか選べ`
+        :`相手が考え中…`;
+    }else{iNote.className="";iNote.textContent=""}
+  }
   renderShopBand();
-  $("endBtn").disabled=busy||G.over||G.turnOwner!=="player";
+  $("endBtn").disabled=busy||G.over||G.turnOwner!=="player"||!!G.pendingInterrupt;
   $("handCount").textContent=`${G.player.hand.length} / ${handMax(G.player)}枚`;
   const handLabelEl=document.querySelector("#handLabel span");
   if(handLabelEl)handLabelEl.textContent=(PVP&&G.turnOwner!=="player"&&!G.over)
@@ -3648,12 +3997,12 @@ function render(){
       :busy?"いまは使えない"
       :G.actions<=0?"このターンは3枚使った"
       :block?handBlockShort(block,id):"";
-    el.setAttribute("aria-label",`${c.name}。${c.desc}。使用額${fmt(effectiveUseCost(G.player,id))}円${entry.free?"。タダで買ったカード":""}${c.rarity?`。${c.rarity}`:""}${cantReason?`。今は使えない：${cantReason}`:""}`);
+    el.setAttribute("aria-label",`${c.name}。${c.desc}。${useCostText(id,G.player,entry)}${entry.useMult>1?`。値札すり替えで使用価格×${entry.useMult}`:""}${entry.free?"。タダで買ったカード":""}${c.rarity?`。${c.rarity}`:""}${cantReason?`。今は使えない：${cantReason}`:""}`);
     el.className=`card ${cardClass(id)}`+(cantReason?" cant":"");
     el.style.animationDelay=(i*45/fxSpeed)+"ms";
-    el.innerHTML=`${PASSIVE_IDS.includes(id)?`<span class="skillCardBadge">スキル</span>`:c.kind==="field"?`<span class="fieldCardBadge">場所</span>`:""}${entry.free?`<span class="freeBadge">タダ</span>`:id==="kottouhin"?`<span class="ageBadge">売${fmt(sellPrice(G.player,entry))}円</span>`:""}<div class="art">${cardArt(id)}</div>
+    el.innerHTML=`${PASSIVE_IDS.includes(id)?`<span class="skillCardBadge">スキル</span>`:c.kind==="field"?`<span class="fieldCardBadge">場所</span>`:INTERRUPT_IDS.includes(id)?`<span class="interruptBadge">割り込み</span>`:""}${entry.free?`<span class="freeBadge">タダ</span>`:id==="kottouhin"?`<span class="ageBadge">売${fmt(sellPrice(G.player,entry))}円</span>`:""}<div class="art">${cardArt(id)}</div>
       <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
-      <div class="ccost">${id==="zaiko_yama"?"売却100円":isStakeGamble(c)?`${fmt(cardPlayCost(c,G.player,id))}円〜`:`使用${fmt(effectiveUseCost(G.player,id))}円`}</div>`;
+      <div class="ccost${entry.useMult>1?" surikae":""}">${id==="zaiko_yama"?"売却100円":id==="yokodori"?"割り込み専用":id==="uwamae"?`割り込み${fmt(effectiveUseCost(G.player,id,entry))}円`:isStakeGamble(c)?`${fmt(cardPlayCost(c,G.player,id,entry))}円〜${entry.useMult>1?` ×${entry.useMult}`:""}`:`使用${fmt(effectiveUseCost(G.player,id,entry))}円${entry.useMult>1?` ×${entry.useMult}`:""}`}</div>`;
     el.onclick=()=>{
       if(cantReason){showHandBlock(i,c.name,cantReason,el);return}
       hideHandBlock();openZoom(i);
@@ -3679,7 +4028,7 @@ function openModal(html,cls,closeAction){
   sheet.scrollTop=0;
   $("modal").classList.add("on");
 }
-function closeModal(){shopPanelOpen=false;shopBoughtNote="";modalBackToCards=false;$("modal").classList.remove("on")}
+function closeModal(){shopPanelOpen=false;shopBoughtNote="";modalBackToCards=false;interruptPromptOpen=false;$("modal").classList.remove("on")}
 window.closeModal=closeModal;
 let zoomStake=0;
 function openZoom(index){
@@ -3687,7 +4036,7 @@ function openZoom(index){
   const viewOnly=G.turnOwner!=="player"; /* 相手の番は読むだけ。使う・売るはできない */
   const id=entry.id,c=CARDS[id];
   const isGamble=isStakeGamble(c);
-  const effUse=effectiveUseCost(G.player,id);
+  const effUse=effectiveUseCost(G.player,id,entry);
   const stakeMax=isGamble?Math.floor(Math.min(c.maxStake,G.player.seed-effUse)/100)*100:0;
   zoomStake=isGamble?Math.max(100,Math.min(200,stakeMax)):0; /* 初期値は200円から */
   const noAction=G.actions<=0;
@@ -3713,7 +4062,7 @@ function openZoom(index){
     </div>
     <div class="costRow">
       ${id==="zaiko_yama"?`<span class="costPill">売却額 <b>100円</b></span>`
-      :`<span class="costPill">${id==="toshi"?"使用額（預け金）":"使用額"} <b>${fmt(effUse)}円</b>${effUse<c.use?"（クーポンで半額）":""}</span>
+      :`<span class="costPill${entry.useMult>1?" surikae":""}">${INTERRUPT_IDS.includes(id)?useCostText(id,G.player,entry):`${id==="toshi"?"使用額（預け金）":"使用額"} <b>${fmt(effUse)}円</b>${entry.useMult>1?`（値札すり替えで×${entry.useMult}）`:""}${effUse<c.use*(entry.useMult||1)?"（クーポンで半額）":""}`}</span>
       ${entry.initial?"":`<span class="costPill">${entry.free?"購入額（福袋でタダ）":"購入額"} <b>${fmt(entry.free?0:base)}円</b></span>`}`}
       <span class="costPill">自分のお金 <b>${fmt(G.player.seed)}円</b></span>
     </div>
@@ -3771,22 +4120,22 @@ function openZoom(index){
   if(useBtn)useBtn.onclick=()=>{
     const entry=G.player.hand[index];if(!entry)return;
     const card=CARDS[entry.id];
-    /* 手札荒らしは、相手の手札を裏向きのまま1枚選んでから使う */
-    if(entry.id==="tefuda_arashi"){
+    /* 手札荒らし・値札すり替えは、相手の手札を裏向きのまま1枚選んでから使う */
+    if(entry.id==="tefuda_arashi"||entry.id==="nefuda_surikae"){
       if(busy||G.turnOwner!=="player"||G.actions<=0)return;
       if(cardUseBlock(entry.id,G.player,G.enemy,index))return;
       openTefudaPicker(index);
       return;
     }
     const stake=isStakeGamble(card)?zoomStake:0;
-    if(busy||G.turnOwner!=="player"||G.actions<=0||G.player.seed<effectiveUseCost(G.player,entry.id)+stake)return;
+    if(busy||G.pendingInterrupt||G.turnOwner!=="player"||G.actions<=0||G.player.seed<effectiveUseCost(G.player,entry.id,entry)+stake)return;
     if(cardUseBlock(entry.id,G.player,G.enemy,index))return; /* 止まったら消費しない */
     sfx.cardUse(); /* 「使う」を押した瞬間に必ず鳴らす（音OFF時は鳴らない） */
     closeModal();G.actions--;
     if(playCard(index,true,stake))afterPlayerCard();else{G.actions++;render()}
   };
   $("recycleBtn").onclick=()=>{
-    if(busy||G.over||G.turnOwner!=="player")return;
+    if(busy||G.pendingInterrupt||G.over||G.turnOwner!=="player")return;
     const e=G.player.hand[index];if(!e||!canSell(G.player,e))return;
     const price=sellPrice(G.player,e), tenbai=G.player.field==="field_tenbai"&&e.id!=="zaiko_yama";
     const gain=price-(e.paid||CARDS[e.id].buy);
@@ -3822,17 +4171,18 @@ function openZoom(index){
    中身は選ぶまで分からない。やめたらカード詳細に戻る（消費しない） */
 function openTefudaPicker(index){
   const entry=G.player.hand[index];
-  if(!entry||entry.id!=="tefuda_arashi")return;
+  if(!entry||(entry.id!=="tefuda_arashi"&&entry.id!=="nefuda_surikae"))return;
+  const isNefuda=entry.id==="nefuda_surikae";
   const n=G.enemy.hand.length;
   if(!n){openZoom(index);return}
   openModal(`
-    <h2>手札荒らし</h2>
+    <h2>${isNefuda?"値札すり替え":"手札荒らし"}</h2>
     <p style="text-align:center;font-weight:800;color:#6b4a22;line-height:1.6">
-      相手の手札（${n}枚）は裏向きのまま。<br>捨てさせる1枚を選べ。カルマ+5。</p>
+      相手の手札（${n}枚）は裏向きのまま。<br>${isNefuda?"使用価格を2倍にする1枚を選べ":"捨てさせる1枚を選べ"}。カルマ+5。</p>
     <div class="blindPickRow" role="group" aria-label="相手の裏向きの手札から1枚選ぶ">
       ${Array.from({length:n},(_,i)=>`<button type="button" class="blindPick"
         onclick="chooseTefudaTarget(${index},${i})"
-        aria-label="相手の手札の左から${i+1}枚目を捨てさせる">？<small>${i+1}枚目</small></button>`).join("")}
+        aria-label="相手の手札の左から${i+1}枚目を${isNefuda?"値札すり替えする":"捨てさせる"}">？<small>${i+1}枚目</small></button>`).join("")}
     </div>
     <div class="btnRow">
       <button type="button" class="btn ghost" onclick="openZoom(${index})">やめる</button>
@@ -3842,7 +4192,7 @@ window.openTefudaPicker=openTefudaPicker;
 window.openZoom=openZoom;
 function chooseTefudaTarget(index,targetIndex){
   const entry=G.player.hand[index];
-  if(!entry||entry.id!=="tefuda_arashi")return;
+  if(!entry||(entry.id!=="tefuda_arashi"&&entry.id!=="nefuda_surikae"))return;
   if(busy||G.turnOwner!=="player"||G.actions<=0)return;
   if(cardUseBlock(entry.id,G.player,G.enemy,index))return;
   if(targetIndex<0||targetIndex>=G.enemy.hand.length)return;
@@ -3880,16 +4230,16 @@ function shopLargeCardHTML(id,kind,i){
   const block=cardUseBlock(id,f,G.enemy,-1);
   const deadBuy=(id==="toshi"&&block&&block.short==="戻る前に終了")
     ||(PASSIVE_IDS.includes(id)&&hasPassive(f,id));
-  const cant=busy||G.over||G.turnOwner!=="player"||f.seed<price||full||deadBuy;
-  const reason=G.turnOwner!=="player"?"相手のターン":deadBuy?block.short:full?"手札いっぱい":f.seed<price?"お金不足":"";
+  const cant=busy||G.over||G.turnOwner!=="player"||f.seed<price||full||deadBuy||f.shopBlocked;
+  const reason=f.shopBlocked&&G.turnOwner==="player"?"邪魔な客で買えない":G.turnOwner!=="player"?"相手のターン":deadBuy?block.short:full?"手札いっぱい":f.seed<price?"お金不足":"";
   return `<div class="shopCard large ${cardClass(id)}" role="button" tabindex="0"
       data-shop-detail="${kind}:${i}"
-      aria-label="${shelfLabel}の${c.name}。${shopDesc(id)}。購入${fmt(price)}円、使用${fmt(effectiveUseCost(f,id))}円。タップで詳細">
+      aria-label="${shelfLabel}の${c.name}。${shopDesc(id)}。購入${fmt(price)}円、${useCostText(id,f)}。タップで詳細">
     <span class="kind">${c.kind==="field"?"場所":c.kindLabel}</span>
     <div class="art">${cardArt(id)}</div>
     <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
     <div class="cdesc">${shopDesc(id)}</div>
-    <div class="useCost">使う時 ${fmt(effectiveUseCost(f,id))}円${isStakeGamble(c)?"<br>＋掛金":""}</div>
+    <div class="useCost">${useCostText(id,f)}${isStakeGamble(c)?"<br>＋掛金":""}</div>
     <button type="button" class="btn gold buyCardBtn" data-shop-kind="${kind}" data-shop-index="${i}"
       ${cant?"disabled":""} aria-label="${c.name}を${fmt(price)}円で買う">
       ${info.free?"タダで買う":kind==="common"?`${fmt(price)}円`:`${fmt(price)}円で買う`}${reason?`<small>${reason}</small>`:""}
@@ -3901,6 +4251,7 @@ function shopPanelHTML(){
   return `<div class="shopPanelHead"><h2>ショップ</h2>
       <span>自分のお金 ${fmt(G.player.seed)}円｜手札 ${G.player.hand.length}/${handMax(G.player)}枚</span></div>
     ${shopBoughtNote?`<div class="shopBoughtNote">${shopBoughtNote}</div>`:""}
+    ${G.player.shopBlocked?`<div class="shopBlockBanner">邪魔な客がいる！このターンはショップで買えない（棚は見える）</div>`:""}
     <div class="shopShelf commonShelf">
       <div class="shopShelfHead"><b>共通の棚</b><span>取り合い｜0枚で即リセット（1ターン1回）</span></div>
       <div class="shopPanelRow" id="commonShopRow">${(G.commonShop||[null,null,null])
@@ -3948,7 +4299,7 @@ function renderShopBand(){
   if(tab&&main&&G){
     const common=(G.commonShop||[]).filter(Boolean).length;
     const personal=(G.personalShop||[]).filter(Boolean).length;
-    main.textContent=`ショップ（${common+personal}枚）`;
+    main.textContent=G.player.shopBlocked?`ショップ｜邪魔な客で買えない`:`ショップ（${common+personal}枚）`;
     tab.setAttribute("aria-label",
       `ショップを開く。共通の棚${common}枚と自分専用の棚${personal}枚`);
   }
@@ -3971,7 +4322,7 @@ function openShopDetail(kind,i){
   const block=cardUseBlock(id,f,G.enemy,-1);
   const deadBuy=(id==="toshi"&&block&&block.short==="戻る前に終了")
     ||(PASSIVE_IDS.includes(id)&&hasPassive(f,id));
-  const cant=busy||G.over||G.turnOwner!=="player"||f.seed<price||full||deadBuy;
+  const cant=busy||G.over||G.turnOwner!=="player"||f.seed<price||full||deadBuy||f.shopBlocked;
   const myFav=TREASURES[f.treasure].favored.includes(id);
   const oppFav=TREASURES[G.enemy.treasure].favored.includes(id);
   const favNote=kind==="common"
@@ -3989,17 +4340,17 @@ function openShopDetail(kind,i){
     </div>
     <div class="costRow">
       <span class="costPill">購入額 <b>${fmt(price)}円</b>${info.free?"（福袋でタダ）":info.saleSaving?`（セールで${fmt(info.base)}円から）`:""}</span>
-      <span class="costPill">使用額 <b>${fmt(effectiveUseCost(f,id))}円</b>${isStakeGamble(c)?"＋掛金":""}</span>
+      <span class="costPill">${INTERRUPT_IDS.includes(id)?useCostText(id,f):`使用額 <b>${fmt(effectiveUseCost(f,id))}円</b>${isStakeGamble(c)?"＋掛金":""}`}</span>
       ${c.rarity?`<span class="costPill">${c.rarity}</span>`:""}
     </div>
     <p style="text-align:center;font-weight:800;color:#6b4a22">${favNote}。
       自分のお金 ${fmt(f.seed)}円｜手札 ${f.hand.length}/${handMax(f)}枚
-      ${block?`<br>今は使えない：${block.full}`:""}
+      ${f.shopBlocked?`<br>邪魔な客がいる。このターンはショップで買えない。`:block&&!INTERRUPT_IDS.includes(id)?`<br>今は使えない：${block.full}`:""}
       ${full?"<br>手札がいっぱい。使うか売ろう。":""}
       ${G.turnOwner!=="player"?"<br>買えるのは自分のターンだけ。":""}</p>
     <div class="btnRow">
       <button type="button" class="btn gold" id="shopDetailBuy" ${cant?"disabled":""}>
-        ${deadBuy?block.short:info.free?"0円で買う（タダ）":`${fmt(price)}円で買う`}</button>
+        ${f.shopBlocked?"邪魔な客で買えない":deadBuy?block.short:info.free?"0円で買う（タダ）":`${fmt(price)}円で買う`}</button>
       <button type="button" class="btn ghost" onclick="openShopPanel()">ショップに戻る</button>
     </div>`,"hasClose");
   const b=$("shopDetailBuy");
@@ -4026,14 +4377,23 @@ window.rerollPersonalShop=rerollPersonalShop;
 function buyShopCard(kind,i){
   const shelf=kind==="common"?G.commonShop:G.personalShop;
   const id=shelf&&shelf[i],f=G.player;
-  if(!id||busy||G.turnOwner!=="player")return;
+  if(!id||busy||G.turnOwner!=="player"||G.pendingInterrupt)return;
+  if(f.shopBlocked){sfx.bad();showToastHtml("<b>邪魔な客がいる。</b>このターンはショップで買えない。");return}
   const info=buyPriceInfo(f,id),price=info.price;
   if(PASSIVE_IDS.includes(id)&&hasPassive(f,id)){sfx.bad();return}
   if(id==="toshi"&&G.turn>MAX_TURN-3){sfx.bad();return} /* 戻る前に終わる投資は買わせない */
   if(f.seed<price||f.hand.length>=handMax(f)){sfx.bad();return}
   const before=snapState();
+  const boughtBefore=!!f.boughtThisTurn;
+  const hanjoApplied=hasPassive(f,"hanjo");
   applyPurchase(f,id);
   const commonResult=kind==="common"?markCommonSold(i):null;
+  /* 横取りの割り込み確認。持っているかどうかに関係なく毎回同じ
+     待ち時間を入れ、その間は「相手が考え中…」と出す */
+  createPendingInterrupt({type:"yokodori",defender:"enemy",actor:"player",
+    cardId:id,price,shelfKind:kind,handIndex:f.hand.length-1,
+    free:!!info.free,saleSaving:info.saleSaving||0,hanjoApplied,boughtBefore});
+  busy=true;
   if(kind!=="common")G.personalShop[i]=null;
   sfx.register(); /* 効果音ラボ「レジスターで精算」 */
   /* 購入も行動パネルで見せる。ルームマッチの専用棚は相手には伏せる */
@@ -4067,14 +4427,21 @@ function buyShopCard(kind,i){
       :`<b>あなた</b>は自分専用の棚の「${CARDS[id].name}」を${priceNote}。`,"player");
   }
   /* 購入してもショップから退出させない。続けて買えるよう開いたまま更新する。
-     閉じるのは×ボタンだけ。詳細から買った時は棚に戻る */
-  shopBoughtNote=`「${CARDS[id].name}」を買った！続けて買える`
-    +(commonResult&&commonResult.instant?"｜共通の棚が即リセットされた":"");
+     閉じるのは×ボタンだけ。詳細から買った時は棚に戻る。
+     割り込み待ちの間は「相手が考え中…」と出し、確定してから結果を出す */
+  shopBoughtNote=`相手が考え中…`;
   const wasShopPanel=shopPanelOpen&&$("sheet").classList.contains("shopSheet");
   const modalWasOpen=$("modal").classList.contains("on");
   render(); /* パネル表示中なら renderShopBand がスクロール位置を保って中身を更新する */
   if(modalWasOpen&&!wasShopPanel)openShopPanel();
-  if(PVP)pvpPush();
+  if(PVP){pvpPush();return} /* 守る側の画面で決めて返ってくる */
+  cpuDecideInterrupt(used=>{
+    busy=false;
+    shopBoughtNote=used?`「${CARDS[id].name}」を横取りされた！お金は戻った`
+      :`「${CARDS[id].name}」を買った！続けて買える`
+        +(commonResult&&commonResult.instant?"｜共通の棚が即リセットされた":"");
+    render();
+  });
 }
 function effectsList(f,isPlayer){
   const half=isPlayer?"下半分":"上半分";
@@ -4100,6 +4467,7 @@ function effectsList(f,isPlayer){
   if(f.noUseStreak>=1)items.push(`<li>ドロボーに狙われている<small>このままカードを使わないと、あと${3-f.noUseStreak}ターンでドロボーがお金を盗んでいく</small></li>`);
   if(f.shield)items.push(`<li>保険<small>値上げ・強奪・偽札の罰金を1回防ぐ。相手の攻撃なら相手から700円もらう</small></li>`);
   if((f.saleRemaining||0)>0)items.push(`<li>セール<small>このターンはショップの購入額が半額（あと${fmt(f.saleRemaining)}円まで節約できる）</small></li>`);
+  if(f.shopBlocked)items.push(`<li>邪魔な客<small>${G&&((isPlayer&&G.turnOwner==="player")||(!isPlayer&&G.turnOwner==="enemy"))?"このターンはショップでカードを買えない（棚は見える）":"次の自分のターンはショップでカードを買えない（棚は見える）"}</small></li>`);
   if(f.field==="field_fukubukuro")items.push(`<li>福袋のタダ<small>${f.fukuFreeUsed?"このターンは使用済み。次のターンにまた最初の1枚がタダになる":"このターンはあと1枚、購入額0円で買える。タダで買ったカードは売れない"}</small></li>`);
   items.push(`<li>勢い ${f.momentum||0}<small>ギャンブルに当たるたび+1（最大3）。次の払い戻しが勢い1につき20%増える（最大+60%）。外れると0に戻る${(f.momentum||0)>0?`。今は次の払い戻し+${f.momentum*20}%`:""}</small></li>`);
   if(f.neageBoost)items.push(`<li>値上げ予告<small>次の値上げが30%になる</small></li>`);
@@ -4187,6 +4555,11 @@ const GLOSSARY=[
  ["守りの構え","スキル。値上げカードを使うたび、次の値上げが3%分強くなる（最大+6%分）。値上げしないターンが終わると0に戻る。"],
  ["在庫の山","在庫処分押し付けで相手の手札に入る邪魔カード。使えず、売ると100円になるだけ。転売・両替・廃品回収でも増えない。在庫処分押し付けを使った側はカルマ+10。"],
  ["手札荒らし","妨害カード。相手の手札を裏向きのまま1枚選んで捨てさせる。使った側はカルマ+5。相手の手札が0枚の時は使えない。捨てられたカード名はログに出る。"],
+ ["割り込み","横取りと上前はねは、自分の番には使えない割り込み専用の札。相手がショップで買った時／ギャンブルで当たった時に「使う／見送る」の確認が出る。見送れば札は手札に残る。持っているかどうかが分からないよう、購入とギャンブル当選では毎回同じ短い待ち時間（1.2秒、演出2倍では0.6秒）が入り、行動した側には「相手が考え中…」と表示される。待ち時間が終わるまで購入／当選は確定しない。"],
+ ["横取り","妨害カード（割り込み）。相手がショップ（共通棚・専用棚）でカードを買った時、その購入価格＋追加300円を払って自分の手札に入れる。相手は買えず、お金も減らない。購入300円、カルマ+5。CPUは購入価格500円以上のカードを買う時に、確率で横取りしてくる。"],
+ ["上前はね","妨害カード（割り込み）。相手のギャンブルが当たった時、儲けの30%をくすねて自分のオタカラがその分値上がりする（上限21,000円）。相手の儲けは30%減る。購入300円・使用300円、カルマ+5。"],
+ ["値札すり替え","妨害カード。相手の手札を裏向きのまま1枚選んで、そのカードの使用価格を2倍にする（重ねるとさらに2倍）。相手の画面では金額札が赤く×2と表示される。購入300円・使用300円、カルマ+5。相手の手札が0枚の時は使えない。"],
+ ["邪魔な客","妨害カード。相手は次の自分のターン、ショップでカードを買えない（棚は見えるが、買えない理由が表示される）。購入300円・使用300円、カルマ+5。"],
  ["当たり税","ギャンブルの儲けが2,000円を超えた分に20%かかる税。次の自分のターン開始時に払う。"],
  ["後攻ボーナス","後攻の人はお金+800円。最初の手札も売れる。"],
 ];
@@ -4214,6 +4587,11 @@ function howHTML(){
     <h3>ショップ：共通の棚3枚と専用の棚2枚</h3>
     <p><b>共通の棚3枚</b>は両者に同じカードが見える。どちらかが買うと相手は買えないので、渡したくないカードは先に買って止められる。買われた枠の補充は少し後だが、<b>0枚になった瞬間は新しい3枚に即リセット</b>される。即リセットは自分のターンに1回、相手のターンに1回まで。同じターンに2回目に0枚になっても即リセットは起きず、通常の補充待ちになる。最後の1枚を買うと棚が入れ替わるので、相手に新しい札を渡すかどうかも駆け引きになる。</p>
     <p><b>自分専用の棚2枚</b>は自分だけの品揃えで、自分のオタカラに寄っている。自分の手番ごとに新しい2枚に入れ替わり、引き直しもできる。</p>
+    <h3>割り込み札：横取り・上前はね</h3>
+    <p><b>横取り</b>は、相手がショップでカードを買った時に割り込んで、その購入価格＋追加300円で自分の手札に入れる札。相手は買えず、お金も減らない。<b>上前はね</b>は、相手のギャンブルが当たった時に割り込んで、儲けの30%をくすねて自分のオタカラをその分値上げする札。相手の儲けは30%減る。どちらも自分の番には使えず、確認で「使う／見送る」を選ぶ。見送れば札は残る。</p>
+    <p>持っているかどうかが分からないよう、ショップの購入とギャンブルの当選では<b>毎回同じ短い待ち時間</b>（1.2秒、演出2倍では0.6秒）が入り、「相手が考え中…」と表示される。待ち時間が終わるまで購入／当選は確定しない。</p>
+    <h3>妨害札：値札すり替え・邪魔な客</h3>
+    <p><b>値札すり替え</b>は、相手の手札を裏向きのまま1枚選んで、そのカードの使用価格を2倍にする（相手の画面では金額札が赤く×2表示）。<b>邪魔な客</b>は、相手の次のターンはショップで買えなくする（棚は見える）。</p>
     <h3>カードの買い方・使い方・売り方</h3>
     <p><b>買う</b>：真ん中のショップタブを開き、価格ボタンを押して購入額を払う。手札に入る。カードをタップすると効果の詳細が見られる。</p>
     <p><b>使う</b>：手札のカードをタップして使用額を払う。使えないカードは灰色で、タップすると赤文字で理由が出る。カードは消費されない。</p>
@@ -4248,7 +4626,7 @@ const CARD_CATEGORIES=[
  {key:"treasure",label:"オタカラ",note:"自分のオタカラを3つから選ぶ"},
  {key:"discount",label:"割引",note:"相手のオタカラを安くする札"},
  {key:"money",label:"お金",note:"お金を増やす・守る札"},
- {key:"attack",label:"妨害",note:"相手の邪魔をする札"},
+ {key:"attack",label:"妨害",note:"相手の邪魔をする札。横取り・上前はねは割り込み専用"},
  {key:"gamble",label:"ギャンブル",note:"掛金を賭けて増やす札。負けを取り返すは「スキル」"},
  {key:"field",label:"フィールド",note:"場所の札。1人1つ。貼り直すと前のはなくなる"},
  {key:"shop",label:"ショップ",note:"共通の棚を引き直す札。購入額も使用額も0円"},
@@ -4304,13 +4682,13 @@ function cardTileHTML(id,large){
   const c=CARDS[id];
   const locked=cardLocked(PACKS.findIndex(p=>p.cards.includes(id)));
   return `<button type="button" class="cardTile ${cardClass(id)}${locked?" locked":""}"
-    onclick="openCardDetail('${id}')" aria-label="${c.name}${locked?"（未解放）":""}。購入${fmt(c.buy)}円、使用${fmt(c.use)}円">
+    onclick="openCardDetail('${id}')" aria-label="${c.name}${locked?"（未解放）":""}。購入${fmt(c.buy)}円、${useCostText(id,null)}">
     ${locked?`<span class="lockBadge">未解放</span>`:""}
     <span class="kind">${c.kindLabel}</span>${c.rarity?`<br><span class="rarity">${large?c.rarity:c.rarity.split(" ")[0]}｜上限${fmt(c.maxStake)}円</span>`:""}
     <div class="art">${cardArt(id)}</div>
     <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
     ${large?`<div class="cdesc">${c.desc}</div>`:""}
-    <div class="ccosts">購入 <b>${fmt(c.buy)}円</b>${large?"　":"<br>"}使用 <b>${fmt(c.use)}円</b></div>
+    <div class="ccosts">購入 <b>${fmt(c.buy)}円</b>${large?"　":"<br>"}${useCostShortText(id)}</div>
   </button>`;
 }
 function eventListHTML(large){
@@ -4369,7 +4747,7 @@ function openCardDetail(id){
     </div>
     <div class="costRow">
       <span class="costPill">購入額 <b>${fmt(c.buy)}円</b></span>
-      <span class="costPill">使用額 <b>${fmt(c.use)}円</b></span>
+      <span class="costPill">${INTERRUPT_IDS.includes(id)?useCostText(id,null):`使用額 <b>${fmt(c.use)}円</b>`}</span>
       ${c.rarity?`<span class="costPill">掛金 <b>100〜${fmt(c.maxStake)}円</b></span>
       <span class="costPill">当たる確率 <b>${Math.round(c.chance*100)}%</b></span>
       <span class="costPill">当たれば <b>${c.mult}倍</b></span>`:""}
@@ -4436,6 +4814,7 @@ function startGame(treasureId){
      playerItem:TREASURES[myTreasure],enemyItem:TREASURES[st.treasure],
      player:newFighter(5000,INCOME,myTreasure),enemy:newFighter(st.seed,st.income,st.treasure),
      turn:1,ply:0,actions:3,turnOwner:first,first,over:false,dotanbaInterrupt:null,
+     pendingInterrupt:null,interruptSeq:0,lastInterruptResult:null,
      commonShop:[],commonRefillAt:[null,null,null],commonInstantRefillPly:-1,
      personalShop:[],enemyPersonalShop:[],rerollFreeUsed:false,enemyRerollFreeUsed:false};
   const second=first==="player"?"enemy":"player";
@@ -4451,7 +4830,7 @@ function startGame(treasureId){
   G.commonShop=newCommonShop(pool,[G.player,G.enemy],1);
   refreshPersonalShop();
   G.enemyPersonalShop=drawPersonalShop(pool,G.enemy);
-  busy=first==="enemy";logs=[];logFilter="all";
+  busy=first==="enemy";logs=[];logFilter="all";resetInterruptLocal();
   prevPrices={player:null,enemy:null};priceFx={player:null,enemy:null};
   resetNumberFx();hideActionFx();
   show("gameScreen");
@@ -4576,6 +4955,19 @@ function playEffect(id,f,opp,isPlayer,targetIndex){
       const warn=addKarma(f,5);
       bigFx("手札荒らし！！",`${target}の手札「${CARDS[dropped.id].name}」を捨てさせた（カルマ+5）`,2);
       return `<b>${who}</b>は手札荒らしを使い、${target}の手札を裏向きのまま1枚選んで捨てさせた。捨てられたのは「<b>${CARDS[dropped.id].name}</b>」。カルマ+5。${warn}`}
+    case "nefuda_surikae":{
+      const ti=Number.isInteger(targetIndex)&&targetIndex>=0&&targetIndex<opp.hand.length
+        ?targetIndex:Math.floor(Math.random()*opp.hand.length);
+      const victim=opp.hand[ti];
+      victim.useMult=Math.min(8,(victim.useMult||1)*2);
+      const warn=addKarma(f,5);
+      bigFx("値札すり替え！！",`${target}の「${CARDS[victim.id].name}」の使用価格が×${victim.useMult}になった（カルマ+5）`,2);
+      return `<b>${who}</b>は値札すり替えを使い、${target}の手札を裏向きのまま1枚選んだ。選ばれた「<b>${CARDS[victim.id].name}</b>」の使用価格が<b>×${victim.useMult}</b>になった。カルマ+5。${warn}`}
+    case "jama_na_kyaku":{
+      opp.shopBlocked=true;opp.shopBlockNoted=false;
+      const warn=addKarma(f,5);
+      bigFx("邪魔な客！！",`${target}は次の自分のターン、ショップで買えない（カルマ+5）`,2);
+      return `<b>${who}</b>は邪魔な客を送り込んだ。${target}は次の自分のターン、ショップでカードを買えない（棚は見える）。カルマ+5。${warn}`}
     case "hoken":{f.shield=1;bigFx("保険！",`${who}は攻撃を1回防いで700円もらえる`,2);
       return `<b>${who}</b>は保険に入った。値上げ・強奪・偽札の罰金を1回防げる。相手の攻撃を防いだら、相手から<b>700円</b>もらう。`}
     case "goudatsu":{
@@ -4660,6 +5052,11 @@ function gamble(id,f,opp,isPlayer,who,fxX){
     f.momentum=Math.min(3,momentumBefore+1);
     f.seed+=pay;f.gambleWin+=profit;
     const tax=gambleTax(f,opp,profit);
+    /* 上前はねの割り込み確認。持っているかどうかに関係なく毎回同じ
+       待ち時間を入れるため、当選のたびに必ず作る */
+    createPendingInterrupt({type:"uwamae",defender:isPlayer?"enemy":"player",
+      actor:isPlayer?"player":"enemy",cardId:id,profit,
+      skim:Math.round(profit*.3/10)*10,tax});
     const fxNote=`${f.treasure==="gem"?"運命の宝石で1.5倍":""}${momentumBefore>0?`${f.treasure==="gem"?"・":""}勢い${momentumBefore}で払い戻し+${momentumBefore*20}%`:""}`;
     if(pay>=6000)bigFx(label+"\n大当たり！！",`${who}は掛金${fmt(stake)}円で${fmt(pay)}円受け取った${fxNote?`（${fxNote}）`:""}｜勢い${f.momentum}`,3);
     else bigFx(label+"\n大当たり！！",`${who}は掛金${fmt(stake)}円で${fmt(pay)}円受け取った${fxNote?`（${fxNote}）`:""}｜勢い${f.momentum}`,pay>=2000?2:1);
@@ -4688,6 +5085,7 @@ function startTurnEffects(f,opp,isPlayer){
   f.usedThisTurn=false;f.couldUseThisTurn=false;
   f.usedDiscountThisTurn=false;f.usedTsuriageThisTurn=false;f.boughtThisTurn=false;
   f.fukuFreeUsed=false; /* 福袋のタダは毎ターン最初の1枚だけ */
+  f.shopBlockNoted=false; /* 邪魔な客の表示はそのターンに1回 */
   f.saleRemaining=0; /* セールはそのターンだけ */
   if(f.turnsTaken>0){
     f.hand.forEach(e=>{e.age=(e.age||0)+1}); /* 骨董品は手札で温まる */
@@ -4755,7 +5153,7 @@ function playCard(index,isPlayer,stake,targetIndex){
   const block=cardUseBlock(id,f,opp,index);
   const stakeAmt=isStakeGamble(c)
     ?Math.max(100,Math.min(c.maxStake,Number.isFinite(stake)&&stake>0?stake:200)):0;
-  const effUse=effectiveUseCost(f,id);
+  const effUse=effectiveUseCost(f,id,entry);
   /* お金・使用額・掛金に NaN が混じったら使わせない（お金を壊さない） */
   if(!Number.isFinite(f.seed)||!Number.isFinite(effUse)||!Number.isFinite(stakeAmt))return false;
   if(block||f.seed<effUse+stakeAmt){
@@ -4775,7 +5173,7 @@ function playCard(index,isPlayer,stake,targetIndex){
     floatDelta(isPlayer?"seed-player":"seed-enemy",-(effUse+f._stake),0);
     if(lastActual)lastActual[isPlayer?"seed-player":"seed-enemy"]=f.seed;
   }
-  const couponSaving=c.use-effUse;
+  const couponSaving=c.use*(entry.useMult||1)-effUse;
   if(couponSaving>0)f.couponSavedTotal=(f.couponSavedTotal||0)+couponSaving;
   f.mood="normal";opp.mood="normal";
   setFxActor(isPlayer?"player":"enemy");
@@ -4820,13 +5218,24 @@ function playCard(index,isPlayer,stake,targetIndex){
 }
 function afterPlayerCard(){
   if(G.player.seed>=G.player.price)say("player","買える！今だ！");
+  /* ギャンブル当選の割り込み待ち。持っているかどうかに関係なく
+     同じ待ち時間を入れ、その間は行動できない */
+  if(G.pendingInterrupt&&G.pendingInterrupt.type==="uwamae"){
+    busy=true;render();
+    if(PVP){pvpPush();return} /* 守る側の画面で決めて返ってくる */
+    cpuDecideInterrupt(()=>{
+      busy=false;render();
+      cpuDotanbaInterrupt();
+    });
+    return;
+  }
   render();
   /* 相手側の割り込み判定。CPU戦はCPUがその場で判断し、ルームマッチは相手の判断待ちになる */
   if(PVP){const r=rollDotanbaInterrupt(false);if(r&&r.drawn){busy=true;render()}if(r)pvpPush()}
   else cpuDotanbaInterrupt();
 }
 function buyTreasure(isPlayer){
-  if(G.over)return;
+  if(G.over||G.pendingInterrupt)return; /* 割り込み待ちの間は買えない */
   const f=isPlayer?G.player:G.enemy;
   if(f.seed<f.price)return;
   G.over=true;busy=true;closeModal();
@@ -4935,7 +5344,7 @@ function finish(playerWon,paid,refund,draw){
     $("unlockChips").innerHTML=`<p style="margin:4px 0 2px;font-weight:900;color:#0a5a63">${unlocked.name}｜${unlocked.learn}</p>`
       +`<ul class="fxList" style="text-align:left">`+unlocked.cards.map(id=>{
       const c=CARDS[id];
-      return `<li>${c.name}｜購入${fmt(c.buy)}円 / 使用${fmt(c.use)}円<small>${c.desc}</small></li>`;
+      return `<li>${c.name}｜購入${fmt(c.buy)}円 / ${useCostText(id,null)}<small>${c.desc}</small></li>`;
     }).join("")+`</ul>`;
     $("nextBtn").textContent=`ステージ${stageByMode[mode]}へ｜${STAGES[stageByMode[mode]-1].enemy}`;
   }else{
@@ -4991,6 +5400,10 @@ function aiScoreBase(id){
     case "mamori":return hasPassive(f,"mamori")?0:28+fav+early*2+(f.hand.some(e=>e.id==="tsuriage")?14:0);
     case "zaiko_oshitsuke":return p.hand.length>=handMax(p)?0:16+fav+p.hand.length*5;
     case "tefuda_arashi":return p.hand.length===0?0:18+fav+p.hand.length*5+(p.hand.length>=4?8:0)+(danger?10:0)-karmaPenalty/2;
+    case "yokodori":return f.hand.some(e=>e.id==="yokodori")?14:30+fav+early*2-karmaPenalty/2;
+    case "uwamae":return f.hand.some(e=>e.id==="uwamae")?14:28+fav+(p.treasure==="gem"?12:0)+early*2-karmaPenalty/2;
+    case "nefuda_surikae":return p.hand.length===0?0:18+fav+p.hand.length*5+(danger?8:0)-karmaPenalty/2;
+    case "jama_na_kyaku":return p.shopBlocked?0:27+fav+(p.hand.length<=2?12:p.hand.length<=3?6:0)+(danger?8:0)-karmaPenalty/2;
     case "zaiko_yama":return -10; /* 使えない。売る方が得 */
     case "nisatsu":return 38+(gap<2000?12:0)-karmaPenalty-(f.shield?-6:0);
     case "coupon":return hasPassive(f,"coupon")?0:34+early*3+(f.hand.length>=3?12:0);
@@ -5038,7 +5451,7 @@ function aiScore(id){
   if(enablesBuy)s+=70;
   if(final){
     if(["sale","kyuuryoubi","toshi","torikaesu","nebikirensa","hanjo","mamori","zaiko_oshitsuke",
-        "field_black","field_fukubukuro","tefuda_arashi"].includes(id))s=Math.min(s,8);
+        "field_black","field_fukubukuro","tefuda_arashi","nefuda_surikae","jama_na_kyaku"].includes(id))s=Math.min(s,8);
     if(id==="shakkin"&&!enablesBuy)s=Math.min(s,6); /* 借金は判定で返済分が引かれる */
     if(["discount","matomegai","heiten","seed","tsuriage","goudatsu"].includes(id))s+=22;
     if(isStakeGamble(CARDS[id]))
@@ -5083,10 +5496,10 @@ function isWasted(f,id,index){
 }
 /* CPUの掛金。序盤は少額。終盤は、勝てば買える額まで上げる。
    最終ターンに判定で勝っていれば最小、負けていれば大きく賭ける */
-function aiStake(id){
+function aiStake(id,entry){
   const c=CARDS[id],f=G.enemy;
   if(!isStakeGamble(c))return 0;
-  const affordable=Math.floor((f.seed-effectiveUseCost(f,id))/100)*100;
+  const affordable=Math.floor((f.seed-effectiveUseCost(f,id,entry))/100)*100;
   let s=[200,300,600,1000][G.stage-1]; /* CPUも少額から賭ける */
   if(f.treasure==="gem")s=Math.round(s*1.5/100)*100; /* 運命の宝石は強気に賭ける */
   if(f.price-f.seed>3500)s=Math.round(s*1.5/100)*100;
@@ -5094,7 +5507,7 @@ function aiStake(id){
     const gap=f.price-f.seed;
     if(gap>0){
       const mult=c.mult*(f.treasure==="gem"?1.5:1)*momentumRate(f);
-      const need=Math.ceil((gap+effectiveUseCost(f,id))/(mult-1)/100)*100; /* 当たれば買える掛金 */
+      const need=Math.ceil((gap+effectiveUseCost(f,id,entry))/(mult-1)/100)*100; /* 当たれば買える掛金 */
       if(need<=c.maxStake)s=Math.max(s,need);
     }
   }
@@ -5111,6 +5524,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,fxMs(ms))); /* 演出速度で割る 
    専用棚の内容は秘密。専用棚の引き直しはCPUも毎手番1回無料 */
 async function aiShop(extraBuys){
   const f=G.enemy,st=STAGES[G.stage-1];
+  if(f.shopBlocked){
+    if(!f.shopBlockNoted){
+      f.shopBlockNoted=true;
+      const bp=showAction({actor:"enemy",title:`${enemyName()}はショップで買えない！`,
+        sub:"邪魔な客がいる｜棚は見えるが買えない",cardId:"jama_na_kyaku",kind:"妨害",ms:1500});
+      toast(`<b>相手</b>は邪魔な客がいて、このターンはショップで買えない。`,"enemy");
+      render();await bp;
+    }
+    return;
+  }
   if(!extraBuys&&Math.random()<st.mistake*.55)return; /* 買い忘れる隙。序盤ほど多い */
   for(let n=0;n<(extraBuys||st.shop);n++){
     if(f.hand.length>=handMax(f))break;
@@ -5133,7 +5556,7 @@ async function aiShop(extraBuys){
         if(id==="toshi"&&G.turn>MAX_TURN-3)continue;
         if(gap<=1300&&!["discount","matomegai","heiten","seed","shakkin","nisatsu","tsuriage","goudatsu","sale"].includes(id))continue;
         if(G.turn>=12&&!["discount","matomegai","heiten","seed","nisatsu","tsuriage","goudatsu","shakkin",
-            "scratch","keiba","pachinko","casino","takarakuji"].includes(id))continue; /* 終盤は今すぐ効く札だけ */
+            "scratch","keiba","pachinko","casino","takarakuji","yokodori","uwamae","jama_na_kyaku"].includes(id))continue; /* 終盤は今すぐ効く札だけ */
         if(G.turn>=MAX_TURN&&judgementInfo(f).gap<judgementInfo(G.player).gap
             &&["scratch","keiba","pachinko","casino","takarakuji","shakkin","nisatsu"].includes(id))continue; /* 判定で勝っていれば賭けない */
         let sc=aiScore(id)-price/42+Math.random()*10;
@@ -5163,9 +5586,16 @@ async function aiShop(extraBuys){
     }
     if(!best)break;
     const before=snapState();
+    const boughtBefore=!!f.boughtThisTurn;
+    const hanjoApplied=hasPassive(f,"hanjo");
     const bought=applyPurchase(f,best.id);
     const aiCommonResult=best.kind==="common"?markCommonSold(best.index):null;
     if(best.kind!=="common")G.enemyPersonalShop[best.index]=null;
+    /* 横取りの割り込み確認。毎回同じ待ち時間を入れる */
+    createPendingInterrupt({type:"yokodori",defender:"player",actor:"enemy",
+      cardId:best.id,price:bought.info.price,shelfKind:best.kind,
+      handIndex:f.hand.length-1,free:!!bought.info.free,
+      saleSaving:bought.info.saleSaving||0,hanjoApplied,boughtBefore});
     const buyPanel=best.kind==="common"
       ?showAction({actor:"enemy",
         title:`${enemyName()}が共通の棚で『${CARDS[best.id].name}』を買った！`,
@@ -5195,6 +5625,8 @@ async function aiShop(extraBuys){
         :`<b>相手</b>は自分の専用棚でカードを1枚買った。内容は秘密。`,"enemy");
     }
     render();await buyPanel;
+    await awaitPlayerInterrupt(); /* 横取り確認（持っていない時も同じ待ち時間） */
+    if(!G||G.over)return;
   }
 }
 /* 手札を売ればオタカラに届く時は、評価の低い札から売って買いにいく */
@@ -5328,6 +5760,7 @@ async function startPlayerTurn(){
   const dRoll=rollDotanbaAtTurnStart(true);
   cpuDotanbaInterrupt(); /* 収入で相手が買われそうなら、CPUが割り込んでくる */
   const turnHtml=(pmsgs.length?pmsgs.join("<br>")+"<br>":"")+`<b>${G.turn}ターン目。あなたの番。</b>`
+    +(G.player.shopBlocked?`<br><b>邪魔な客がいる。このターンはショップで買えない。</b>`:"")
     +(G.turn>=MAX_TURN-2?`<br><b>あと${MAX_TURN-G.turn+1}ターン。</b>買えなければ「あと何円」で判定。同点は引き分け。`:"")
     +(G.player.noUseStreak>=2?"<br><b>使わないとドロボーがお金を盗んでいく。</b>":G.player.noUseStreak>=1?"<br><b>あと2ターンでドロボーが盗んでいく。</b>":"");
   toast(turnHtml);
@@ -5339,8 +5772,9 @@ async function startPlayerTurn(){
   render();
 }
 async function endPlayerTurn(skipThief){
-  if(!G||G.over)return;
+  if(!G||G.over||G.pendingInterrupt)return;
   if(PVP){await pvpEndTurn(skipThief);return}
+  G.player.shopBlocked=false; /* 邪魔な客はそのターンで終わる */
   expireDotanba(G.player);
   endTurnDecay(G.player); /* 連鎖・構え・商売繁盛の減衰 */
   busy=true;closeModal();
@@ -5422,7 +5856,7 @@ async function aiTurn(){
     let best=-1,bestScore=(a===0&&G.enemy.noUseStreak>=2)?-999
       :st.threshold-(G.turn>=12?12:G.turn>=10?6:0);
     const playable=G.enemy.hand.map((e,i)=>i)
-      .filter(i=>G.enemy.seed>=cardPlayCost(CARDS[G.enemy.hand[i].id],G.enemy,G.enemy.hand[i].id)&&!isWasted(G.enemy,G.enemy.hand[i].id,i));
+      .filter(i=>G.enemy.seed>=cardPlayCost(CARDS[G.enemy.hand[i].id],G.enemy,G.enemy.hand[i].id,G.enemy.hand[i])&&!isWasted(G.enemy,G.enemy.hand[i].id,i));
     if(!playable.length)break;
     const mistakeP=st.mistake*(G.turn>=12?.2:G.turn>=10?.5:1);
     if(Math.random()<mistakeP){
@@ -5432,7 +5866,7 @@ async function aiTurn(){
       const scored=[];
       G.enemy.hand.forEach((entry,i)=>{
         const id=entry.id;
-        if(G.enemy.seed<cardPlayCost(CARDS[id],G.enemy,id))return;
+        if(G.enemy.seed<cardPlayCost(CARDS[id],G.enemy,id,entry))return;
         if(!(a===0&&G.enemy.noUseStreak>=2)
            &&gap<=nextIncome(G.enemy)&&!["discount","matomegai","heiten","nisatsu","seed","shakkin","tsuriage","goudatsu"].includes(id))return;
         if(isWasted(G.enemy,id,i))return;
@@ -5443,7 +5877,7 @@ async function aiTurn(){
         /* 最終ターン、判定で勝っていれば賭けや借金で崩さない */
         if(G.turn>=MAX_TURN&&judgementInfo(G.enemy).gap<judgementInfo(G.player).gap
            &&["scratch","keiba","pachinko","casino","takarakuji","shakkin","nisatsu"].includes(id))return;
-        scored.push({i,s:aiScore(id)-effectiveUseCost(G.enemy,id)/60+Math.random()*st.rand});
+        scored.push({i,s:aiScore(id)-effectiveUseCost(G.enemy,id,entry)/60+Math.random()*st.rand});
       });
       scored.sort((x,y)=>y.s-x.s);
       if(scored.length&&scored[0].s>bestScore){
@@ -5455,9 +5889,12 @@ async function aiTurn(){
     }
     if(best<0)break;
     const playedId=G.enemy.hand[best].id;
-    const played=playCard(best,false,isStakeGamble(CARDS[playedId])?aiStake(playedId):0);
+    const playedEntry=G.enemy.hand[best];
+    const played=playCard(best,false,isStakeGamble(CARDS[playedId])?aiStake(playedId,playedEntry):0);
     if(!played)break;
     await lastActionPromise; /* 行動パネルを読み終わってから次へ */
+    await awaitPlayerInterrupt(); /* 上前はね確認（持っていない時も同じ待ち時間） */
+    if(!G||G.over)return;
     await awaitPlayerDotanbaInterrupt(); /* 宝くじ等で増えた直後に割り込める。買われる前に判定する */
     if(!G||G.over)return;
     if(playedId==="sale"&&!G.over){await aiShop(2);if(aiShouldBuy()){buyTreasure(false);return}} /* セールの後に買い足す */
@@ -5474,6 +5911,7 @@ async function aiTurn(){
 }
 async function finishEnemyTurn(skipThief){
   if(!G||G.over)return;
+  G.enemy.shopBlocked=false; /* 邪魔な客はそのターンで終わる */
   expireDotanba(G.enemy);
   endTurnDecay(G.enemy); /* 連鎖・構え・商売繁盛の減衰 */
   if(!skipThief){
@@ -5580,8 +6018,8 @@ function pvpGenerateCode(){
 const PVP_PRESETS=[
  {key:"all",label:"全部",ids:null},
  {key:"basic",label:"はじめの6種",ids:["discount","seed","tsuriage","scratch","field_gamble","common_reset"]},
- {key:"discount",label:"割引バトル",ids:["discount","matomegai","heiten","nebikirensa","sale","coupon","seed","tsuriage","neageyokoku","mamori","hoken","field_shotengai","common_reset"]},
- {key:"gamble",label:"ギャンブル大会",ids:["scratch","keiba","pachinko","casino","takarakuji","torikaesu","field_gamble","seed","discount","tsuriage","hoken","common_reset"]},
+ {key:"discount",label:"割引バトル",ids:["discount","matomegai","heiten","nebikirensa","sale","coupon","seed","tsuriage","neageyokoku","mamori","hoken","field_shotengai","common_reset","yokodori","nefuda_surikae","jama_na_kyaku"]},
+ {key:"gamble",label:"ギャンブル大会",ids:["scratch","keiba","pachinko","casino","takarakuji","torikaesu","field_gamble","seed","discount","tsuriage","hoken","common_reset","uwamae","yokodori","jama_na_kyaku"]},
 ];
 function pvpPresetIds(key){
   const pr=PVP_PRESETS.find(x=>x.key===key);
@@ -5615,12 +6053,12 @@ function pvpCardTilesHTML(){
     const c=CARDS[id],on=pvpCardSelection.has(id);
     return `<button type="button" class="cardTile pvpTile ${cardClass(id)}${on?" on":" off"}"
       aria-pressed="${on}" onclick="togglePvpCard('${id}')"
-      aria-label="${c.name}を${on?"使わない":"使う"}。購入${fmt(c.buy)}円、使用${fmt(c.use)}円">
+      aria-label="${c.name}を${on?"使わない":"使う"}。購入${fmt(c.buy)}円、${useCostText(id,null)}">
       <span class="pvpState">${on?"使う":"使わない"}</span>
       <span class="kind">${c.kindLabel}</span>${c.rarity?`<br><span class="rarity">${c.rarity.split(" ")[0]}</span>`:""}
       <div class="art">${cardArt(id)}</div>
       <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
-      <div class="ccosts">購入 <b>${fmt(c.buy)}円</b><br>使用 <b>${fmt(c.use)}円</b></div>
+      <div class="ccosts">購入 <b>${fmt(c.buy)}円</b><br>${useCostShortText(id)}</div>
     </button>`;
   }).join("");
 }
@@ -5658,7 +6096,7 @@ function pvpResetLocal(){
   if(PVP&&PVP.unsub){try{PVP.unsub()}catch(e){}}
   if(pvpHeartbeatTimer){clearInterval(pvpHeartbeatTimer);pvpHeartbeatTimer=null}
   if(pvpTickTimer){clearInterval(pvpTickTimer);pvpTickTimer=null}
-  PVP=null;G=null;busy=false;logs=[];
+  PVP=null;G=null;busy=false;logs=[];resetInterruptLocal();
   const wb=$("waitBanner");if(wb)wb.classList.remove("on");
 }
 async function pvpCreateRoom(){
@@ -5827,6 +6265,7 @@ function pvpApplyData(data,force){
   }
   const prevPhase=PVP.state?PVP.state.phase:null;
   const prevTurnOwner=(PVP.state&&PVP.state.game)?PVP.state.game.turnOwner:null;
+  const prevPending=(PVP.state&&PVP.state.game)?PVP.state.game.pendingInterrupt:null;
   PVP.version=version;PVP.hostUid=data.host;PVP.guestUid=data.guest||"";
   if(data.host===PVP.uid)PVP.role="host";
   else if(data.guest===PVP.uid)PVP.role="guest";
@@ -5898,7 +6337,17 @@ function pvpApplyData(data,force){
       pvpUpdateRematchUI();
       return;
     }
+    /* 割り込み待ちが終わったら、行動した側の表示を確定に切り替える */
+    if(prevPending&&!g.pendingInterrupt&&prevPending.actor===PVP.role){
+      settleInterruptPromise();
+      const lir=g.lastInterruptResult;
+      if(prevPending.type==="yokodori"&&lir&&lir.cardId)
+        shopBoughtNote=lir.used?`「${CARDS[lir.cardId].name}」を横取りされた！お金は戻った`
+          :`「${CARDS[lir.cardId].name}」を買った！続けて買える`;
+    }
     show("gameScreen");render();
+    /* 守る側なら、割り込み確認を出すか、同じ待ち時間で確定させる */
+    if(state.phase==="playing")maybeHandlePendingInterrupt();
     if(state.phase==="playing"&&(prevPhase==="pick"||prevPhase==="lobby")){
       /* 伏せていたオタカラは、対戦開始と同時に両者へ公開される */
       setFxActor(null);
@@ -5975,7 +6424,8 @@ function pvpSanitizeState(state){
     const f=g.fighters&&g.fighters[role];
     if(f){
       f.hand=Array.isArray(f.hand)?f.hand.filter(e=>e&&CARDS[e.id]).slice(0,10)
-        .map(e=>({id:e.id,paid:num(e.paid,CARDS[e.id].buy),initial:!!e.initial,free:!!e.free,age:num(e.age,0)})):[];
+        .map(e=>({id:e.id,paid:num(e.paid,CARDS[e.id].buy),initial:!!e.initial,free:!!e.free,age:num(e.age,0),
+          useMult:[1,2,4,8].includes(e.useMult)?e.useMult:1})):[];
       if(f.field&&!(CARDS[f.field]&&CARDS[f.field].kind==="field"))f.field=null;
       if(!TREASURES[f.treasure])f.treasure=state.treasures[role]||"pot";
       delete f.dotanbaUsed; /* 旧仕様の「1対戦1回」フラグは捨てる */
@@ -5995,6 +6445,7 @@ function pvpSanitizeState(state){
       f.discountChain=Math.max(0,Math.min(6,num(f.discountChain,0)));
       f.guardStance=Math.max(0,Math.min(6,num(f.guardStance,0)));
       f.prosperity=Math.max(0,Math.min(320,num(f.prosperity,0)));
+      f.shopBlocked=!!f.shopBlocked;f.shopBlockNoted=!!f.shopBlockNoted;
       f.usedDiscountThisTurn=!!f.usedDiscountThisTurn;
       f.usedTsuriageThisTurn=!!f.usedTsuriageThisTurn;
       f.boughtThisTurn=!!f.boughtThisTurn;
@@ -6014,6 +6465,29 @@ function pvpSanitizeState(state){
     ?{defender:g.dotanbaInterrupt.defender,
       deadline:Number.isFinite(g.dotanbaInterrupt.deadline)?g.dotanbaInterrupt.deadline:Date.now()+DOTANBA_INTERRUPT_MS}
     :null;
+  /* 割り込み待ち（横取り・上前はね）。毎回同じ待ち時間で確定する */
+  g.interruptSeq=Math.max(0,Math.min(9999,num(g.interruptSeq,0)));
+  const pi=g.pendingInterrupt;
+  g.pendingInterrupt=(pi&&INTERRUPT_IDS.includes(pi.type)
+    &&["host","guest"].includes(pi.defender)&&["host","guest"].includes(pi.actor)
+    &&pi.defender!==pi.actor&&CARDS[pi.cardId])
+    ?{seq:Math.max(0,Math.min(9999,num(pi.seq,0))),type:pi.type,
+      defender:pi.defender,actor:pi.actor,cardId:pi.cardId,
+      price:Math.max(0,Math.min(10000,num(pi.price,0))),
+      profit:Math.max(0,Math.min(100000,num(pi.profit,0))),
+      skim:Math.max(0,Math.min(100000,num(pi.skim,0))),
+      tax:Math.max(0,Math.min(100000,num(pi.tax,0))),
+      shelfKind:pi.shelfKind==="common"?"common":"personal",
+      handIndex:Math.max(-1,Math.min(10,Math.round(num(pi.handIndex,-1)))),
+      free:!!pi.free,saleSaving:Math.max(0,Math.min(1200,num(pi.saleSaving,0))),
+      hanjoApplied:!!pi.hanjoApplied,boughtBefore:!!pi.boughtBefore,
+      createdAt:Number.isFinite(pi.createdAt)?pi.createdAt:Date.now(),
+      waitUntil:Number.isFinite(pi.waitUntil)?pi.waitUntil:Date.now()}
+    :null;
+  const lir=g.lastInterruptResult;
+  g.lastInterruptResult=(lir&&INTERRUPT_IDS.includes(lir.type))
+    ?{seq:Math.max(0,Math.min(9999,num(lir.seq,0))),type:lir.type,used:!!lir.used,
+      cardId:CARDS[lir.cardId]?lir.cardId:null}:null;
   const hadCommon=Array.isArray(g.commonShop);
   g.commonShop=hadCommon
     ?g.commonShop.slice(0,3).map(id=>isShopCard(id)?id:null):[null,null,null];
@@ -6046,10 +6520,18 @@ function pvpBuildLocalG(){
     rerollFreeUsed:!!g.rerollFree[role],enemyRerollFreeUsed:false,
     dotanbaInterrupt:g.dotanbaInterrupt
       ?{defender:g.dotanbaInterrupt.defender===role?"player":"enemy",deadline:g.dotanbaInterrupt.deadline}
-      :null};
+      :null,
+    pendingInterrupt:g.pendingInterrupt
+      ?Object.assign({},g.pendingInterrupt,{
+          defender:g.pendingInterrupt.defender===role?"player":"enemy",
+          actor:g.pendingInterrupt.actor===role?"player":"enemy"})
+      :null,
+    interruptSeq:g.interruptSeq||0,
+    lastInterruptResult:g.lastInterruptResult||null};
   logs=g.logs||[];
   /* 相手の割り込み判断待ちの間は、自分の番でも行動できない */
   busy=G.over||G.turnOwner!=="player"||g.turnStartFor===role
+    ||!!G.pendingInterrupt
     ||!!(G.dotanbaInterrupt&&G.dotanbaInterrupt.defender==="enemy");
 }
 function pvpSyncLocalToState(){
@@ -6066,6 +6548,13 @@ function pvpSyncLocalToState(){
   g.dotanbaInterrupt=G.dotanbaInterrupt
     ?{defender:G.dotanbaInterrupt.defender==="player"?role:opp,deadline:G.dotanbaInterrupt.deadline}
     :null;
+  g.pendingInterrupt=G.pendingInterrupt
+    ?Object.assign({},G.pendingInterrupt,{
+        defender:G.pendingInterrupt.defender==="player"?role:opp,
+        actor:G.pendingInterrupt.actor==="player"?role:opp})
+    :null;
+  g.interruptSeq=G.interruptSeq||0;
+  g.lastInterruptResult=G.lastInterruptResult||null;
   g.logs=logs;
 }
 /* 書き込みは直列化し、相手の新しい書き込み（時間切れ処理・退出など）を
@@ -6344,6 +6833,7 @@ function pvpStartGame(){
   const commonShop=newCommonShop(pool,[fighters.host,fighters.guest],1);
   state.game={turn:1,ply:0,actions:3,turnOwner:first,first,over:false,winner:null,draw:false,paid:0,
     turnStartFor:null,turnStartSeq:0,turnDeadline:Date.now()+PVP_TURN_SECONDS*1000,dotanbaInterrupt:null,
+    pendingInterrupt:null,interruptSeq:0,lastInterruptResult:null,
     fighters,shops,commonShop,commonRefillAt:[null,null,null],commonInstantRefillPly:-1,
     rerollFree:{host:false,guest:false},
     logs:[],lastFx:null,fxSeq:0,logSeq:0,lastAction:null,actionSeq:0};
@@ -6353,7 +6843,7 @@ function pvpStartGame(){
   PVP.seenFxSeq=0;PVP.seenActionSeq=0;PVP.seenLogSeq=-1;PVP.processedTurnStartSeq=-1;
   PVP.timeoutKey=null;PVP.forcedKey=null;
   prevPrices={player:null,enemy:null};priceFx={player:null,enemy:null};
-  resetNumberFx();hideActionFx();
+  resetNumberFx();hideActionFx();resetInterruptLocal();
   pvpBuildLocalG();
   show("gameScreen");
   setFxActor(null);
@@ -6397,6 +6887,7 @@ async function pvpProcessTurnStart(seq){
   const dRoll=rollDotanbaAtTurnStart(true);
   const iRoll=rollDotanbaInterrupt(false); /* 収入で相手が買われそうなら、相手が割り込める */
   const turnHtml=(msgs.length?msgs.join("<br>")+"<br>":"")+`<b>${G.turn}ターン目。あなたの番。</b>持ち時間は${PVP_TURN_SECONDS}秒。`
+    +(G.player.shopBlocked?`<br><b>邪魔な客がいる。このターンはショップで買えない。</b>`:"")
     +(G.turn>=MAX_TURN-2?`<br><b>あと${MAX_TURN-G.turn+1}ターン。</b>買えなければ「あと何円」で判定。同点は引き分け。`:"")
     +(G.player.noUseStreak>=2?"<br><b>使わないとドロボーがお金を盗んでいく。</b>":G.player.noUseStreak>=1?"<br><b>あと2ターンでドロボーが盗んでいく。</b>":"");
   toast(turnHtml,"player");
@@ -6412,7 +6903,7 @@ async function pvpProcessTurnStart(seq){
   pvpPush();
 }
 async function pvpEndTurn(skipThief){
-  if(!PVP||!G||G.over||PVP.endingTurn)return;
+  if(!PVP||!G||G.over||PVP.endingTurn||G.pendingInterrupt)return;
   PVP.endingTurn=true;
   busy=true;closeModal();
   try{
@@ -6423,6 +6914,7 @@ async function pvpEndTurn(skipThief){
       if(!PVP||!G||G.over)return;
     }
     G.player.saleRemaining=0; /* セールはそのターンだけ */
+    G.player.shopBlocked=false; /* 邪魔な客はそのターンで終わる */
     expireDotanba(G.player); /* 引いたドタンバは自分の番が終わるまで */
     if(G.dotanbaInterrupt&&G.dotanbaInterrupt.defender==="player")G.dotanbaInterrupt=null;
     endTurnDecay(G.player); /* 連鎖・構え・商売繁盛の減衰も相手へ同期する */
@@ -6460,11 +6952,18 @@ function pvpUpdateWaitBanner(){
   const remain=pvpTurnRemainSec();
   const pr=pvpOppPresence();
   wb.className="on"+(mine?" mine":"")+(remain!==null&&remain<=10?" urgent":"");
-  $("waitTitle").textContent=mine
+  const pend=G.pendingInterrupt;
+  const pendMine=pend&&pend.defender==="player"&&canInterrupt(pend);
+  $("waitTitle").textContent=pend&&(pendMine||pend.actor==="player")
+    ?(pendMine?"割り込み確認中":"相手が考え中…")
+    :mine
     ?`あなたの番｜${MAX_TURN}ターン制・いま${G.turn}ターン目`
     :`${PVP.oppName||"相手"}の番｜${MAX_TURN}ターン制・いま${G.turn}ターン目`;
   $("waitSec").textContent=remain===null?"":remain>0?`残り${remain}秒`:"時間切れ";
-  $("waitSub").textContent=mine
+  $("waitSub").textContent=pend&&(pendMine||pend.actor==="player")
+    ?(pendMine?"使うか見送るか選べ。持ち時間は止まっている。"
+      :"割り込みがあるかどうかに関係なく、毎回同じだけ待つ。持ち時間は止まっている。")
+    :mine
     ?(remain!==null&&remain<=10?"持ち時間が切れると、自動でターンが終わる。"
       :`持ち時間は1ターン${PVP_TURN_SECONDS}秒。カードは3枚まで使える。`)
     :(pr.kind==="stale"
@@ -6495,6 +6994,7 @@ function pvpTick(){
       G.dotanbaInterrupt=null;busy=false;render();pvpPush();
     }
   }
+  if(G.pendingInterrupt)return; /* 割り込み待ちの間は持ち時間を止める */
   const deadline=PVP.state.game&&PVP.state.game.turnDeadline;
   if(!deadline)return;
   const now=Date.now();
@@ -6555,7 +7055,7 @@ async function pvpForceOpponentTimeout(deadline){
         }
       }
       endTurnDecay(f); /* 時間切れでも連鎖・構え・商売繁盛は減衰する */
-      f.saleRemaining=0;f.stunned=false;f.dotanbaReady=false;g.dotanbaInterrupt=null;
+      f.saleRemaining=0;f.stunned=false;f.dotanbaReady=false;f.shopBlocked=false;g.dotanbaInterrupt=null;g.pendingInterrupt=null;
       g.logs=Array.isArray(g.logs)?g.logs:[];
       g.logSeq=g.logSeq||0;
       g.logs.push({turn:g.turn,actor:"event",seq:g.logSeq++,
@@ -6953,7 +7453,7 @@ function init(){
   };
   /* ショップは×ボタンだけで閉じる。カード詳細は外側タップでも一覧に戻るだけ */
   $("modal").addEventListener("click",e=>{
-    if(e.target.id!=="modal"||shopPanelOpen)return;
+    if(e.target.id!=="modal"||shopPanelOpen||interruptPromptOpen)return;
     if(modalBackToCards)backToCardList();else closeModal();
   });
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PVP)pvpHeartbeat()});
