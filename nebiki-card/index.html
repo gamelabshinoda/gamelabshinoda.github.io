@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://gamelabshinoda.github.io/nebiki-card/ogp.png">
 <meta name="twitter:title" content="値引き王カード｜相手のお宝、値切って奪え！">
 <meta name="twitter:description" content="スマホ対応・無料。14ターン制カードバトル。相手のオタカラを値切って買えば勝ち。">
+<meta name="description" content="自分のオタカラを選んで、相手のオタカラを値引きして買い取れ。買われたら負け。相手のオタカラへの割引効果が1.3倍になる（例：12%→15.6%）。ギャンブルで当たると払い戻し1.5倍、外れても掛金の半分が戻る。自分のオタカラが毎ターン5%値上がりする。スマホ対応・約3分・無料の値引き交渉カードゲーム。">
 <style>
 :root{
   --ink:#2b1a12; --paper:#fff7e8; --red:#d63a2f; --red2:#a91f1f; --gold:#f5b921;
@@ -1574,6 +1575,69 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
   #hand .card{min-height:88px;padding:4px 2px}
   #hand .card .art{width:26px}
 }
+
+/* ===== カードのジャンル色 =====
+   手札・ショップ・カード一覧・詳細で同じ色分けにする。
+   背景は淡く、枠と名前と金額札は濃くして、文字と絵の読みやすさを保つ。
+   割引=赤ピンク／お金=金／ギャンブル=紫／妨害=紺／守り=緑／
+   フィールド=茶／スキル=水色／ショップ=青緑／邪魔=灰／ドタンバ=黒金 */
+.g-discount,.gl-discount,.catChips button[data-cat="discount"]{--g1:#fff1f4;--g2:#ffd0db;--gl:#d92b4f;--gd:#ad1036}
+.g-money,.gl-money,.catChips button[data-cat="money"]{--g1:#fffbe6;--g2:#ffe9a3;--gl:#c98a00;--gd:#8a5f00}
+.g-gamble,.gl-gamble,.catChips button[data-cat="gamble"]{--g1:#f7f1ff;--g2:#e0ccff;--gl:#7d35ad;--gd:#5e2490}
+.g-attack,.gl-attack,.catChips button[data-cat="attack"]{--g1:#eef3ff;--g2:#c7d8ff;--gl:#27439e;--gd:#1b2f73}
+.g-guard,.gl-guard{--g1:#edfaf0;--g2:#c2eed0;--gl:#1e8a4c;--gd:#14663a}
+.g-field,.gl-field,.catChips button[data-cat="field"]{--g1:#fbf2e2;--g2:#ecd3a8;--gl:#8a5a2b;--gd:#6b421c}
+.g-skill,.gl-skill,.catChips button[data-cat="passive"]{--g1:#eaf7ff;--g2:#c4e9ff;--gl:#0a86c4;--gd:#06679c}
+.g-shop,.gl-shop,.catChips button[data-cat="shop"]{--g1:#e6f7f4;--g2:#bfe9e2;--gl:#0b7a72;--gd:#075e58}
+.g-junk{--g1:#f4f1ec;--g2:#d8d2c8;--gl:#6f675c;--gd:#554d43}
+.catChips button[data-cat="all"]{--g1:#fffdf4;--g2:#fff0d0;--gl:#a06a34;--gd:#7a4a12}
+.catChips button[data-cat="treasure"]{--g1:#fffbe8;--g2:#ffe27a;--gl:#d9a400;--gd:#8a5f00}
+.catChips button[data-cat="event"]{--g1:#3a2c1c;--g2:#14100c;--gl:#f5b921;--gd:#f5b921}
+#hand .card[class*="g-"],.shopCard[class*="g-"],.cardTile[class*="g-"],.bigCard[class*="g-"]{
+  border-color:var(--gl);background:linear-gradient(var(--g1),var(--g2))}
+#hand .card[class*="g-"]{box-shadow:0 7px 14px rgba(90,50,0,.25)}
+#hand .card[class*="g-"] .cname,.shopCard[class*="g-"] .cname,
+.cardTile[class*="g-"] .cname,.bigCard[class*="g-"] .cname{color:var(--gd)}
+.shopCard[class*="g-"] .kind,.cardTile[class*="g-"] .kind,.bigCard[class*="g-"] .kind{
+  background:var(--gd);color:#fff}
+#hand .card[class*="g-"] .ccost{background:var(--gd)}
+.shopCard[class*="g-"] .useCost{color:var(--gd)}
+.cardTile[class*="g-"] .ccosts b{color:var(--gd)}
+/* フィールドは下に茶色の地面の帯 */
+#hand .card.g-field{box-shadow:inset 0 -12px 0 rgba(138,90,43,.32),0 7px 14px rgba(90,50,0,.25)}
+.cardTile.g-field{box-shadow:inset 0 -14px 0 rgba(138,90,43,.30),4px 4px 0 rgba(28,20,16,.85)}
+.shopCard.g-field{box-shadow:inset 0 -14px 0 rgba(138,90,43,.30),3px 3px 0 rgba(28,20,16,.85)}
+.bigCard.g-field{box-shadow:inset 0 -18px 0 rgba(138,90,43,.30),7px 7px 0 rgba(28,20,16,.9)}
+/* スキル／場所の小さい印もジャンル色に合わせる */
+.skillCardBadge{background:#06679c}
+.fieldCardBadge{background:#6b421c}
+.skillBadge{background:#06679c;box-shadow:0 2px 0 #044a70}
+.fieldBadge{background:#8a5a2b;box-shadow:0 2px 0 #5e3c17}
+.statusGrid .stSkill{background:#d8f1ff}
+.statusGrid .stField{background:#f3e3c2}
+.fxList li.fxSkill{background:#eaf7ff;border-color:#0a86c4}
+.fxList li.fxField{background:#fbf2e2;border-color:#8a5a2b}
+.fxSectionHead.skill span{background:#06679c}
+.fxSectionHead.place span{background:#8a5a2b;box-shadow:0 2px 0 #5e3c17}
+/* 使えない札の灰色はジャンル色より優先し、金額札は赤のまま */
+#hand .card.cant{filter:grayscale(.85);opacity:.58}
+#hand .card.cant .ccost{background:#b3261a}
+/* ドタンバは黒地に金の枠と文字 */
+#dotanbaBtn{background:linear-gradient(160deg,#3a2c1c,#14100c 72%);color:#ffd94d;
+  border:3.5px solid #f5b921;box-shadow:0 5px 0 #8a5f00,0 10px 18px rgba(60,40,0,.45)}
+#dotanbaBtn small{color:#ffe9b8}
+/* 一覧のカテゴリボタンもジャンル色。選んでいるものは濃い色に白文字 */
+.catChips button[data-cat]{background:linear-gradient(var(--g1),var(--g2));
+  border-color:var(--gl);color:var(--gd);box-shadow:0 3px 0 var(--gl)}
+.catChips button[data-cat="event"]{color:#ffd94d}
+.catChips button[data-cat].on{background:var(--gd);border-color:var(--gd);color:#fff;
+  box-shadow:0 3px 0 rgba(28,20,16,.55)}
+.catChips button[data-cat="event"].on{background:#14100c;border-color:#f5b921;color:#ffd94d}
+/* ヘルプの色の凡例 */
+.genreLegend{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+.genreLegend span{background:linear-gradient(var(--g1),var(--g2));border:2.5px solid var(--gl);
+  color:var(--gd);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;line-height:1.4}
+.genreLegend .gl-dotanba{background:#1c150e;border-color:#f5b921;color:#ffd94d}
 </style>
 </head>
 <body>
@@ -1962,8 +2026,15 @@ function endTurnDecay(f){
   if(!f.usedTsuriageThisTurn)f.guardStance=0;
   if(!f.boughtThisTurn)f.prosperity=Math.floor((f.prosperity||0)/2);
 }
-/* スキル札は紫、場所札は地面の帯で見分ける（手札・ショップ・一覧・詳細で共通） */
-function cardClass(id){return "k-"+CARDS[id].kind+(PASSIVE_IDS.includes(id)?" k-skill":"")+(CARDS[id].kind==="field"?" k-place":"")}
+/* カードの色はジャンルで決まる（手札・ショップ・一覧・詳細で共通）。
+   スキル札は元の種類によらず水色、保険は守りの緑。
+   それ以外は種類そのまま（割引・お金・妨害・ギャンブル・フィールド・ショップ・邪魔） */
+function cardGenre(id){
+  if(PASSIVE_IDS.includes(id))return "skill";
+  if(id==="hoken")return "guard";
+  return CARDS[id].kind;
+}
+function cardClass(id){return "k-"+CARDS[id].kind+" g-"+cardGenre(id)+(PASSIVE_IDS.includes(id)?" k-skill":"")+(CARDS[id].kind==="field"?" k-place":"")}
 function newFighter(seed,income,treasure){return{seed,incomeBase:income||INCOME,price:BASE_PRICE,hand:[],field:null,treasure:treasure||"pot",
   passives:{coupon:false,haipin:false,torikaesu:false,kyuuryoubi:false,nebikirensa:false,hanjo:false,mamori:false},haipinTotal:0,shield:0,
   discountChain:0,guardStance:0,prosperity:0,usedDiscountThisTurn:false,usedTsuriageThisTurn:false,boughtThisTurn:false,
@@ -3629,6 +3700,9 @@ function howHTML(){
     <p><b>買う</b>：真ん中のショップタブを開き、価格ボタンを押して購入額を払う。手札に入る。カードをタップすると効果の詳細が見られる。</p>
     <p><b>使う</b>：手札のカードをタップして使用額を払う。使えないカードは灰色で、タップすると赤文字で理由が出る。カードは消費されない。</p>
     <p><b>売る</b>：手札のカードをタップして売れる。購入額の7割が戻る。タダで買ったカードは売れない。</p>
+    <h3>カードの色</h3>
+    <div class="genreLegend" aria-label="カードの色の凡例"><span class="gl-discount">割引</span><span class="gl-money">お金</span><span class="gl-gamble">ギャンブル</span><span class="gl-attack">妨害</span><span class="gl-guard">守り</span><span class="gl-field">フィールド</span><span class="gl-skill">スキル</span><span class="gl-shop">ショップ</span><span class="gl-dotanba">ドタンバ</span></div>
+    <p>手札・ショップ・カード一覧で同じ色分け。保険は守りの緑、スキルは水色。使えないカードは灰色になる。</p>
     <h3>ギャンブルの確率</h3>
     <p>${["scratch","keiba","pachinko","casino","takarakuji"].map(id=>{const c=CARDS[id];
       return `<b>${c.name}</b>：当たる確率${Math.round(c.chance*100)}%、当たれば掛金の${c.mult}倍、${c.consolation?`外れても掛金の${Math.round(c.consolation*100)}%が戻る`:"外れれば掛金は没収"}、掛金上限${fmt(c.maxStake)}円`}).join("<br>")}<br>
@@ -3734,7 +3808,7 @@ function cardsHTML(){
     CARD_CATEGORIES.map(cat=>{
       const count=cat.key==="all"?SHOP_CARD_IDS.length
         :cat.key==="event"?3:cat.key==="treasure"?TREASURE_IDS.length:categoryCardIds(cat.key).length;
-      return `<button type="button" class="${cardCategory===cat.key?"on":""}"
+      return `<button type="button" data-cat="${cat.key}" class="${cardCategory===cat.key?"on":""}"
         aria-pressed="${cardCategory===cat.key}" onclick="setCardCategory('${cat.key}')">${cat.label}<small>${count}</small></button>`;
     }).join("")+`</div>`;
   if(cardCategory==="all"){
