@@ -2263,6 +2263,39 @@ html,body{overflow-x:clip}
   #resultScreen.win #titleBadge{animation:none!important}
 }
 </style>
+
+/* ===== 動画フィードバック対応：手札見切れ・あと何円・説明の大きさ ===== */
+/* 手札はスクロールしても画面下に残す。金額札・カード名まで常に見える */
+#handWrap{position:sticky;bottom:0;z-index:20;margin-top:auto;
+  background:linear-gradient(180deg,rgba(255,243,214,0),rgba(247,217,160,.96) 26%,#f7d9a0);
+  padding:14px 0 calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#hand .card.cant{cursor:pointer} /* 使えない札もタップで詳細が開く */
+/* あと何円を一番大きく。買う側は赤、買われる側は青緑、届いたら緑／赤 */
+.treasure .tstatus{font-size:17.5px;font-weight:900;padding:5px 13px;border-radius:999px}
+.treasure.attack .tstatus{background:#c62f22;color:#fff;box-shadow:0 3px 0 #7a1408}
+.treasure.defense .tstatus{background:#0a6a74;color:#fff;box-shadow:0 3px 0 #043a40}
+.treasure .tstatus.ready{background:#12a150;color:#fff;box-shadow:0 3px 0 #0a6a34}
+.treasure .tstatus.ready.danger{background:#d63a2f;color:#fff;box-shadow:0 3px 0 #7a1408}
+.priceStamp{font-size:13.5px;padding:2px 10px}
+.treasure .tprice{font-size:26px}
+/* カード詳細：効果文と「今使うと」を大きく太く */
+.bigCard .cdesc{font-size:17px;font-weight:900;color:var(--ink);line-height:1.5}
+.bigCard .dynNote{font-size:15.5px;font-weight:900;line-height:1.55}
+.bigCard .dynNote b{font-size:1.25em}
+.zoomBlock{font-size:16px}
+/* 行動パネル：何が起きたかを大きく */
+#actionTitle{font-size:21px}
+#actionSub{font-size:15px;line-height:1.5}
+#actionChips span{font-size:12.5px}
+@media (max-height:700px){
+  .treasure .tstatus{font-size:15.5px;padding:4px 10px}
+  #hand .card{min-height:84px}
+  #hand .card .art{width:24px}
+}
+@media (max-width:360px){
+  .treasure .tstatus{font-size:15px;padding:4px 9px}
+  .treasure .tprice{font-size:22px}
+}
 </head>
 <body>
 <div id="app">
@@ -2444,7 +2477,7 @@ html,body{overflow-x:clip}
     <div id="bigFxWho"></div>
     <div id="bigFxTitle"></div><br><span id="bigFxSub"></span></div></div>
   <div id="actionFx" role="status" aria-live="polite"><div class="actionInner">
-    <div class="actionHead"><span id="actionWho"></span><span id="actionGenre" class="genreIcon" style="display:none"></span><span id="actionKind"></span><span id="actionPips" aria-hidden="true"></span><span class="actionTapHint">タップで次へ</span></div>
+    <div class="actionHead"><span id="actionWho"></span><span id="actionGenre" class="genreIcon" style="display:none"></span><span id="actionKind"></span><span id="actionPips" aria-hidden="true"></span><span class="actionTapHint">自動で進む</span></div>
     <div class="actionBody"><div id="actionArt"></div>
       <div class="actionTexts"><div id="actionTitle"></div><div id="actionSub"></div></div></div>
     <div id="actionAmount"></div>
@@ -2532,61 +2565,61 @@ const CARDS={
  seed:{name:"お金",kind:"money",kindLabel:"お金",desc:"自分のお金+1,000円",w:13,buy:100,use:300},
  tsuriage:{name:"値上げ",kind:"attack",kindLabel:"妨害",desc:"自分のオタカラが18%高くなる",w:10,buy:300,use:400},
  scratch:{name:"スクラッチ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率45%。当たれば掛金の2倍。外れても掛金の25%が戻る",shopDesc:"当たれば掛金が増える。外れても少し戻る",w:8,buy:100,use:100,rarity:"★1 コモン",maxStake:500,mult:2,chance:.45,consolation:.25},
- coupon:{name:"クーポン",kind:"money",kindLabel:"スキル",desc:"【スキル】カードの使用額が半額になる（節約できる合計は最大2,000円）",w:8,buy:300,use:400},
+ coupon:{name:"クーポン",kind:"money",kindLabel:"スキル",desc:"使用額が半額（最大2,000円分まで）",w:8,buy:300,use:400},
  matomegai:{name:"まとめ買い",kind:"discount",kindLabel:"割引",desc:"相手のオタカラが18%安くなる。他の手札があればランダムに1枚捨てる",w:7,buy:300,use:400},
- hoken:{name:"保険",kind:"money",kindLabel:"防御",desc:"値上げ・強奪・偽札の罰金を1回防ぐ。相手の攻撃を防いだら、相手から最大700円もらう。強制捜査は防げない",w:6,buy:150,use:200},
- goudatsu:{name:"強奪",kind:"attack",kindLabel:"妨害",desc:"相手のお金の25%（300〜1,100円、所持金まで）を奪う。カルマ+30",w:6,buy:200,use:400},
+ hoken:{name:"保険",kind:"money",kindLabel:"守り",desc:"値上げ・強奪・偽札の罰金を1回防ぐ。防いだら相手から最大700円もらう",w:6,buy:150,use:200},
+ goudatsu:{name:"強奪",kind:"attack",kindLabel:"妨害",desc:"相手のお金の25%を奪う（300〜1,100円）。カルマ+30",w:6,buy:200,use:400},
  keiba:{name:"競馬",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率50%。当たれば掛金の2.2倍。外れれば掛金は没収",shopDesc:"当たれば掛金が増える",w:10,buy:100,use:100,rarity:"★2 レア",maxStake:800,mult:2.2,chance:.50},
  pachinko:{name:"パチンコ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率40%。当たれば掛金の2.8倍。外れれば掛金は没収",shopDesc:"当たれば掛金が大きく増える",w:10,buy:100,use:100,rarity:"★3 スーパーレア",maxStake:1200,mult:2.8,chance:.40},
  takarakuji:{name:"宝くじ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率20%。当たれば掛金の5.5倍。外れれば掛金は没収",shopDesc:"当たれば掛金がドカンと増える",w:9,buy:100,use:200,rarity:"★5 レジェンド",maxStake:3000,mult:5.5,chance:.20},
  casino:{name:"カジノ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率60%。当たれば掛金の1.8倍。外れれば掛金は没収",shopDesc:"当たりやすい。当たれば掛金が増える",w:9,buy:100,use:200,rarity:"★4 ウルトラレア",maxStake:2000,mult:1.8,chance:.60},
- shakkin:{name:"借金",kind:"money",kindLabel:"お金",desc:"3,000円借りる。次のターンから900円ずつ4回返す（計3,600円）。カルマ+10",w:6,buy:200,use:200},
- toshi:{name:"投資",kind:"money",kindLabel:"お金",desc:"1,000円を3ターン預ける。戻る額は支払い後のお金の50%上乗せ（最大+1,500円）。20%で暴落すると0円。戻る前に14ターンが終わる時は使えない",w:7,buy:200,use:1000},
- nisatsu:{name:"偽札",kind:"money",kindLabel:"お金",desc:"自分のお金+2,100円、カルマ+25。40%でバレて罰金最大1,600円・カルマ合計+40（保険で罰金回避）",w:6,buy:400,use:500},
- sale:{name:"セール",kind:"money",kindLabel:"お金",desc:"このターン、ショップのカード購入額が半額になる（節約できる合計は最大1,200円）",w:5,buy:200,use:300},
- common_reset:{name:"共通棚リセット",kind:"shop",kindLabel:"ショップ",desc:"共通の棚3枚を全部引き直す。購入額も使用額も0円。売れない",w:6,buy:0,use:0},
- neageyokoku:{name:"値上げ予告",kind:"attack",kindLabel:"妨害",desc:"次の「値上げ」が18%から30%になる",w:6,buy:200,use:300},
- ryogae:{name:"両替",kind:"money",kindLabel:"お金",desc:"この札以外の売れる手札を全部売る。1枚につき450円。タダの札と在庫の山は売れない",w:5,buy:100,use:200},
- field_shotengai:{name:"商店街フィールド",kind:"field",kindLabel:"フィールド",desc:"【場所】自分の割引は、同じ割引をもう1回引く（例：12%割引が、引いた後の価格からさらに12%引き）",w:4,buy:550,use:650},
- field_fukubukuro:{name:"福袋フィールド",kind:"field",kindLabel:"フィールド",desc:"【場所】毎ターン、最初の1枚だけカードの購入額が0円になる（タダで買ったカードは売れない）",w:4,buy:450,use:550},
- field_gamble:{name:"ギャンブルフィールド",kind:"field",kindLabel:"フィールド",desc:"【場所】自分のギャンブルの当たる確率が10%分上がる（最大95%）",w:4,buy:300,use:400},
- field_black:{name:"ブラック企業",kind:"field",kindLabel:"フィールド",desc:"【場所】自分の収入が毎ターン600円増える。手札の上限が4枚になる。カルマが毎ターン15増える",w:4,buy:500,use:600},
- kottouhin:{name:"骨董品",kind:"money",kindLabel:"お金",desc:"手札にある間、売却額が毎ターン200円上がる（上乗せ最大+1,000円）。使うと、その売却額を受け取る",w:6,buy:450,use:50},
- haipin:{name:"廃品回収",kind:"money",kindLabel:"スキル",desc:"【スキル】カードを売るたび、自分のお金+300円（合計最大1,800円）。タダの札と在庫の山は対象外",w:6,buy:300,use:300},
- torikaesu:{name:"負けを取り返す",kind:"gamble",kindLabel:"スキル",desc:"【スキル】ギャンブルで外れるたび、次に当たる確率が5%分上がる（最大25%分。当たると元に戻る）",w:6,buy:250,use:250},
- kyuuryoubi:{name:"給料日",kind:"money",kindLabel:"スキル",desc:"【スキル】自分のターン開始時にお金+300円（使った瞬間には増えない）",w:6,buy:300,use:400},
- field_tenbai:{name:"転売フィールド",kind:"field",kindLabel:"フィールド",desc:"【場所】自分の売却が転売になる（購入額の150%）。転売はこのフィールドの時だけできる。転売のたびにカルマ+10",w:4,buy:400,use:500},
+ shakkin:{name:"借金",kind:"money",kindLabel:"お金",desc:"3,000円借りる。返済は900円×4回（計3,600円）。カルマ+10",w:6,buy:200,use:200},
+ toshi:{name:"投資",kind:"money",kindLabel:"お金",desc:"1,000円を3ターン預ける。戻る額は最大2,500円。20%で暴落して0円",w:7,buy:200,use:1000},
+ nisatsu:{name:"偽札",kind:"money",kindLabel:"お金",desc:"お金+2,100円、カルマ+25。40%でバレて罰金最大1,600円",w:6,buy:400,use:500},
+ sale:{name:"セール",kind:"money",kindLabel:"お金",desc:"このターン、カードの購入額が半額（最大1,200円分まで）",w:5,buy:200,use:300},
+ common_reset:{name:"共通の棚リセット",kind:"shop",kindLabel:"ショップ",desc:"共通の棚3枚を引き直す。0円。売れない",w:6,buy:0,use:0},
+ neageyokoku:{name:"値上げ予告",kind:"attack",kindLabel:"妨害",desc:"次の値上げが30%になる（ふだんは18%）",w:6,buy:200,use:300},
+ ryogae:{name:"両替",kind:"money",kindLabel:"お金",desc:"他の手札を全部売る。1枚450円（タダの札・在庫の山は除く）",w:5,buy:100,use:200},
+ field_shotengai:{name:"商店街フィールド",kind:"field",kindLabel:"場所",desc:"割引がもう1回かかる（12%引きの後、さらに12%引き）",w:4,buy:550,use:650},
+ field_fukubukuro:{name:"福袋フィールド",kind:"field",kindLabel:"場所",desc:"毎ターン最初の1枚、購入額0円（その札は売れない）",w:4,buy:450,use:550},
+ field_gamble:{name:"ギャンブルフィールド",kind:"field",kindLabel:"場所",desc:"ギャンブルの当たる確率+10%分（最大95%）",w:4,buy:300,use:400},
+ field_black:{name:"ブラック企業",kind:"field",kindLabel:"場所",desc:"収入+600円。手札の上限4枚。カルマ+15／ターン",w:4,buy:500,use:600},
+ kottouhin:{name:"骨董品",kind:"money",kindLabel:"お金",desc:"手札にある間、売値が毎ターン+200円（最大+1,000円）。使うと売値を受け取る",w:6,buy:450,use:50},
+ haipin:{name:"廃品回収",kind:"money",kindLabel:"スキル",desc:"カードを売るたび+300円（最大1,800円）",w:6,buy:300,use:300},
+ torikaesu:{name:"負けを取り返す",kind:"gamble",kindLabel:"スキル",desc:"外れるたび、次の当たる確率+5%分（最大+25%分。当たると0）",w:6,buy:250,use:250},
+ kyuuryoubi:{name:"給料日",kind:"money",kindLabel:"スキル",desc:"自分のターン開始時+300円",w:6,buy:300,use:400},
+ field_tenbai:{name:"転売フィールド",kind:"field",kindLabel:"場所",desc:"売ると転売になる（購入額の150%）。転売のたびカルマ+10",w:4,buy:400,use:500},
  /* 新カード。絵は商店街ポスター風イラストを切り分けた
     各カードのアイコン画像
     （既存と同じ176x220・黒枠入り）。在庫の山だけ記号表示 */
- nebikirensa:{name:"値引き連鎖",kind:"discount",kindLabel:"スキル",desc:"【スキル】割引カードを使うたび、次の割引が3%分強くなる（最大+6%分）。割引しないターンで0に戻る",w:6,buy:300,use:300},
- heiten:{name:"閉店セール",kind:"discount",kindLabel:"割引",desc:"相手のオタカラが20%安くなる。自分のオタカラも10%安くなる",w:5,buy:400,use:500},
- hanjo:{name:"商売繁盛",kind:"money",kindLabel:"スキル",desc:"【スキル】カードを買うたび、収入が80円増える（最大+320円）。買わないターンで半分になる",w:6,buy:300,use:300},
- mamori:{name:"守りの構え",kind:"attack",kindLabel:"スキル",desc:"【スキル】「値上げ」を使うたび、次の「値上げ」が3%分強くなる（最大+6%分）。値上げしないターンで0に戻る",w:6,buy:250,use:300},
- zaiko_oshitsuke:{name:"在庫処分押し付け",kind:"attack",kindLabel:"妨害",desc:"相手の手札に「在庫の山」を1枚入れる。使えず、売ると100円になるだけの邪魔カード。カルマ+10",w:5,buy:100,use:200},
- tefuda_arashi:{name:"手札荒らし",kind:"attack",kindLabel:"妨害",desc:"相手の手札を裏向きのまま1枚選んで捨てさせる。カルマ+5",w:5,buy:300,use:300},
- yokodori:{name:"横取り",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手がショップ（共通棚・専用棚）でカードを買った時、その購入価格＋追加300円を払って自分の手札に入れる。相手は買えず、お金も減らない。カルマ+5。自分の番には使えない",shopDesc:"相手が買ったカードを横取りする割り込み札",w:2,buy:300,use:0},
- uwamae:{name:"上前はね",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手のギャンブルが当たった時、儲けの30%をくすねて自分のオタカラがその分値上がりする（上限21,000円）。相手の儲けは30%減る。カルマ+5。自分の番には使えない",shopDesc:"相手のギャンブル当選の儲けをくすねる割り込み札",w:5,buy:300,use:300},
- nefuda_surikae:{name:"値札すり替え",kind:"attack",kindLabel:"妨害",desc:"相手の手札を裏向きのまま1枚選んで、そのカードの使用価格を2倍にする（重ねると最大×8）。カルマ+5",shopDesc:"相手の手札1枚の使用価格を2倍にする",w:5,buy:300,use:300},
- jama_na_kyaku:{name:"邪魔な客",kind:"attack",kindLabel:"妨害",desc:"相手は次の自分のターン、ショップでカードを買えない（棚は見える）。カルマ+5",shopDesc:"相手の次のターンはショップで買えなくする",w:5,buy:300,use:300},
+ nebikirensa:{name:"値引き連鎖",kind:"discount",kindLabel:"スキル",desc:"割引を使うたび、次の割引+3%分（最大+6%分）。割引しないターンで0",w:6,buy:300,use:300},
+ heiten:{name:"閉店セール",kind:"discount",kindLabel:"割引",desc:"相手のオタカラ20%引き。自分のオタカラも10%引き",w:5,buy:400,use:500},
+ hanjo:{name:"商売繁盛",kind:"money",kindLabel:"スキル",desc:"カードを買うたび収入+80円（最大+320円）。買わないターンで半分",w:6,buy:300,use:300},
+ mamori:{name:"守りの構え",kind:"attack",kindLabel:"スキル",desc:"値上げを使うたび、次の値上げ+3%分（最大+6%分）。値上げしないターンで0",w:6,buy:250,use:300},
+ zaiko_oshitsuke:{name:"在庫処分押し付け",kind:"attack",kindLabel:"妨害",desc:"相手の手札に「在庫の山」を入れる（使えない邪魔カード）。カルマ+10",w:5,buy:100,use:200},
+ tefuda_arashi:{name:"手札荒らし",kind:"attack",kindLabel:"妨害",desc:"相手の手札1枚（裏向き）を選んで捨てさせる。カルマ+5",w:5,buy:300,use:300},
+ yokodori:{name:"横取り",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手が買ったカードを、購入額+300円で横取りする。カルマ+5",shopDesc:"相手が買ったカードを横取りする割り込み札",w:2,buy:300,use:0},
+ uwamae:{name:"上前はね",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手のギャンブル当選の儲け30%をくすね、自分のオタカラが値上がり。カルマ+5",shopDesc:"相手のギャンブル当選の儲けをくすねる割り込み札",w:5,buy:300,use:300},
+ nefuda_surikae:{name:"値札すり替え",kind:"attack",kindLabel:"妨害",desc:"相手の手札1枚（裏向き）の使用額を2倍にする（最大×8）。カルマ+5",shopDesc:"相手の手札1枚の使用額を2倍にする",w:5,buy:300,use:300},
+ jama_na_kyaku:{name:"邪魔な客",kind:"attack",kindLabel:"妨害",desc:"相手は次のターン、ショップで買えない。カルマ+5",shopDesc:"相手の次のターンはショップで買えなくする",w:5,buy:300,use:300},
  /* 守りの札。使った後は「鉄壁の値札｜守りの構え」として表示され、
     相手の次の割引（割引・まとめ買い・閉店セール・黄金の大セール）を1回だけ無効にする */
- teppeki_nefuda:{name:"鉄壁の値札",kind:"money",kindLabel:"防御",desc:"自分のターンに使う。相手の次の割引を1回だけ無効にする（守りの構えとして表示される）",shopDesc:"相手の次の割引を1回だけ無効にする守りの札",w:2,buy:400,use:400},
+ teppeki_nefuda:{name:"鉄壁の値札",kind:"money",kindLabel:"守り",desc:"相手の次の割引を1回無効にする",shopDesc:"相手の次の割引を1回だけ無効にする守りの札",w:2,buy:400,use:400},
  /* オタカラ専用札。選んだオタカラに合う人だけ、初期手札と自分専用の棚に出る
     （共通の棚には出ない）。w:1＋出やすい札の3倍で実質3＝通常札の半分くらい。
     横取りで奪えば、合わないオタカラの人でも使える */
- golden_sale:{name:"黄金の大セール",kind:"discount",kindLabel:"割引",treasure:"pot",desc:"【黄金の壺専用】相手のオタカラが30%安くなる（黄金の壺で39%引き）",shopDesc:"黄金の壺専用。相手のオタカラが30%安くなる大割引",w:1,buy:500,use:500},
- destiny_jackpot:{name:"運命の大当たり",kind:"gamble",kindLabel:"ギャンブル",treasure:"gem",desc:"【運命の宝石専用】次にギャンブルで当たった時、払い戻しがさらに2倍になる（1回限り。外れても消えない）",shopDesc:"運命の宝石専用。次のギャンブル当選の払い戻しがさらに2倍（1回限り）",w:1,buy:500,use:500},
- crown_raise:{name:"王冠の大値上げ",kind:"attack",kindLabel:"妨害",treasure:"crown",desc:"【値上げの王冠専用】自分のオタカラが20%高くなり、毎ターンの収入が500円増える",shopDesc:"値上げの王冠専用。自分のオタカラ20%値上げ＋収入+500円",w:1,buy:500,use:500},
- inga_ouhou:{name:"因果応報",kind:"attack",kindLabel:"スキル",desc:"【スキル】妨害するたび、自分のお金+300円（強奪・在庫処分押し付け・手札荒らし・値札すり替え・邪魔な客・横取り・上前はね・スキル強奪）",shopDesc:"妨害するたびお金+300円もらえるスキル",w:5,buy:400,use:400},
- akumei:{name:"悪名",kind:"attack",kindLabel:"スキル",desc:"【スキル】妨害するたび、自分のオタカラが3%値上がりする（上限21,000円。強奪・在庫処分押し付け・手札荒らし・値札すり替え・邪魔な客・横取り・上前はね・スキル強奪）",shopDesc:"妨害するたび自分のオタカラが3%値上がりするスキル",w:5,buy:400,use:400},
- hokenkin:{name:"保険金",kind:"money",kindLabel:"スキル",desc:"【スキル】相手の割引を防ぐたび、防いだ額の50%をもらう",shopDesc:"割引を防ぐたび、防いだ額の50%をもらう",w:5,buy:400,use:400},
- aku_no_teio:{name:"悪の帝王",kind:"attack",kindLabel:"スキル",desc:"【スキル】カルマ100で相手のオタカラを奪って勝つ",shopDesc:"カルマ100でオタカラを奪って勝つ",w:1,buy:600,use:600},
+ golden_sale:{name:"黄金の大セール",kind:"discount",kindLabel:"割引",treasure:"pot",desc:"相手のオタカラ30%引き（黄金の壺で39%引き）",shopDesc:"黄金の壺専用。相手のオタカラが30%安くなる大割引",w:1,buy:500,use:500},
+ destiny_jackpot:{name:"運命の大当たり",kind:"gamble",kindLabel:"ギャンブル",treasure:"gem",desc:"次にギャンブルで当たると、払い戻しがさらに2倍（1回限り）",shopDesc:"運命の宝石専用。次のギャンブル当選の払い戻しがさらに2倍（1回限り）",w:1,buy:500,use:500},
+ crown_raise:{name:"王冠の大値上げ",kind:"attack",kindLabel:"妨害",treasure:"crown",desc:"自分のオタカラ20%値上げ＋収入+500円",shopDesc:"値上げの王冠専用。自分のオタカラ20%値上げ＋収入+500円",w:1,buy:500,use:500},
+ inga_ouhou:{name:"因果応報",kind:"attack",kindLabel:"スキル",desc:"妨害するたび+300円",shopDesc:"妨害するたびお金+300円もらえるスキル",w:5,buy:400,use:400},
+ akumei:{name:"悪名",kind:"attack",kindLabel:"スキル",desc:"妨害するたび、自分のオタカラ+3%（上限21,000円）",shopDesc:"妨害するたび自分のオタカラが3%値上がりするスキル",w:5,buy:400,use:400},
+ hokenkin:{name:"保険金",kind:"money",kindLabel:"スキル",desc:"相手の割引を防ぐたび、防いだ額の50%をもらう",shopDesc:"割引を防ぐたび、防いだ額の50%をもらう",w:5,buy:400,use:400},
+ aku_no_teio:{name:"悪の帝王",kind:"attack",kindLabel:"スキル",desc:"カルマ100で相手のオタカラを奪って勝つ",shopDesc:"カルマ100でオタカラを奪って勝つ",w:1,buy:600,use:600},
  /* 相手の発動中スキルを見て1つ選んで奪う妨害。悪の帝王も奪え、
     奪った後にカルマ100ならその瞬間に悪の帝王で勝つ。絵は記号表示（手と星） */
  skill_goudatsu:{name:"スキル強奪",kind:"attack",kindLabel:"妨害",desc:"相手の発動中スキルを1つ選んで奪う。カルマ+10",shopDesc:"相手の発動中スキルを1つ選んで奪う",w:1,buy:400,use:400},
  /* 守りを太くするスキル。ジャンルは守り（緑）。妨害されなければ収入が増える */
- neoneet:{name:"ネオニート",kind:"money",kindLabel:"スキル",desc:"【スキル】収入+300円。妨害されなければさらに+300円",shopDesc:"収入+300円。妨害されなければさらに+300円",w:1,buy:400,use:400},
+ neoneet:{name:"ネオニート",kind:"money",kindLabel:"スキル",desc:"収入+300円。妨害されなければさらに+300円",shopDesc:"収入+300円。妨害されなければさらに+300円",w:1,buy:400,use:400},
  /* 在庫の山はショップでは買えない邪魔カード。PACKSに入れないので
     ショップ・初期手札・使うカード選択には出ない */
  zaiko_yama:{name:"在庫の山",kind:"junk",kindLabel:"邪魔",desc:"使えない。売ると100円になるだけ",w:0,buy:100,use:0},
@@ -2851,7 +2884,7 @@ function effectiveUseCost(f,id,entry){
   return use-Math.min(Math.ceil(use/2),couponRemaining(f));
 }
 function useCostText(id,f,entry){
-  if(id==="yokodori")return "割り込み時 購入価格＋300円";
+  if(id==="yokodori")return "割り込み時 購入額＋300円";
   if(id==="uwamae")return `割り込み時 ${fmt(effectiveUseCost(f,id,entry))}円`;
   return `使う時 ${fmt(effectiveUseCost(f,id,entry))}円`;
 }
@@ -2914,7 +2947,7 @@ function canSell(f,entry){
   const owner=(G&&f===G.player)?"player":"enemy";
   return G&&G.first!==owner;
 }
-/* 骨董品は手札で温めるほど売却額が上がる（上限付き。売却ループで無限に増えない） */
+/* 骨董品は手札で温めるほど売値が上がる（上限付き。売却ループで無限に増えない） */
 function kottouhinBonus(entry){
   return entry&&entry.id==="kottouhin"?Math.min(1000,(entry.age||0)*200):0;
 }
@@ -2944,7 +2977,7 @@ function goudatsuAmount(opp){
   return Math.min(opp.seed,Math.max(300,Math.min(1100,Math.round(opp.seed*.25/10)*10)));
 }
 function toshiBonus(seedAfter){return Math.min(1500,Math.round(seedAfter*.5/10)*10)}
-/* 時間切れ判定の「買う力」：お金＋売れる手札の売却額−借金の残り返済−当たり税。
+/* 時間切れ判定の「買う力」：お金＋売れる手札の売値−借金の残り返済−当たり税。
    価格まで「あと何円」が小さい方の勝ち。同点は引き分け。
    投資中のお金は戻っていないので数えない。借金で膨らませても返済分が引かれる */
 function judgementInfo(f){
@@ -3294,7 +3327,7 @@ function applyInterruptDecision(){
         const warn=addKarma(f,5);
         used=true;
         sub=`${target}が買った『${CARDS[pending.cardId].name}』を横取り！\n${fmt(pay)}円払った｜${target}は買えず、お金は戻った`;
-        msg=`<b>${who}</b>は<b>横取り</b>！${target}が買った「${CARDS[pending.cardId].name}」を<b>${fmt(pay)}円</b>（購入価格${fmt(pending.price||0)}円＋追加300円）で横取りした。${target}は買えず、お金は減らない。カルマ+5。${warn}`;
+        msg=`<b>${who}</b>は<b>横取り</b>！${target}が買った「${CARDS[pending.cardId].name}」を<b>${fmt(pay)}円</b>（購入額${fmt(pending.price||0)}円＋追加300円）で横取りした。${target}は買えず、お金は減らない。カルマ+5。${warn}`;
       }
     }else{
       const cost=interruptUseCost(f,"uwamae");
@@ -3355,7 +3388,7 @@ function openInterruptPrompt(pending){
   if(pending.type==="yokodori"){
     const pay=(pending.price||0)+300;
     title="横取りする？";
-    text=`相手が「${CARDS[pending.cardId].name}」を買った！<br><b>${fmt(pay)}円</b>（購入価格${fmt(pending.price||0)}円＋追加300円）払えば、自分の手札に入る。`;
+    text=`相手が「${CARDS[pending.cardId].name}」を買った！<br><b>${fmt(pay)}円</b>（購入額${fmt(pending.price||0)}円＋追加300円）払えば、自分の手札に入る。`;
     sub="相手は買えず、お金も減らない。カルマ+5。見送れば横取りは手札に残る。";
     useLabel=`${fmt(pay)}円払って横取り！`;
   }else{
@@ -3422,7 +3455,7 @@ function cpuDecideInterrupt(after){
   else if(canInterrupt(pending)){
     const st=STAGES[G.stage-1];
     if(pending.type==="yokodori"){
-      /* 高いカード（購入価格500円以上）だけ、確率で横取りする。
+      /* 高いカード（購入額500円以上）だけ、確率で横取りする。
          オタカラを買える時はお金を温存する。
          レイ・カグラは割引・お金・守りの札も横取りして渡さない */
       const priority=G.stage>=3&&(DISCOUNT_IDS.includes(pending.cardId)
@@ -3548,7 +3581,7 @@ function dynamicNote(id,f,opp,entry){
     case "kottouhin":{const age=entry?(entry.age||0):0;
       if(entry&&entry.free)return `タダで買ったカードは売れない`;
       const sell=entry?sellPrice(f,entry):Math.ceil(CARDS.kottouhin.buy*(f.field==="field_tenbai"?1.5:.7));
-      return `今売ると <b>${fmt(sell)}円</b>（手札に${age}ターン、上乗せ+${fmt(kottouhinBonus(entry||{id:"kottouhin",age:0}))}円）。売るだけならリサイクルで行動を使わない`}
+      return `今売ると <b>${fmt(sell)}円</b>（手札に${age}ターン、上乗せ+${fmt(kottouhinBonus(entry||{id:"kottouhin",age:0}))}円）。売るだけなら行動を使わない`}
     case "coupon":return hasPassive(f,"coupon")
       ?`【発動中】節約は累計<b>${fmt(f.couponSavedTotal||0)}円</b>（あと${fmt(couponRemaining(f))}円まで）`:"";
     case "haipin":return hasPassive(f,"haipin")
@@ -3617,17 +3650,17 @@ function dynamicNote(id,f,opp,entry){
       if((f.momentum||0)>0)notes.push(`勢い<b>${f.momentum}</b>：次の払い戻しが<b>+${f.momentum*20}%</b>。外れると勢いは0に戻る`);
       else notes.push("当たると<b>勢い+1</b>（最大3）。次の払い戻しが勢い1につき20%増える（最大+60%）");
       return notes.join("<br>")}
-    case "yokodori":return `相手がショップでカードを買った直後に、使うか見送るか確認が出る。払う額はそのカードの<b>購入価格＋300円</b>。相手は買えず、お金も減らない。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
-    case "uwamae":return `相手のギャンブルが当たった直後に、使うか見送るか確認が出る。儲けの<b>30%</b>をくすねて自分のオタカラがその分値上がりする（上限${fmt(PRICE_MAX)}円）。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
+    case "yokodori":return `相手が買った直後に確認が出る。払う額は<b>購入額＋300円</b>。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
+    case "uwamae":return `相手が当たった直後に確認が出る。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
     case "nefuda_surikae":return opp
-      ?`相手の手札は<b>${opp.hand.length}枚</b>。${opp.hand.length?"使うと裏向きのまま1枚選んで、そのカードの使用価格を<b>2倍</b>にする（相手の画面では金額札が赤く×2表示）":"すり替える札がない"}。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`
+      ?`相手の手札は<b>${opp.hand.length}枚</b>。${opp.hand.length?"使うと裏向きのまま1枚選んで、そのカードの使用額を<b>2倍</b>にする（相手の画面では金額札が赤く×2表示）":"すり替える札がない"}。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`
       :"";
     case "jama_na_kyaku":return opp&&opp.shopBlocked
       ?`相手にはもう邪魔な客がいる。次の相手のターンはショップで買えない`
       :`使うと、相手は次の自分のターン、ショップでカードを買えなくなる（棚は見える）。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
     case "teppeki_nefuda":return f.teppekiGuard
       ?`【発動中】鉄壁の値札｜守りの構え。相手の次の割引を<b>1回だけ無効</b>にする`
-      :`使うと、相手の次の割引（割引・まとめ買い・閉店セール・黄金の大セール）を<b>1回だけ無効</b>にする。相手が使った札と使用額は戻らない`;
+      :`使うと、相手の次の割引を<b>1回無効</b>にする（相手の札と使用額は戻らない）`;
     case "destiny_jackpot":return f.destinyDouble
       ?`【発動中】次にギャンブルで当たると払い戻しが<b>さらに2倍</b>になる（1回限り）`
       :`使うと、次にギャンブルで当たった時の払い戻しが<b>さらに2倍</b>になる（1回限り。外れても消えない）`;
@@ -3636,10 +3669,10 @@ function dynamicNote(id,f,opp,entry){
       return `今使うと自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる。毎ターンの収入が<b>+500円</b>増える（今の収入は毎ターン${fmt(nextIncome(f))}円）`}
     case "inga_ouhou":return hasPassive(f,"inga_ouhou")
       ?`【発動中】妨害するたびお金<b>+300円</b>。累計<b>${fmt(f.ingaTotal||0)}円</b>もらった`
-      :`覚えると、妨害（強奪・在庫処分押し付け・手札荒らし・値札すり替え・邪魔な客・横取り・上前はね・スキル強奪）をするたびお金<b>+300円</b>`;
+      :`妨害するたびお金<b>+300円</b>`;
     case "akumei":return hasPassive(f,"akumei")
       ?`【発動中】妨害するたび自分のオタカラが<b>3%</b>値上がりする（上限${fmt(PRICE_MAX)}円）。これまで<b>${f.akumeiCount||0}回</b>で累計<b>+${fmt(f.akumeiTotal||0)}円</b>${opp?`。今の自分のオタカラは<b>${fmt(opp.price)}円</b>`:""}`
-      :`覚えると、妨害（強奪・在庫処分押し付け・手札荒らし・値札すり替え・邪魔な客・横取り・上前はね・スキル強奪）をするたび自分のオタカラが<b>3%</b>値上がりする（上限${fmt(PRICE_MAX)}円）。相手のプランを崩しながら、自分のオタカラも守れる`;
+      :`妨害するたび自分のオタカラが<b>3%</b>値上がりする（上限${fmt(PRICE_MAX)}円）`;
     case "aku_no_teio":return hasPassive(f,"aku_no_teio")
       ?`【発動中】カルマ<b>${f.karma}</b>。あと<b>${Math.max(0,100-f.karma)}</b>で奪って勝ち`
       :`今のカルマは<b>${f.karma}</b>（あと<b>${100-f.karma}</b>）。すでに100なら使った瞬間に勝ち`;
@@ -3700,13 +3733,13 @@ function addKarma(f,amt){
 }
 /* ショップは「共通の棚3枚＋自分専用の棚2枚」。
    共通の棚は両者に同じカードが見え、どちらかが買うと相手も買えない。
-   買われた共通枠はすぐ補充せず、相手と買った人の次の手番が終わった後
+   買われた共通枠はすぐ補充せず、相手と買った人の次のターンが終わった後
    （＝買った手番から3手番目の開始時）に補充する。補充された札は、
    買われて困った相手の方が先に買える。
    ただし共通棚が0枚になった瞬間は、新しい3枚に即リセットする。
    即リセットは1手番（自分のターン／相手のターン）に1回までで、
    同じ手番に2回目に0枚になっても即リセットせず、通常の補充待ちになる。
-   自分専用の棚2枚は自分のオタカラに寄せた抽選で、自分の手番ごとに
+   自分専用の棚2枚は自分のオタカラに寄せた抽選で、自分のターンごとに
    入れ替わる。引き直しは自分専用の棚だけが対象。 */
 /* 覚えたスキルの札は、その人の自分専用の棚にもう出ない。別のスキルは出る。
    共通の棚に残っていれば、まだ覚えていない相手は買える。
@@ -4181,7 +4214,7 @@ function showAction(data){
     cardId:data.cardId||null,art:data.art||null,kind:data.kind||"",genre:data.genre||"",tier:data.tier,
     actionType:data.actionType||"",useUsed:data.useUsed||0,useLeft:data.useLeft,
     gamble:data.gamble||null,rawMs,
-    ms:Math.min(4600,Math.max(2100,Math.round(rawMs*1.5),1750+textLen*26)),
+    ms:Math.min(2600,Math.max(1150,Math.round(rawMs*1.05),1050+textLen*16)),
     chips:data.chips||[],secret:!!data.secret};
   if((item.actor==="player"||item.actor==="enemy")
      &&["buy","use","sell"].includes(item.actionType))
@@ -4294,10 +4327,13 @@ function displayAction(item){
   inner.style.animation="none";void inner.offsetWidth;inner.style.animation="";
   const fill=$("actionProgressFill");
   fill.style.animation="none";void fill.offsetWidth;
-  fill.style.animation=`actionProgress ${readMs(item.ms)}ms linear forwards`;
+  fill.style.animation=`actionProgress ${readMs(Math.round(item.ms*(actionQueue.length>=2?.55:actionQueue.length===1?.75:1)))}ms linear forwards`;
+  /* 後ろに行動が溜まっている時は速く送る。確認タップなしで自動で進む */
+  const backlog=actionQueue.length;
+  const effMs=Math.round(item.ms*(backlog>=2?.55:backlog===1?.75:1));
   clearTimeout(actionTimer);
-  actionDeadline=Date.now()+readMs(item.ms);
-  actionTimer=setTimeout(()=>finishAction(item),readMs(item.ms));
+  actionDeadline=Date.now()+readMs(effMs);
+  actionTimer=setTimeout(()=>finishAction(item),readMs(effMs));
 }
 function finishAction(item){
   if(actionCurrent!==item)return;
@@ -5099,14 +5135,13 @@ function render(){
       :busy?"いまは使えない"
       :G.actions<=0?"このターンは3枚使った"
       :block?handBlockShort(block,id):"";
-    el.setAttribute("aria-label",`${c.name}。${c.desc}。${useCostText(id,G.player,entry)}${entry.useMult>1?`。値札すり替えで使用価格×${entry.useMult}`:""}${entry.free?"。タダで買ったカード":""}${c.rarity?`。${c.rarity}`:""}${cantReason?`。今は使えない：${cantReason}`:""}`);
+    el.setAttribute("aria-label",`${c.name}。${c.desc}。${useCostText(id,G.player,entry)}${entry.useMult>1?`。値札すり替えで使用額×${entry.useMult}`:""}${entry.free?"。タダで買ったカード":""}${c.rarity?`。${c.rarity}`:""}${cantReason?`。今は使えない：${cantReason}`:""}`);
     el.className=`card ${cardClass(id)}`+(cantReason?" cant":"");
     el.style.animationDelay=(i*45/fxSpeed)+"ms";
     el.innerHTML=`${c.treasure?`<span class="treasureCardBadge">${TREASURES[c.treasure].name}専用</span>`:PASSIVE_IDS.includes(id)?`<span class="skillCardBadge">スキル</span>`:c.kind==="field"?`<span class="fieldCardBadge">場所</span>`:INTERRUPT_IDS.includes(id)?`<span class="interruptBadge">割り込み</span>`:""}${entry.free?`<span class="freeBadge">タダ</span>`:id==="kottouhin"?`<span class="ageBadge">売${fmt(sellPrice(G.player,entry))}円</span>`:""}<div class="art">${cardArt(id)}</div>
       <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
       <div class="ccost${entry.useMult>1?" surikae":""}">${id==="zaiko_yama"?"売却100円":id==="yokodori"?"割り込み専用":id==="uwamae"?`割り込み${fmt(effectiveUseCost(G.player,id,entry))}円`:isStakeGamble(c)?`${fmt(cardPlayCost(c,G.player,id,entry))}円〜${entry.useMult>1?` ×${entry.useMult}`:""}`:`使用${fmt(effectiveUseCost(G.player,id,entry))}円${entry.useMult>1?` ×${entry.useMult}`:""}`}</div>`;
-    el.onclick=()=>{
-      if(cantReason){showHandBlock(i,c.name,cantReason,el);return}
+    el.onclick=()=>{ /* 使えない札も詳細を開く。理由は詳細側に出し、使うボタンだけ無効 */
       hideHandBlock();openZoom(i);
     };
     hand.appendChild(el);
@@ -5189,9 +5224,9 @@ function refreshZoomButtons(){
       :viewOnly?"相手の番は売れない"
       :entry.free?"タダで買ったカードは売れない"
       :!sellable?"初期手札は売れない（先攻）"
-      :id==="zaiko_yama"?"リサイクル +100円"
+      :id==="zaiko_yama"?"売る +100円"
       :isTenbai?`転売 +${fmt(sell)}円（利益+${fmt(profit)}円）`
-      :`リサイクル +${fmt(sell)}円`;
+      :`売る +${fmt(sell)}円`;
   }
 }
 /* 押せない状態で押された時の反応（状態が変わった直後など）。
@@ -5217,8 +5252,8 @@ function openZoom(index){
   const waste=block?block.full:"";
   const fieldNote=c.kind==="field"
     ?(f.field&&f.field!==id
-      ?`フィールドは貼り直せる。貼り直すと前の「${CARDS[f.field].name}」はなくなる。`
-      :"フィールドは1人1つ。貼り直せる。貼り直すと前のフィールドはなくなる。")
+      ?`場所は1人1つ。貼り直すと前の「${CARDS[f.field].name}」はなくなる。`
+      :"場所は1人1つ。貼り直せる。")
       +(id==="field_black"&&f.hand.length>4?"手札の上限が4枚になるので、余った手札は捨てられる。":""):"";
   const isTenbai=G.player.field==="field_tenbai";
   const sellable=canSell(G.player,entry);
@@ -5232,14 +5267,14 @@ function openZoom(index){
       ${dynamicNote(id,G.player,G.enemy,entry)?`<div class="dynNote">${dynamicNote(id,G.player,G.enemy,entry)}</div>`:""}
     </div>
     <div class="costRow">
-      ${id==="zaiko_yama"?`<span class="costPill">売却額 <b>100円</b></span>`
+      ${id==="zaiko_yama"?`<span class="costPill">売値 <b>100円</b></span>`
       :`<span class="costPill${entry.useMult>1?" surikae":""}">${INTERRUPT_IDS.includes(id)?useCostText(id,G.player,entry):`${id==="toshi"?"使用額（預け金）":"使用額"} <b>${fmt(effUse)}円</b>${entry.useMult>1?`（値札すり替えで×${entry.useMult}）`:""}${effUse<c.use*(entry.useMult||1)?"（クーポンで半額）":""}`}</span>
       ${entry.initial?"":`<span class="costPill">${entry.free?"購入額（福袋でタダ）":"購入額"} <b>${fmt(entry.free?0:base)}円</b></span>`}`}
       <span class="costPill">自分のお金 <b>${fmt(G.player.seed)}円</b></span>
     </div>
     ${PVP?`<p id="pvpTimerNote" style="color:#0a5a63;font-weight:900;text-align:center"></p>`:""}
     ${viewOnly?`<div class="zoomBlock">使えない：相手のターン</div>`
-      :waste?`<div class="zoomBlock">使えない：${handBlockShort(block,id)}</div>`
+      :waste?`<div class="zoomBlock">使えない：${waste}</div>`
       :noAction?`<div class="zoomBlock">使えない：このターンは3枚使った</div>`:""}
     ${isGamble&&!viewOnly?(stakeMax>=100?`<div class="stakeBox">
       <div class="stakeHead"><b>掛金を決める</b><span class="stakeAmt" id="stakeAmt"></span></div>
@@ -5253,15 +5288,15 @@ function openZoom(index){
     </button>
     <div class="btnRow">
       <button class="btn ${isTenbai?"tenbai":"grey"}" id="recycleBtn" style="flex:1.35" ${sellable&&!viewOnly?"":"disabled"}>
-        ${viewOnly?"相手の番は売れない":entry.free?"タダで買ったカードは売れない":!sellable?"初期手札は売れない（先攻）":id==="zaiko_yama"?"リサイクル +100円":isTenbai?`転売 +${fmt(sell)}円（利益+${fmt(profit)}円）`:`リサイクル +${fmt(sell)}円`}
+        ${viewOnly?"相手の番は売れない":entry.free?"タダで買ったカードは売れない":!sellable?"初期手札は売れない（先攻）":id==="zaiko_yama"?"売る +100円":isTenbai?`転売 +${fmt(sell)}円（利益+${fmt(profit)}円）`:`売る +${fmt(sell)}円`}
       </button>
       <button class="btn ghost" onclick="closeModal()">閉じる</button>
     </div>
     <p style="font-size:12px;color:#6b4a22;text-align:center;margin:8px 0 0">
-      ${fieldNote}${entry.initial?(sellable?"初期手札。後攻なので売れる。":"初期手札。先攻は売れない。"):""}
-      ${id==="zaiko_yama"?"使えない邪魔カード。売ると100円になるだけ。":""}${PASSIVE_IDS.includes(id)?"スキルは、使った後その対戦中ずっと効果が続く。違うスキルは重ねられる。同じ札はもう自分の専用棚に出ない（共通の棚にあれば相手は買える）。手札に残った同じ札は売れる。":""}${id==="kottouhin"&&!entry.free?"手札にあるほど売却額が上がる。":""}${entry.free?"タダで買ったカードは売れない。両替・廃品回収の対象にもならない。使用額は通常通り払う。"
-                :isTenbai?"転売フィールド中：購入額の150%で売れる。カルマ+10。転売は転売フィールドの時だけできる。"
-                :"売却額は購入額の70%（切り上げ）。転売は転売フィールドの時だけできる。"}</p>`);
+      ${fieldNote}${entry.initial?(sellable?"初期手札（後攻なので売れる）。":"初期手札（先攻は売れない）。"):""}
+      ${PASSIVE_IDS.includes(id)?"使った後ずっと続く。":""}${entry.free?"タダの札は売れない。"
+                :isTenbai?"転売中：購入額の150%で売れる（カルマ+10）。"
+                :"売値は購入額の70%。"}</p>`);
   const useBtn=$("zoomUse");
   if(isGamble&&stakeMax>=100){
     const range=$("stakeRange"),btns=$("stakeBtns");
@@ -5356,7 +5391,7 @@ function openTefudaPicker(index){
   openModal(`
     <h2>${isNefuda?"値札すり替え":"手札荒らし"}</h2>
     <p style="text-align:center;font-weight:800;color:#6b4a22;line-height:1.6">
-      相手の手札（${n}枚）は裏向きのまま。<br>${isNefuda?"使用価格を2倍にする1枚を選べ":"捨てさせる1枚を選べ"}。カルマ+5。</p>
+      相手の手札（${n}枚）は裏向きのまま。<br>${isNefuda?"使用額を2倍にする1枚を選べ":"捨てさせる1枚を選べ"}。カルマ+5。</p>
     <div class="blindPickRow" role="group" aria-label="相手の裏向きの手札から1枚選ぶ">
       ${Array.from({length:n},(_,i)=>`<button type="button" class="blindPick"
         onclick="chooseTefudaTarget(${index},${i})"
@@ -5439,7 +5474,7 @@ function shopLargeCardHTML(id,kind,i){
     return `<div class="shopCard large sold" aria-label="自分専用の棚は買い済み">
       <div class="art" aria-hidden="true"></div>
       <div class="cname">買い済み</div>
-      <div class="soldNote">次の手番で<br>新しい札</div></div>`;
+      <div class="soldNote">次のターンで<br>新しい札</div></div>`;
   }
   const c=CARDS[id],info=buyPriceInfo(f,id),price=info.price;
   const block=cardUseBlock(id,f,G.enemy,-1);
@@ -5475,7 +5510,7 @@ function shopPanelHTML(){
     <div class="shopShelf personalShelf">
       <div class="shopShelfHead"><b>自分専用の棚</b>
         <button type="button" id="rerollBtn" ${rrDisabled?"disabled":""}
-          aria-label="${!G.rerollFreeUsed?"自分専用の棚2枚を引き直す。毎手番1回無料":`自分専用の棚2枚を引き直す。${fmt(REROLL_COST)}円`}">
+          aria-label="${!G.rerollFreeUsed?"自分専用の棚2枚を引き直す。毎ターン1回無料":`自分専用の棚2枚を引き直す。${fmt(REROLL_COST)}円`}">
           ${!G.rerollFreeUsed?"引き直し 無料":`引き直し ${fmt(REROLL_COST)}円`}</button></div>
       <div class="shopPanelRow" id="personalShopRow">${(G.personalShop||[null,null])
         .map((id,i)=>shopLargeCardHTML(id,"personal",i)).join("")}</div>
@@ -5550,7 +5585,7 @@ function openShopDetail(kind,i){
       <span class="kind">${kind==="common"?"共通の棚":"自分専用の棚"}｜${c.kindLabel}</span>${c.treasure?`<br><span class="rarity">${TREASURES[c.treasure].name}専用</span>`:""}
       <div class="art">${cardArt(id)}</div>
       <div class="cname">${c.name}</div>
-      <div class="cdesc">${shopDesc(id)}</div>
+      <div class="cdesc">${c.desc}</div>
       ${!isStakeGamble(c)&&dynamicNote(id,f,G.enemy,null)?`<div class="dynNote">${dynamicNote(id,f,G.enemy,null)}</div>`:""}
     </div>
     <div class="costRow">
@@ -5558,11 +5593,9 @@ function openShopDetail(kind,i){
       <span class="costPill">${INTERRUPT_IDS.includes(id)?useCostText(id,f):`使用額 <b>${fmt(effectiveUseCost(f,id))}円</b>${isStakeGamble(c)?"＋掛金":""}`}</span>
       ${c.rarity?`<span class="costPill">${c.rarity}</span>`:""}
     </div>
-    <p style="text-align:center;font-weight:800;color:#6b4a22">${favNote}。
-      自分のお金 ${fmt(f.seed)}円｜手札 ${f.hand.length}/${handMax(f)}枚
-      ${f.shopBlocked?`<br>邪魔な客がいる。このターンはショップで買えない。`:block&&!INTERRUPT_IDS.includes(id)?`<br>今は使えない：${block.full}`:""}
-      ${full?"<br>手札がいっぱい。使うか売ろう。":""}
-      ${G.turnOwner!=="player"?"<br>買えるのは自分のターンだけ。":""}</p>
+    <p style="text-align:center;font-weight:800;color:#6b4a22">${favNote}。</p>
+    ${cant?`<div class="zoomBlock">今は買えない：${f.shopBlocked&&G.turnOwner==="player"?"邪魔な客がいる。このターンはショップで買えない":G.turnOwner!=="player"?"相手のターン。買えるのは自分のターンだけ":full?"手札がいっぱい。使うか売ろう":f.seed<price?`お金が${fmt(price-f.seed)}円足りない`:deadBuy?block.full:busy||G.pendingInterrupt?"演出・確認が終わったら買える":""}</div>`
+      :block&&!INTERRUPT_IDS.includes(id)?`<div class="zoomBlock">買えるが、今は使えない：${block.full}</div>`:""}
     <div class="btnRow">
       <button type="button" class="btn gold" id="shopDetailBuy" ${cant?"disabled":""}>
         ${G.pendingInterrupt?"確認中…（自分の番のまま）":busy?"演出中…終わったら買える":f.shopBlocked?"邪魔な客で買えない":deadBuy?block.short:info.free?"0円で買う（タダ）":`${fmt(price)}円で買う`}</button>
@@ -5580,10 +5613,10 @@ function rerollPersonalShop(){
   const before=snapState();
   G.player.seed-=cost;G.rerollFreeUsed=true;
   logEvent(cost?`<b>あなた</b>は<b>${fmt(cost)}円</b>払って、自分専用の棚だけを引き直した（共通の棚は変わらない）。`
-               :`<b>あなた</b>は自分専用の棚だけを引き直した（毎手番1回無料。共通の棚は変わらない）。`,"player");
+               :`<b>あなた</b>は自分専用の棚だけを引き直した（毎ターン1回無料。共通の棚は変わらない）。`,"player");
   showAction({actor:"player",
-    title:`${myName()}が専用棚を引き直した`,
-    sub:cost?`${fmt(cost)}円払った｜共通の棚は変わらない`:"毎手番1回無料｜共通の棚は変わらない",
+    title:`${myName()}が自分専用の棚を引き直した`,
+    sub:cost?`${fmt(cost)}円払った｜共通の棚は変わらない`:"毎ターン1回無料｜共通の棚は変わらない",
     secret:true,kind:"引き直し",actionType:"shop",ms:1150,chips:diffChips(before,{price:false})});
   refreshPersonalShop();render();
   if(PVP)pvpPush();
@@ -5638,8 +5671,8 @@ function buyShopCard(kind,i){
       +(commonResult&&commonResult.instant
         ?`共通の棚が<b>0枚</b>になったので、新しい3枚に<b>即リセット</b>された（このターンの即リセットはここまで）。新しい共通の棚は「${commonResult.cards.map(x=>CARDS[x].name).join("」「")}」。`
         :commonResult&&commonResult.emptied
-          ?`共通の棚は<b>0枚</b>になったが、このターンの即リセットは使用済み。補充は、相手とあなたの次の手番が終わった後。`
-          :`補充は、相手とあなたの次の手番が終わった後。`),"player");
+          ?`共通の棚は<b>0枚</b>になったが、このターンの即リセットは使用済み。補充は、相手とあなたの次のターンが終わった後。`
+          :`補充は、相手とあなたの次のターンが終わった後。`),"player");
   }else{
     logEvent(PVP?(info.free?`<b>【買った】あなた</b>は自分専用の棚から、福袋フィールドでカードを<b>タダ</b>で買った（内容は秘密。タダの札は売れない）。`
       :info.saleSaving?`<b>【買った】あなた</b>は自分専用の棚から、セールでカードを<b>半額</b>で買った（内容は秘密）。`
@@ -5762,13 +5795,12 @@ let helpInBattle=false;
 const GLOSSARY=[
  ["相手のオタカラ","赤い表示。買えば勝ち。価格は4,200〜21,000円。"],
  ["自分のオタカラ","青い表示。買われたら負け。対戦前に3つから選ぶ。"],
- ["共通の棚","両者で取り合う3枚。0枚になると即リセット。リセットは各ターン1回まで。"],
- ["自分専用の棚","自分だけの2枚。自分のオタカラに寄せた品揃えで、手番ごとに替わる。"],
- ["出やすいカード","オタカラごとに決まり、最初の手札と自分専用の棚で3倍出やすい。"],
- ["オタカラ専用札","合うオタカラの人だけに出る札。共通の棚には出ない。"],
+ ["共通の棚","両者で取り合う3枚。0枚になると即リセット（各ターン1回まで）。"],
+ ["自分専用の棚","自分だけの2枚。ターンごとに替わる。"],
+ ["出やすいカード","最初の手札と自分専用の棚で3倍出やすいカード。"],
+ ["オタカラ専用カード","合うオタカラの人だけに出る。共通の棚には出ない。"],
  ["割り込み","相手の行動時に使う札。自分の番には使えない。"],
  ["カルマ","悪事で増える危険度。高いほど強制捜査が起きやすい。自分のターン開始時に5減る。"],
- ["転売","転売フィールドの時だけ、購入額の150%で売れる。カルマ+10。"],
  ["掛金","ギャンブルに賭ける額。使用額とは別。"],
  ["勢い","ギャンブル当選で+1（最大3）。払い戻しが1につき20%増える。外れると0。"],
  ["当たり税","ギャンブルの儲け2,000円超の分に20%。次のターン開始時に払う。"],
@@ -5791,7 +5823,7 @@ function howHTML(){
     <h3>1. 勝ち方</h3>
     <p><b>自分：</b>赤い<b>相手のオタカラ</b>を買えば勝ち。<br>
     <b>相手：</b>青い<b>自分のオタカラ</b>を買われたら負け。</p>
-    <p>スキル<b>「悪の帝王」</b>発動中にカルマが<b>100</b>になると、相手のオタカラを無理やり奪って勝ち。すでに100なら使った瞬間に勝ち。</p>
+    <p>スキル<b>「悪の帝王」</b>発動中にカルマ<b>100</b>でも勝ち。</p>
     <p>全<b>${MAX_TURN}ターン</b>でどちらも買えなければ時間切れ判定。相手のオタカラまで「あと何円」が小さい方の勝ち。同点は引き分け。</p>
     <h3>2. 1ターンの流れ</h3>
     <ol class="helpSteps">
@@ -5803,7 +5835,7 @@ function howHTML(){
     <p>札は買う時も使う時もお金を払う。買う・売るは何回でもできる。自分のお金が相手のオタカラの価格に届いたら、その場で買える。</p>
     <h3>3. 気をつけること</h3>
     <p><b>カルマ</b>が増えると、ターン開始時に<b>強制捜査</b>が起きやすい。起きると1ターン休み、カルマは0になる。</p>
-    <p>妨害札を使うとカルマが増える（多くは<b>+5</b>、強い札はもっと増える）。カルマは自分のターン開始時に5減る。</p>
+    <p>妨害カードを使うとカルマが増える（多くは<b>+5</b>）。</p>
     <p class="helpMore">札の詳しくは「カード一覧」、言葉の意味は「用語集」へ。</p>
   </div>`;
 }
@@ -5827,7 +5859,7 @@ const CARD_CATEGORIES=[
  {key:"attack",label:"妨害",note:"相手の邪魔をする札。横取り・上前はねは割り込み専用"},
  {key:"guard",label:"守り",note:"相手の攻撃や割引から守る札。ネオニートはスキルとして発動する"},
  {key:"gamble",label:"ギャンブル",note:"掛金を賭けて増やす札。負けを取り返すは「スキル」"},
- {key:"field",label:"フィールド",note:"場所の札。1人1つ。貼り直すと前のはなくなる"},
+ {key:"field",label:"場所",note:"1人1つ。貼り直すと前のはなくなる"},
  {key:"shop",label:"ショップ",note:"共通の棚を引き直す札。購入額も使用額も0円"},
  {key:"passive",label:"スキル",note:"使った後、その対戦中ずっと効果が続く札。違うスキルは重ねられる"},
  {key:"event",label:"事件・特別",note:"ショップでは買えない特別なものと、カードではない出来事"},
@@ -6230,8 +6262,8 @@ function playEffect(id,f,opp,isPlayer,targetIndex){
       victim.useMult=Math.min(8,multBefore*2);
       if(victim.useMult>multBefore)markObstructed(opp);
       const warn=addKarma(f,5);
-      bigFx("値札すり替え！！",`${target}の「${CARDS[victim.id].name}」の使用価格が×${victim.useMult}になった（カルマ+5）`,2);
-      return `<b>${who}</b>は値札すり替えを使い、${target}の手札を裏向きのまま1枚選んだ。選ばれた「<b>${CARDS[victim.id].name}</b>」の使用価格が<b>×${victim.useMult}</b>になった。カルマ+5。${warn}`}
+      bigFx("値札すり替え！！",`${target}の「${CARDS[victim.id].name}」の使用額が×${victim.useMult}になった（カルマ+5）`,2);
+      return `<b>${who}</b>は値札すり替えを使い、${target}の手札を裏向きのまま1枚選んだ。選ばれた「<b>${CARDS[victim.id].name}</b>」の使用額が<b>×${victim.useMult}</b>になった。カルマ+5。${warn}`}
     case "jama_na_kyaku":{
       opp.shopBlocked=true;opp.shopBlockNoted=false;markObstructed(opp);
       const warn=addKarma(f,5);
@@ -6313,7 +6345,7 @@ function playEffect(id,f,opp,isPlayer,targetIndex){
     case "kottouhin":{const entry=f._playedEntry;const gain=sellPrice(f,entry||{id:"kottouhin",paid:CARDS.kottouhin.buy,age:0});
       f.seed+=gain;const bonus=registerSale(f);sfx.register();
       bigFx("骨董品を売却！！",`${who}は${fmt(gain)}円受け取った（保有${entry?(entry.age||0):0}ターン）`,2);
-      return `<b>${who}</b>は骨董品を売り、<b>${fmt(gain)}円</b>を受け取った。手札にあった分、売却額が<b>${fmt(kottouhinBonus(entry))}円</b>上がっていた。${bonus?`廃品回収で<b>+${fmt(bonus)}円</b>（累計${fmt(f.haipinTotal)}円）。`:""}`}
+      return `<b>${who}</b>は骨董品を売り、<b>${fmt(gain)}円</b>を受け取った。手札にあった分、売値が<b>${fmt(kottouhinBonus(entry))}円</b>上がっていた。${bonus?`廃品回収で<b>+${fmt(bonus)}円</b>（累計${fmt(f.haipinTotal)}円）。`:""}`}
     case "haipin":{f.passives.haipin=true;purgeUsedPassiveFromShop(id,isPlayer);
       bigFx("廃品回収発動！！",`${who}のスキル：売るたび+300円`,2);
       return `<b>${who}</b>はスキル「廃品回収」を覚えた。売るたび<b>+300円</b>（合計最大1,800円）。タダで買ったカードは対象にならない。同じ札はもう${who}の専用棚に出ない（共通の棚にあれば相手は買える）。`}
@@ -6825,7 +6857,7 @@ function finish(playerWon,paid,refund,draw){
     <div class="row"><span>スコア</span><b>${fmt(score)}</b></div>
     <div style="font-size:12px;color:#6b4a22;font-weight:700;line-height:1.5;margin-top:6px">
       ${emperor?`スコア＝${escHtml(myName())}の残りのお金。`
-               :timeout?"判定＝買う力（お金＋売れる手札の売却額−借金の残り返済−当たり税）で、価格まで「あと何円」が小さい方の勝ち。同点は引き分け。投資中のお金は数えない。"
+               :timeout?"判定＝買う力（お金＋売れる手札の売値−借金の残り返済−当たり税）で、価格まで「あと何円」が小さい方の勝ち。同点は引き分け。投資中のお金は数えない。"
                :`スコア＝買って勝てば「値引き額＋${escHtml(myName())}の残りのお金」、それ以外は残りのお金。`}</div>`;
   $("titleBadge").textContent=`称号：${title}`;
   let unlocked=null;
@@ -7179,10 +7211,13 @@ function aiPersonaBias(id){
     if(t.discount)return -4;
     return -6;
   }
-  if(G.stage===2){ /* サチ：お金と守りを貯める。賭け・借金・偽札・妨害は避ける */
+  if(G.stage===2){ /* サチ：お金と守りを貯める。賭け・借金・偽札・妨害は避ける。
+       序盤（3ターン目まで）は今まで通り勝ちやすく、それ以降は
+       値切られて買われそうな時に守りの札を優先して見える形で守る */
     if(t.gamble||t.riskyMoney)return -22;
+    const pGap=G.player.price-G.player.seed;
+    if(t.defense)return 16+(G.turn>=4?(pGap<2500?30:pGap<4000?16:0):0);
     if(t.steadyMoney)return 16;
-    if(t.defense)return 16;
     if(t.discount)return 4;
     if(t.attack)return -12;
     return 0;
@@ -7494,7 +7529,7 @@ function aiStake(id,entry){
 const wait=ms=>new Promise(r=>fxSkippable(ms,r)); /* 読む待ち。タップで飛ばせる */
 /* CPUも共通の棚3枚と自分の専用棚2枚から買う。買える寸前はお金を温存する。
    共通の棚から買うとカード名が公開され、あなたはその札を買えなくなる。
-   専用棚の内容は秘密。専用棚の引き直しはCPUも毎手番1回無料 */
+   専用棚の内容は秘密。専用棚の引き直しはCPUも毎ターン1回無料 */
 async function aiShop(extraBuys){
   const f=G.enemy,st=STAGES[G.stage-1];
   if(f.shopBlocked){
@@ -7624,8 +7659,8 @@ async function aiShop(extraBuys){
         +(aiCommonResult&&aiCommonResult.instant
           ?`共通の棚が<b>0枚</b>になったので、新しい3枚に<b>即リセット</b>された（このターンの即リセットはここまで）。新しい共通の棚は「${aiCommonResult.cards.map(x=>CARDS[x].name).join("」「")}」。`
           :aiCommonResult&&aiCommonResult.emptied
-            ?`共通の棚は<b>0枚</b>になったが、このターンの即リセットは使用済み。補充は、あなたと相手の次の手番が終わった後。`
-            :`補充は、あなたと相手の次の手番が終わった後。`),"enemy");
+            ?`共通の棚は<b>0枚</b>になったが、このターンの即リセットは使用済み。補充は、あなたと相手の次のターンが終わった後。`
+            :`補充は、あなたと相手の次のターンが終わった後。`),"enemy");
     }else{
       toast(bought.info.free?`<b>【買った】相手</b>は自分の専用棚から、福袋フィールドでカードを<b>タダ</b>で買った。内容は秘密。タダの札は売れない。`
         :bought.info.saleSaving?`<b>【買った】相手</b>は自分の専用棚から、セールでカードを<b>半額</b>で買った。内容は秘密。`
@@ -7756,7 +7791,7 @@ async function aiSell(){
 }
 async function startPlayerTurn(){
   G.turnOwner="player";G.actions=3;busy=false;resetTurnActionCounts("player");
-  G.rerollFreeUsed=false; /* 自分専用の棚の引き直しは毎手番1回無料 */
+  G.rerollFreeUsed=false; /* 自分専用の棚の引き直しは毎ターン1回無料 */
   if(consumeTimeStop(G.player,"player")){ /* 時間停止：収入も行動もなしで丸ごと飛ぶ */
     busy=true;
     toast(`<b>時間停止。</b>あなたのターンは丸ごと飛んだ。収入も入らない。`,"event");
@@ -7770,7 +7805,7 @@ async function startPlayerTurn(){
   }
   const before=snapState();
   const pmsgs=startTurnEffects(G.player,G.enemy,true);
-  refreshPersonalShop(); /* 専用棚は自分の手番ごとに新しい2枚。共通棚はそのまま */
+  refreshPersonalShop(); /* 専用棚は自分のターンごとに新しい2枚。共通棚はそのまま */
   if(G.emperor){ /* ブラック企業等でカルマ100。強制捜査より先に勝ち確定 */
     busy=true;
     toast(pmsgs.join("<br>"),"player");
@@ -7845,7 +7880,7 @@ async function aiTurn(){
     await finishEnemyTurn(true);
     return;
   }
-  G.enemyPersonalShop=drawPersonalShop(G.pool,G.enemy); /* CPUの専用棚も手番ごとに新しい2枚 */
+  G.enemyPersonalShop=drawPersonalShop(G.pool,G.enemy); /* CPUの専用棚もターンごとに新しい2枚 */
   const before=snapState();
   const msgs=startTurnEffects(G.enemy,G.player,false);
   if(msgs.length)toast(msgs.join("<br>"));
@@ -8606,7 +8641,7 @@ function pvpSanitizeState(state){
   /* 共通棚の即リセットを使った手番。旧仕様の対戦には無いので-1から */
   g.commonInstantRefillPly=Number.isFinite(g.commonInstantRefillPly)
     ?Math.max(-1,Math.min(MAX_TURN*2,g.commonInstantRefillPly)):-1;
-  /* 旧仕様の対戦を引き継いだ場合は、次の手番で共通棚を補充する */
+  /* 旧仕様の対戦を引き継いだ場合は、次のターンで共通棚を補充する */
   g.commonShop.forEach((id,i)=>{
     if(!id&&g.commonRefillAt[i]==null)g.commonRefillAt[i]=g.ply+(hadCommon?2:1);
   });
@@ -9110,7 +9145,7 @@ async function pvpProcessTurnStart(seq){
   }
   const before=snapState();
   const msgs=startTurnEffects(G.player,G.enemy,true);
-  refreshPersonalShop(); /* 専用棚は自分の手番ごとに新しい2枚。共通棚は共有状態のまま */
+  refreshPersonalShop(); /* 専用棚は自分のターンごとに新しい2枚。共通棚は共有状態のまま */
   if(PVP.state&&PVP.state.game){
     PVP.state.game.turnStartFor=null;
     PVP.state.game.turnDeadline=Date.now()+PVP_TURN_SECONDS*1000;
