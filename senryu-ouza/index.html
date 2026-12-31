@@ -1,13 +1,575 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>みんなで六歌仙 ― 川柳王座</title>
-<meta http-equiv="refresh" content="0; url=https://muse.ai/s/chuan-liu-gemushi-zuo-lxa7kxwx0xndxlxsb/TOf1bItrSaO1uSIa7sucnVKGs-xVMz3Ells7pQnwwFY">
-<script>location.replace("https://muse.ai/s/chuan-liu-gemushi-zuo-lxa7kxwx0xndxlxsb/TOf1bItrSaO1uSIa7sucnVKGs-xVMz3Ells7pQnwwFY");</script>
+<meta name="description" content="川柳の王座を、みんなの投票で決める。仕事・家族・学校・スマホ・恋・正月の6部門。スマホ対応・1回約1分・無料">
+<meta property="og:title" content="みんなで六歌仙 ― 川柳王座">
+<meta property="og:description" content="川柳の王座を、みんなの投票で決める。1票入れたら自分の句も投稿できる。スマホ対応・無料">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamelabshinoda.github.io/senryu-ouza/">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--paper:#f6efdd;--paper2:#efe3c8;--ink:#2b2118;--sub:#6d5c48;--gold:#c9971c;--gold2:#f3d67b;--red:#b3352b;--card:#fffaf0;--line:#d8c49a}
+html,body{margin:0;padding:0}
+body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--ink);
+background:
+ radial-gradient(ellipse at 20% 0%,rgba(201,151,28,.18),transparent 55%),
+ radial-gradient(ellipse at 90% 30%,rgba(179,53,43,.10),transparent 50%),
+ repeating-linear-gradient(0deg,rgba(120,90,40,.025) 0 2px,transparent 2px 5px),
+ linear-gradient(180deg,#f9f3e2,var(--paper) 40%,var(--paper2));
+min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+header{text-align:center;padding:10px 0 4px}
+h1{margin:0;font-size:clamp(26px,7vw,40px);letter-spacing:.08em;font-weight:800}
+h1 .sub{display:block;font-size:clamp(13px,3.6vw,17px);color:var(--red);letter-spacing:.5em;margin-top:2px}
+.date-line{color:var(--sub);font-size:14px;margin-top:6px}
+.rule-line{margin:8px auto 0;max-width:520px;font-size:14px;background:rgba(255,250,240,.75);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.top-btns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer}
+.btn{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;box-shadow:0 2px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.primary{background:var(--red);border-color:#7e211a;color:#fff;box-shadow:0 2px 0 #7e211a}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:#8a6508;color:#3a2a00;box-shadow:0 2px 0 #8a6508}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.small{padding:5px 12px;font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0 4px}
+.tab{border:1.5px solid var(--line);background:rgba(255,250,240,.7);border-radius:12px;padding:8px 2px 6px;text-align:center;font-size:15px;font-weight:700;color:var(--sub);position:relative}
+.tab .dot{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 3px;background:var(--c)}
+.tab.active{background:var(--card);color:var(--ink);border-color:var(--c);box-shadow:0 3px 0 var(--c)}
+.tab .chip{position:absolute;top:-8px;right:-4px;background:var(--red);color:#fff;font-size:10px;border-radius:999px;padding:1px 6px;font-weight:700}
+.tab.closed{opacity:.55}
+section{margin-top:18px}
+.sec-title{font-size:18px;font-weight:800;letter-spacing:.15em;border-bottom:2px solid var(--gold);padding-bottom:4px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec-title .note{font-size:12px;color:var(--sub);letter-spacing:0;font-weight:400}
+.battle{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vs{align-self:center;text-align:center;font-weight:800;color:var(--red);font-size:20px}
+.vs .target{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:2px}
+.tanzaku{position:relative;border-radius:10px;padding:14px 8px 12px;text-align:center;border:1.5px solid var(--line);background:linear-gradient(180deg,#fffdf6,#fdf6e3);box-shadow:0 4px 14px rgba(90,60,10,.12);overflow:hidden;width:100%}
+.tanzaku::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--c,#999)}
+.tanzaku.champion{border-color:var(--gold);background:linear-gradient(160deg,#fff8dc,#f7e7b8 55%,#fff3cf)}
+.tanzaku.champion::before{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));height:10px}
+.tanzaku.champion::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.role{font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--sub)}
+.champion .role{color:#8a6508}
+.crown{font-size:20px;line-height:1}
+.poem-v{display:flex;flex-direction:row-reverse;justify-content:center;gap:10px;margin:10px auto 6px;min-height:190px}
+.poem-v .col{display:flex;flex-direction:column;align-items:center}
+.poem-v .ch{font-size:clamp(20px,6vw,27px);font-weight:700;line-height:1.25}
+.author{font-size:13px;color:var(--sub);margin-top:4px;word-break:break-all}
+.seed-tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--sub);margin-left:4px;vertical-align:2px}
+.votes{margin-top:8px;font-size:15px;font-weight:800}
+.votes .pips{letter-spacing:3px;color:var(--red);font-size:14px}
+.votes .pips .off{color:#d9cdb2}
+.total-votes{font-size:11px;color:var(--sub);font-weight:400}
+.vote-btn{margin-top:10px;width:100%}
+.stamp{position:absolute;right:8px;bottom:52px;width:64px;height:64px;border:3px solid var(--red);border-radius:50%;color:var(--red);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);background:rgba(255,255,255,.55);animation:stampIn .35s cubic-bezier(.2,2.2,.4,1)}
+@keyframes stampIn{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+.banner{margin-top:12px;background:linear-gradient(90deg,#fff3cf,#ffe9a8);border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;text-align:center}
+.queue-list{display:flex;flex-direction:column;gap:8px}
+.queue-item{display:flex;gap:10px;align-items:center;background:rgba(255,250,240,.85);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.queue-pos{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.queue-body{flex:1;min-width:0}
+.queue-poem{font-size:16px;font-weight:700;word-break:break-all}
+.queue-meta{font-size:12px;color:var(--sub)}
+.empty{color:var(--sub);text-align:center;padding:14px;font-size:14px}
+form .row{margin-bottom:10px}
+label{font-size:13px;font-weight:700;color:var(--sub);display:block;margin-bottom:4px}
+input[type=text],select{width:100%;font-family:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf6;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.line-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.count{font-size:13px;color:var(--sub);min-width:52px;text-align:center}
+.count b{font-size:17px;color:var(--ink)}
+.count.ok b{color:#2e7d32}
+.preview{display:flex;justify-content:center;background:rgba(255,250,240,.6);border:1px dashed var(--line);border-radius:12px;padding:8px;margin:10px 0}
+.preview .poem-v{min-height:150px;margin:2px auto}
+.my-item{background:rgba(255,250,240,.9);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.my-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.my-poem{font-size:16px;font-weight:700;word-break:break-all}
+.my-meta{font-size:12px;color:var(--sub);margin-top:3px}
+.my-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+details{background:rgba(255,250,240,.7);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px;line-height:1.8}
+summary{font-weight:800;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff8e6;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.loading{text-align:center;padding:60px 0;color:var(--sub);font-size:16px}
+.err{background:#fdecea;border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.report-btn{background:none;border:none;color:#a08b6d;font-size:11px;text-decoration:underline;padding:4px;margin-top:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:420px){.poem-v{min-height:165px;gap:7px}.vs{font-size:16px}.tab{font-size:13px}}
+@media (min-width:700px){.battle{gap:16px}}
+</style>
 </head>
 <body>
-<p><a href="https://muse.ai/s/chuan-liu-gemushi-zuo-lxa7kxwx0xndxlxsb/TOf1bItrSaO1uSIa7sucnVKGs-xVMz3Ells7pQnwwFY">ゲームを開く</a></p>
+<div class="wrap" id="app">
+<header>
+<h1>みんなで六歌仙<span class="sub">川柳王座</span></h1>
+<div class="date-line" id="dateLine"></div>
+<div class="rule-line">先に5票で勝ち。1票入れたら投稿できる。</div>
+<div class="top-btns">
+<button class="btn primary" id="goPost">川柳を投稿する</button>
+<button class="btn" id="goMine">自分の句</button>
+<button class="btn small" id="refreshBtn">更新</button>
+</div>
+</header>
+<div id="main"><div class="loading">王座を読み込んでいる…</div></div>
+<details><summary>遊び方</summary>
+<div>
+・部門ごとに、今日の王者と挑戦者が対戦する。先に5票取った方が勝ち。<br>
+・気に入った句をタップして1票。1票入れたら、自分の句も投稿できる。<br>
+・投稿した句は待ち順に並び、順番に必ず対戦へ出る。<br>
+・日付が変わる時、リードしている側が勝ちになる。<br>
+・投稿は1日5句まで（同じ部門は2句まで）。投票は1日20票まで。<br>
+・正月部門は12月1日〜1月7日だけ開く。
+</div></details>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+const SHARE_URL="https://gamelabshinoda.github.io/senryu-ouza/";
+const ROOM="senryu-ouza-v1";
+const TARGET=5;
+const DEPTS=[
+ {id:"work",name:"仕事",color:"#3e6b8e"},
+ {id:"family",name:"家族",color:"#c46a2d"},
+ {id:"school",name:"学校",color:"#4c8a4f"},
+ {id:"phone",name:"スマホ",color:"#6a5acd"},
+ {id:"love",name:"恋",color:"#c94f7c"},
+ {id:"newyear",name:"正月",color:"#b3352b"}];
+const deptOf=id=>DEPTS.find(d=>d.id===id);
+/* Space版から引き継いだ初期状態（2026-12-31時点。見本24句・王者・挑戦者・待ち順・票数） */
+const SEED_DATE="2026-12-31";
+const SEED=[
+ ["work","champion","居眠り部長","会議中","うなずきながら","夢の中",8],
+ ["work","challenger","新人3年目","上司より","先に帰るの","勇気いる",4],
+ ["work","queue","定時ダッシュ","残業が","無いと聞いたら","早歩き",8],
+ ["work","queue","月末ピンチ","給料日","入るより先に","引き落とし",5],
+ ["family","champion","実家が遠い","母の味","真似ても出ない","あの味が",8],
+ ["family","challenger","空の小屋","犬小屋に","今も置いてる","水の皿",4],
+ ["family","queue","帰省中","父の背中","昔より少し","小さくて",8],
+ ["family","queue","夜更かし父","寝顔見て","一日分の","疲れ消え",5],
+ ["school","champion","一夜漬け","テスト前","机に向かい","掃除する",9],
+ ["school","challenger","放課後待ち","先生の","「あと少し」が","長すぎる",4],
+ ["school","queue","言い訳名人","宿題を","やったはずだよ","白いまま",9],
+ ["school","queue","昼休み命","給食の","揚げパンだけが","楽しみだ",6],
+ ["phone","champion","充電忘れ","電池切れ","地図も時計も","使えない",8],
+ ["phone","challenger","期待外れ","通知音","鳴るたび見ても","広告だ",3],
+ ["phone","queue","バキバキ画面","画面割れ","指が切れそう","スクロール",7],
+ ["phone","queue","充電難民","充電器","家に忘れて","絶望だ",5],
+ ["love","champion","席替え待ち","目が合って","そらした方が","負けみたい",0],
+ ["love","challenger","夕焼け坂","帰り道","わざと遠回り","二人して",0],
+ ["love","queue","練習中","好きですと","言えたら次は","何話そう",0],
+ ["love","queue","放課後","手のひらに","書いた名前が","消えないで",0],
+ ["newyear","champion","福袋待ち","お年玉","もらった瞬間","消えていく",0],
+ ["newyear","challenger","たこ焼き派","初詣","願い事より","屋台見て",0],
+ ["newyear","queue","こたつ民","寝正月","気づけばもう","三が日",0],
+ ["newyear","queue","鏡餅係","餅食べて","今年も無事に","太りそう",0]];
+const SEED_BATTLE_VOTES={work:[0,1]}; /* 仕事部門は挑戦者に1票入った状態で引き継ぎ */
+
+/* ---------- 日付（日本時間） ---------- */
+function jstDate(ts){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ts));}
+function todayStr(){return jstDate(Date.now());}
+function addDays(ds,n){const d=new Date(ds+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function newyearOpen(ds){const m=+ds.slice(5,7),d=+ds.slice(8,10);return m===12||(m===1&&d<=7);}
+function deptOpen(dept,ds){return dept!=="newyear"||newyearOpen(ds);}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function poemText(p){return p.l.join(" ");}
+function count575(s){return [...String(s).replace(/[\s　]/g,"")].length;}
+
+/* ---------- 状態の再生（全員の記録から王座を組み立てる） ---------- */
+function buildState(users,today){
+ const poems=new Map();
+ SEED.forEach((s,i)=>{const id="seed"+(i+1);
+  poems.set(id,{id,dept:s[0],role:s[1],author:s[2],l:[s[3],s[4],s[5]],baseVotes:s[6],seed:true,owner:null,at:0,wins:0,losses:0,defenses:0,status:"queue",votes:s[6]});});
+ const events=[];
+ for(const u of users){
+  for(const p of (u.poems||[])){
+   poems.set(p.id,{id:p.id,dept:p.d,author:p.a||"名無し",l:p.l,baseVotes:0,seed:false,owner:u.uid,at:p.at,wins:0,losses:0,defenses:0,status:"waiting",votes:0,edits:p.e||{}});
+   events.push({type:"submit",at:p.at,uid:u.uid,poemId:p.id});
+   if(p.del)events.push({type:"remove",at:p.del,uid:u.uid,poemId:p.id});
+  }
+  for(const v of (u.votes||[]))events.push({type:"vote",at:v.at,uid:u.uid,dept:v.d,seq:v.b,poemId:v.p});
+  for(const r of (u.reports||[]))events.push({type:"report",at:r.at,uid:u.uid,poemId:r.p});
+ }
+ events.sort((a,b)=>a.at-b.at);
+ const D={};
+ for(const dep of DEPTS){
+  const seeds=[...poems.values()].filter(p=>p.seed&&p.dept===dep.id);
+  const champ=seeds.find(p=>p.role==="champion"),chall=seeds.find(p=>p.role==="challenger");
+  champ.status="champion";chall.status="battle";
+  const queue=seeds.filter(p=>p.role==="queue");queue.forEach(p=>p.status="queue");
+  const bv=SEED_BATTLE_VOTES[dep.id]||[0,0];
+  D[dep.id]={dept:dep.id,champion:champ,challenger:chall,queue,seq:1,votes:{champ:bv[0],chall:bv[1]},battleDate:SEED_DATE,yesterday:null,results:[]};
+ }
+ const votedBattle=new Set(),votesByDay=new Map(),submitsByDay=new Map(),hasVoted=new Set(),reporters=new Map();
+ const dayKey=(uid,ds)=>uid+"|"+ds;
+ function nextChallenger(st){
+  st.challenger=st.queue.shift()||null;
+  if(st.challenger)st.challenger.status="battle";
+  st.seq++;st.votes={champ:0,chall:0};
+ }
+ function settle(st,winner,loser,ds){
+  winner.wins++;loser.losses++;
+  if(winner===st.champion)winner.defenses++;
+  loser.status="done";
+  st.results.push({dept:st.dept,date:ds,winnerId:winner.id,loserId:loser.id});
+  st.champion=winner;winner.status="champion";
+  nextChallenger(st);
+ }
+ function removeFromBattle(st,poem,ds){
+  poem.status="hidden";
+  if(st.champion===poem){
+   if(st.challenger){st.champion=st.challenger;st.champion.status="champion";nextChallenger(st);}
+   else{st.champion=st.queue.shift()||null;if(st.champion)st.champion.status="champion";st.seq++;st.votes={champ:0,chall:0};}
+  }else if(st.challenger===poem){nextChallenger(st);}
+  else{st.queue=st.queue.filter(p=>p!==poem);}
+ }
+ function rollover(st,ds){
+  if(st.battleDate>=ds)return;
+  st.yesterday=st.champion;
+  if(st.champion&&st.challenger&&st.votes.champ!==st.votes.chall){
+   const w=st.votes.champ>st.votes.chall?st.champion:st.challenger;
+   const l=w===st.champion?st.challenger:st.champion;
+   settle(st,w,l,st.battleDate);
+  }
+  st.battleDate=ds;
+ }
+ for(const ev of events){
+  const ds=jstDate(ev.at);
+  for(const dep of DEPTS)rollover(D[dep.id],ds);
+  if(ev.type==="submit"){
+   const poem=poems.get(ev.poemId);if(!poem)continue;
+   const st=D[poem.dept];
+   const k=dayKey(ev.uid,ds),kd=k+"|"+poem.dept;
+   if(!hasVoted.has(ev.uid))continue;
+   if((submitsByDay.get(k)||0)>=5||(submitsByDay.get(kd)||0)>=2)continue;
+   if(!deptOpen(poem.dept,ds)){poem.status="done";continue;}
+   submitsByDay.set(k,(submitsByDay.get(k)||0)+1);
+   submitsByDay.set(kd,(submitsByDay.get(kd)||0)+1);
+   poem.accepted=true;
+   if(!st.champion){st.champion=poem;poem.status="champion";}
+   else if(!st.challenger){st.challenger=poem;poem.status="battle";st.seq++;st.votes={champ:0,chall:0};}
+   else if(st.challenger.seed&&st.votes.champ===0&&st.votes.chall===0){
+    st.challenger.status="done"; /* 見本の挑戦者は段階的に退場 */
+    st.challenger=poem;poem.status="battle";st.seq++;
+   }else{
+    poem.status="queue";
+    const idx=st.queue.findIndex(p=>p.seed);
+    if(idx<0)st.queue.push(poem);else st.queue.splice(idx,0,poem);
+   }
+  }else if(ev.type==="vote"){
+   const st=D[ev.dept];if(!st||!st.champion||!st.challenger)continue;
+   if(ev.seq!==st.seq)continue;
+   if(!deptOpen(ev.dept,ds))continue;
+   const poem=poems.get(ev.poemId);
+   if(poem!==st.champion&&poem!==st.challenger)continue;
+   if(st.champion.owner===ev.uid||st.challenger.owner===ev.uid)continue;
+   const bk=ev.uid+"|"+ev.dept+"|"+ev.seq;
+   if(votedBattle.has(bk))continue;
+   const k=dayKey(ev.uid,ds);
+   if((votesByDay.get(k)||0)>=20)continue;
+   votedBattle.add(bk);votesByDay.set(k,(votesByDay.get(k)||0)+1);hasVoted.add(ev.uid);
+   poem.votes++;
+   if(poem===st.champion)st.votes.champ++;else st.votes.chall++;
+   if(st.votes.champ>=TARGET||st.votes.chall>=TARGET){
+    const w=st.votes.champ>=TARGET?st.champion:st.challenger;
+    const l=w===st.champion?st.challenger:st.champion;
+    settle(st,w,l,ds);st.battleDate=ds;
+   }
+  }else if(ev.type==="remove"){
+   const poem=poems.get(ev.poemId);if(!poem||poem.owner!==ev.uid)continue;
+   if(poem.accepted)removeFromBattle(D[poem.dept],poem,ds);else poem.status="hidden";
+  }else if(ev.type==="report"){
+   const poem=poems.get(ev.poemId);if(!poem||poem.owner===ev.uid)continue;
+   if(!reporters.has(poem.id))reporters.set(poem.id,new Set());
+   reporters.get(poem.id).add(ev.uid);
+   if(reporters.get(poem.id).size>=3&&poem.status!=="hidden"&&poem.accepted)removeFromBattle(D[poem.dept],poem,ds);
+  }
+ }
+ for(const dep of DEPTS)rollover(D[dep.id],today);
+ return {D,poems,votedBattle,votesByDay,submitsByDay,hasVoted,reporters};
+}
+
+/* ---------- アプリ ---------- */
+const FB_CONFIG={"apiKey": "AIzaSyDY71TQNCOEaKTIhnTN6vnzma4s0P2Deog", "authDomain": "icedance-pairline.firebaseapp.com", "projectId": "icedance-pairline", "storageBucket": "icedance-pairline.firebasestorage.app", "messagingSenderId": "785761992765", "appId": "1:785761992765:web:fd2fbf5e70ba432ff4aa54"};
+let db=null,myUid=null,myData={poems:[],votes:[],reports:[]},users=[],state=null;
+let curDept=null,editingId=null,justVoted=false,loadError="";
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+function featuredDept(ds){const open=DEPTS.filter(d=>deptOpen(d.id,ds));const n=parseInt(ds.replaceAll("-",""),10);return open[n%open.length].id;}
+function myTodayVotes(){if(!state||!myUid)return 0;return state.votesByDay.get(myUid+"|"+todayStr())||0;}
+function myTodaySubmits(dept){if(!state||!myUid)return 0;const k=myUid+"|"+todayStr();return dept?(state.submitsByDay.get(k+"|"+dept)||0):(state.submitsByDay.get(k)||0);}
+function canPost(){return state&&myUid&&state.hasVoted.has(myUid);}
+async function loadAll(){
+ loadError="";
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(FB_CONFIG);
+  const auth=firebase.auth();
+  if(!auth.currentUser)await auth.signInAnonymously();
+  myUid=auth.currentUser.uid;
+  db=firebase.firestore();
+  /* 読み取りは開いた時（と更新・自分の操作後）に全員分を1回だけ。定期再取得はしない */
+  const snap=await db.collection("rooms").doc(ROOM).collection("players").get();
+  users=[];
+  snap.forEach(doc=>{
+   let data={poems:[],votes:[],reports:[]};
+   try{data=JSON.parse(doc.data().line||"{}");}catch(e){}
+   data.uid=doc.id;data.poems=data.poems||[];data.votes=data.votes||[];data.reports=data.reports||[];
+   users.push(data);
+   if(doc.id===myUid)myData=data;
+  });
+  if(!users.some(u=>u.uid===myUid)){myData={uid:myUid,poems:[],votes:[],reports:[]};users.push(myData);}
+ }catch(e){
+  console.error(e);loadError="通信に失敗した。今の王座だけ表示する。投票と投稿はできない。";
+  users=myUid?[{uid:myUid,poems:myData.poems,votes:myData.votes,reports:myData.reports}]:[];
+ }
+ state=buildState(users,todayStr());
+ if(!curDept)curDept=featuredDept(todayStr());
+ render();
+}
+async function saveMine(){
+ /* 自分の記録だけを1ドキュメントに書く（他人の記録は書き換えられない） */
+ const cutoff=Date.now()-1000*60*60*24*90;
+ myData.votes=myData.votes.filter(v=>v.at>cutoff).slice(-400);
+ myData.reports=myData.reports.filter(r=>r.at>cutoff).slice(-100);
+ let line=JSON.stringify({poems:myData.poems,votes:myData.votes,reports:myData.reports});
+ while(line.length>=4900&&myData.votes.length>50){
+  myData.votes=myData.votes.slice(50);
+  line=JSON.stringify({poems:myData.poems,votes:myData.votes,reports:myData.reports});
+ }
+ if(line.length>=4900)throw new Error("記録が大きすぎる");
+ await db.collection("rooms").doc(ROOM).collection("players").doc(myUid)
+  .set({r:1,line:line.padEnd(12," "),name:"senryu",at:Date.now()});
+ const me=users.find(u=>u.uid===myUid);
+ if(me){me.poems=myData.poems;me.votes=myData.votes;me.reports=myData.reports;}
+ state=buildState(users,todayStr());
+}
+function pips(n){let s="";for(let i=0;i<TARGET;i++)s+=i<n?"●":'<span class="off">○</span>';return s;}
+function poemV(p){return `<div class="poem-v">${p.l.map(line=>`<div class="col">${[...line].map(ch=>`<span class="ch">${esc(ch)}</span>`).join("")}</div>`).join("")}</div>`;}
+function tanzaku(p,role,voteCount,st){
+ if(!p)return `<div class="tanzaku" style="--c:${deptOf(st.dept).color}"><div class="role">${role}</div><div class="empty">挑戦者待ち</div></div>`;
+ const isChamp=role==="今日の王者";
+ const voted=state.votedBattle.has(myUid+"|"+st.dept+"|"+st.seq);
+ const mine=p.owner===myUid;
+ const closed=!deptOpen(st.dept,todayStr());
+ const canVote=!closed&&!voted&&st.champion&&st.challenger&&st.champion.owner!==myUid&&st.challenger.owner!==myUid&&myTodayVotes()<20&&!loadError;
+ return `<div class="tanzaku ${isChamp?"champion":""}" style="--c:${deptOf(st.dept).color}">
+  ${isChamp?'<div class="crown">👑</div>':""}
+  <div class="role">${role}</div>
+  ${poemV(p)}
+  <div class="author">${esc(p.author)}${p.seed?'<span class="seed-tag">見本</span>':""}${mine?'<span class="seed-tag">自分の句</span>':""}</div>
+  <div class="votes"><span class="pips">${pips(voteCount)}</span> ${voteCount}票
+   <div class="total-votes">通算${p.votes}票${p.defenses?`・防衛${p.defenses}回`:""}</div></div>
+  ${voted&&myData.votes.some(v=>v.d===st.dept&&v.b===st.seq&&v.p===p.id)?'<div class="stamp">一票</div>':""}
+  <button class="btn ${isChamp?"gold":"primary"} vote-btn" data-vote="${p.id}" ${canVote?"":"disabled"}>${closed?"終了":voted?"投票済み":mine?"自分の句":"この句に1票"}</button>
+  ${!mine&&!p.seed?`<button class="report-btn" data-report="${p.id}">通報</button>`:""}
+ </div>`;
+}
+function render(){
+ const today=todayStr();
+ const d=new Date(today+"T12:00:00+09:00");
+ $("dateLine").textContent=`${d.getMonth()+1}月${d.getDate()}日・今日の王座`;
+ const st=state.D[curDept],dep=deptOf(curDept),closed=!deptOpen(curDept,today);
+ const feat=featuredDept(today);
+ let html="";
+ if(loadError)html+=`<div class="err">${esc(loadError)}</div>`;
+ html+=`<nav class="tabs">${DEPTS.map(dd=>{
+   const s=state.D[dd.id];const close=!deptOpen(dd.id,today);
+   const chip=close?"終了":(s.votes.champ===TARGET-1||s.votes.chall===TARGET-1)?"あと1票":state.votedBattle.has(myUid+"|"+dd.id+"|"+s.seq)?"投票済み":s.queue.length?`待ち${s.queue.length}句`:"";
+   return `<button class="tab ${dd.id===curDept?"active":""} ${close?"closed":""}" style="--c:${dd.color}" data-dept="${dd.id}"><span class="dot"></span>${dd.name}${chip?`<span class="chip">${chip}</span>`:""}</button>`;
+ }).join("")}</nav>`;
+ html+=`<section><h2 class="sec-title">${curDept===feat?"注目部門・":""}${dep.name}部門<span class="note">${closed?"期間終了・最終王者":st.yesterday?`昨日の王者: ${esc(st.yesterday.author)}`:""}</span></h2>`;
+ if(closed){
+  html+=`<div class="battle" style="grid-template-columns:1fr">${tanzaku(st.champion,"最終王者",st.votes.champ,st)}</div>`;
+ }else{
+  html+=`<div class="battle">${tanzaku(st.champion,"今日の王者",st.votes.champ,st)}<div class="vs">対<span class="target">先に${TARGET}票</span></div>${tanzaku(st.challenger,"挑戦者",st.votes.chall,st)}</div>`;
+ }
+ if(justVoted&&canPost())html+=`<div class="banner">1票入れた。自分の句も投稿できるぞ。<br><button class="btn primary small" id="bannerPost" style="margin-top:6px">投稿する</button></div>`;
+ html+=`</section>`;
+ html+=`<section><h2 class="sec-title">待ち順<span class="note">順番に必ず対戦へ出る</span></h2>`;
+ if(st.queue.length){
+  html+=`<div class="queue-list">${st.queue.map((p,i)=>`<div class="queue-item" style="--c:${dep.color}"><div class="queue-pos">${i+1}</div><div class="queue-body"><div class="queue-poem">${esc(poemText(p))}</div><div class="queue-meta">${esc(p.author)}${p.seed?"・見本":""}${p.owner===myUid?"・自分の句":""}・通算${p.votes}票</div></div>${p.owner!==myUid&&!p.seed?`<button class="report-btn" data-report="${p.id}">通報</button>`:""}</div>`).join("")}</div>`;
+ }else html+=`<div class="empty">待ち句はない。投稿すれば次に出る。</div>`;
+ html+=`</section>`;
+ /* 投稿 */
+ html+=`<section id="postSec"><h2 class="sec-title">${editingId?"句を直す":"川柳を投稿する"}<span class="note">今日あと${Math.max(0,5-myTodaySubmits())}句</span></h2>`;
+ if(!canPost()&&!editingId){
+  html+=`<div class="empty">まず1票入れると、投稿できるようになる。</div>`;
+ }else{
+  html+=`<form id="postForm">
+   <div class="row"><label>部門</label><select id="fDept" ${editingId?"disabled":""}>${DEPTS.filter(dd=>deptOpen(dd.id,today)).map(dd=>`<option value="${dd.id}" ${dd.id===curDept?"selected":""}>${dd.name}部門</option>`).join("")}</select></div>
+   ${[0,1,2].map(i=>`<div class="row"><label>${["上の句","中の句","下の句"][i]}</label><div class="line-row"><input type="text" id="fLine${i}" maxlength="14" autocomplete="off"><div class="count" id="fCount${i}"><b>0</b> / ${[5,7,5][i]}</div></div></div>`).join("")}
+   <div class="row"><label>作者名（任意）</label><input type="text" id="fAuthor" maxlength="12" autocomplete="off" placeholder="名無し"></div>
+   <div class="preview" id="fPreview"></div>
+   <button class="btn primary" type="submit" style="width:100%">${editingId?"直して保存する":"投稿する"}</button>
+   ${editingId?'<button class="btn" type="button" id="cancelEdit" style="width:100%;margin-top:8px">やめる</button>':""}
+  </form>`;
+ }
+ html+=`</section>`;
+ /* 自分の句 */
+ const mine=[...state.poems.values()].filter(p=>p.owner===myUid&&p.status!=="hidden");
+ html+=`<section id="mineSec"><h2 class="sec-title">自分の句（${mine.length}）<span class="note">今日の投票 ${myTodayVotes()}/20</span></h2>`;
+ if(mine.length){
+  html+=mine.slice().reverse().map(p=>{
+   const status=p.status==="champion"?"今日の王者":p.status==="battle"?"対戦中":p.status==="queue"?`待ち${state.D[p.dept].queue.indexOf(p)+1}番目`:p.status==="done"?"対戦終了":"";
+   const editsToday=(p.edits&&p.edits[today])||0;
+   return `<div class="my-item"><div class="my-head"><div class="my-poem">${esc(poemText(p))}</div><div class="queue-meta">${deptOf(p.dept).name}部門・${status}</div></div>
+   <div class="my-meta">${esc(p.author)}・通算${p.votes}票・${p.wins}勝${p.losses}敗・防衛${p.defenses}回</div>
+   <div class="my-btns">
+    <button class="btn small" data-edit="${p.id}" ${editsToday>=5?"disabled":""}>直す（今日あと${5-editsToday}回）</button>
+    <button class="btn small" data-delete="${p.id}">消す</button>
+    <button class="btn small gold" data-share="${p.id}">結果カードで共有</button>
+   </div></div>`;
+  }).join("");
+ }else html+=`<div class="empty">まだ投稿していない。</div>`;
+ const myResults=DEPTS.flatMap(dd=>state.D[dd.id].results).filter(r=>{
+   const w=state.poems.get(r.winnerId),l=state.poems.get(r.loserId);
+   return (w&&w.owner===myUid)||(l&&l.owner===myUid);});
+ if(myResults.length){
+  html+=`<h2 class="sec-title" style="margin-top:16px">勝敗履歴</h2>`+myResults.slice().reverse().slice(0,10).map(r=>{
+   const w=state.poems.get(r.winnerId),l=state.poems.get(r.loserId);
+   const won=w&&w.owner===myUid;
+   return `<div class="queue-item"><div class="queue-body"><div class="queue-poem">${won?"勝ち":"負け"}・${deptOf(r.dept).name}部門</div><div class="queue-meta">${esc(r.date)}　${esc(w?poemText(w):"")} 対 ${esc(l?poemText(l):"")}</div></div></div>`;
+  }).join("");
+ }
+ html+=`</section>`;
+ $("main").innerHTML=html;
+ bind();
+}
+function bind(){
+ document.querySelectorAll("[data-dept]").forEach(b=>b.onclick=()=>{curDept=b.dataset.dept;justVoted=false;render();});
+ document.querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>vote(b.dataset.vote));
+ document.querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>report(b.dataset.report));
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePoem(b.dataset.delete));
+ document.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>shareCard(b.dataset.share));
+ const bp=$("bannerPost");if(bp)bp.onclick=()=>$("postSec").scrollIntoView({behavior:"smooth"});
+ const form=$("postForm");
+ if(form){
+  const upd=()=>{
+   const lines=[0,1,2].map(i=>$("fLine"+i).value.trim());
+   lines.forEach((line,i)=>{const c=count575(line);const el=$("fCount"+i);
+    el.innerHTML=`<b>${c}</b> / ${[5,7,5][i]}`;el.classList.toggle("ok",c===[5,7,5][i]);});
+   $("fPreview").innerHTML=poemV({l:lines.map(l=>l||"　")});
+  };
+  [0,1,2].forEach(i=>$("fLine"+i).oninput=upd);upd();
+  if(editingId){
+   const p=myData.poems.find(x=>x.id===editingId);
+   if(p){p.l.forEach((line,i)=>$("fLine"+i).value=line);$("fAuthor").value=p.a==="名無し"?"":p.a;$("fDept").value=p.d;upd();}
+  }
+  form.onsubmit=async e=>{e.preventDefault();await submitPoem();};
+  const ce=$("cancelEdit");if(ce)ce.onclick=()=>{editingId=null;render();};
+ }
+}
+async function vote(poemId){
+ const st=state.D[curDept];
+ if(myTodayVotes()>=20){toast("今日の投票は20票までだ");return;}
+ myData.votes.push({d:curDept,b:st.seq,p:poemId,at:Date.now()});
+ try{await saveMine();justVoted=true;render();toast("1票入れた");
+  const s2=state.D[curDept];
+  if(s2.seq!==st.seq)confetti();
+ }catch(e){myData.votes.pop();toast("投票できなかった。通信を確認してくれ");}
+}
+async function submitPoem(){
+ const lines=[0,1,2].map(i=>$("fLine"+i).value.trim());
+ if(lines.some(l=>!l)){toast("三行とも入れてくれ");return;}
+ const author=$("fAuthor").value.trim()||"名無し";
+ const today=todayStr();
+ if(editingId){
+  const p=myData.poems.find(x=>x.id===editingId);if(!p)return;
+  p.e=p.e||{};if((p.e[today]||0)>=5){toast("この句は今日もう直せない");return;}
+  const old={l:p.l,a:p.a,e:JSON.stringify(p.e)};
+  p.l=lines;p.a=author;p.e[today]=(p.e[today]||0)+1;
+  try{await saveMine();editingId=null;render();toast("直した。票はそのままだ");}
+  catch(e){p.l=old.l;p.a=old.a;p.e=JSON.parse(old.e);toast("保存できなかった");}
+  return;
+ }
+ const dept=$("fDept").value;
+ if(!canPost()){toast("まず1票入れてくれ");return;}
+ if(myTodaySubmits()>=5){toast("投稿は1日5句までだ");return;}
+ if(myTodaySubmits(dept)>=2){toast("同じ部門は1日2句までだ");return;}
+ const poem={id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),d:dept,a:author,l:lines,at:Date.now(),e:{}};
+ myData.poems.push(poem);
+ try{await saveMine();curDept=dept;justVoted=false;render();toast("投稿した。待ち順に入った");confetti();}
+ catch(e){myData.poems.pop();toast("投稿できなかった。通信を確認してくれ");}
+}
+function startEdit(id){editingId=id;const p=myData.poems.find(x=>x.id===id);if(p)curDept=p.d;render();$("postSec").scrollIntoView({behavior:"smooth"});}
+async function deletePoem(id){
+ if(!confirm("この句を消すか。消しても今日の投稿数には入る。"))return;
+ const p=myData.poems.find(x=>x.id===id);if(!p)return;
+ p.del=Date.now();
+ try{await saveMine();render();toast("消した");}
+ catch(e){delete p.del;toast("消せなかった");}
+}
+async function report(id){
+ if(myData.reports.some(r=>r.p===id)){toast("もう通報している");return;}
+ if(!confirm("この句を通報するか。3人から通報されると非表示になる。"))return;
+ myData.reports.push({p:id,at:Date.now()});
+ try{await saveMine();render();toast("通報した");}
+ catch(e){myData.reports.pop();toast("通報できなかった");}
+}
+function confetti(){
+ const box=document.createElement("div");box.className="confetti";
+ const colors=["#c9971c","#b3352b","#f3d67b","#4c8a4f","#c94f7c"];
+ for(let i=0;i<70;i++){const el=document.createElement("i");
+  el.style.left=Math.random()*100+"vw";el.style.background=colors[i%colors.length];
+  el.style.animationDuration=(1.6+Math.random()*1.6)+"s";el.style.animationDelay=(Math.random()*.5)+"s";
+  box.appendChild(el);}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),3800);
+}
+async function shareCard(id){
+ const p=state.poems.get(id);if(!p)return;
+ const dep=deptOf(p.dept);
+ const status=p.status==="champion"?"今日の王者":p.status==="battle"?"対戦中":p.status==="queue"?`待ち${state.D[p.dept].queue.indexOf(p)+1}番目`:"";
+ const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+ const x=cv.getContext("2d");
+ x.fillStyle="#f6efdd";x.fillRect(0,0,1080,1350);
+ x.strokeStyle="#c9971c";x.lineWidth=10;x.strokeRect(36,36,1008,1278);
+ x.fillStyle=dep.color;x.fillRect(36,36,1008,26);
+ x.fillStyle="#2b2118";x.textAlign="center";
+ x.font="700 54px 'Hiragino Mincho ProN','Yu Mincho',serif";
+ x.fillText("みんなで六歌仙 ― 川柳王座",540,150);
+ x.font="700 44px 'Hiragino Mincho ProN','Yu Mincho',serif";x.fillStyle="#b3352b";
+ x.fillText(`${dep.name}部門${status?"・"+status:""}`,540,225);
+ /* 縦書き短冊 */
+ x.fillStyle="#fffaf0";x.strokeStyle="#d8c49a";x.lineWidth=4;
+ x.beginPath();x.roundRect(290,290,500,760,24);x.fill();x.stroke();
+ x.fillStyle=dep.color;x.fillRect(290,290,500,18);
+ x.fillStyle="#2b2118";x.font="700 84px 'Hiragino Mincho ProN','Yu Mincho',serif";
+ p.l.forEach((line,li)=>{
+  const cx=690-li*160;
+  [...line].forEach((ch,ci)=>x.fillText(ch,cx,430+ci*104));
+ });
+ x.font="40px 'Hiragino Mincho ProN','Yu Mincho',serif";x.fillStyle="#6d5c48";
+ x.fillText(p.author,540,1130);
+ x.font="700 40px 'Hiragino Mincho ProN','Yu Mincho',serif";x.fillStyle="#2b2118";
+ x.fillText(`通算${p.votes}票・${p.wins}勝${p.losses}敗・防衛${p.defenses}回`,540,1200);
+ x.font="34px sans-serif";x.fillStyle="#6d5c48";
+ x.fillText("スマホ対応・無料",540,1265);
+ const text=`『みんなで六歌仙 ― 川柳王座』${dep.name}部門\n${poemText(p)}\nスマホ対応・1回約1分・無料\n${SHARE_URL}`;
+ const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+ const file=new File([blob],"senryu-card.png",{type:"image/png"});
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],text});return;
+  }
+ }catch(e){if(e.name==="AbortError")return;}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="senryu-card.png";a.click();
+ try{await navigator.clipboard.writeText(text);toast("画像を保存して、投稿文をコピーした");}
+ catch(e){toast("画像を保存した");}
+}
+$("goPost").onclick=()=>{const el=$("postSec");if(el)el.scrollIntoView({behavior:"smooth"});};
+$("goMine").onclick=()=>{const el=$("mineSec");if(el)el.scrollIntoView({behavior:"smooth"});};
+$("refreshBtn").onclick=async()=>{toast("読み直している…");await loadAll();toast("更新した");};
+loadAll();
+</script>
 </body>
 </html>
