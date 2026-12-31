@@ -11,123 +11,216 @@
 <meta property="og:url" content="https://gamelabshinoda.github.io/senryu-ouza/">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--paper:#f6efdd;--paper2:#efe3c8;--ink:#2b2118;--sub:#6d5c48;--gold:#c9971c;--gold2:#f3d67b;--red:#b3352b;--card:#fffaf0;--line:#d8c49a}
+:root{--paper:#f3ead6;--ink:#1e1a16;--sub:#5f4f3a;--line:#d9c8a6;--surface:#fffdf6;--red:#b93324;--gold:#a97a08;--gold-l:#f6e3ae;--gold-b:#e9b44c}
 html,body{margin:0;padding:0}
-body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--ink);
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);min-height:100vh;
 background:
- radial-gradient(ellipse at 20% 0%,rgba(201,151,28,.18),transparent 55%),
- radial-gradient(ellipse at 90% 30%,rgba(179,53,43,.10),transparent 50%),
- repeating-linear-gradient(0deg,rgba(120,90,40,.025) 0 2px,transparent 2px 5px),
- linear-gradient(180deg,#f9f3e2,var(--paper) 40%,var(--paper2));
-min-height:100vh}
-.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
-header{text-align:center;padding:10px 0 4px}
-h1{margin:0;font-size:clamp(26px,7vw,40px);letter-spacing:.08em;font-weight:800}
-h1 .sub{display:block;font-size:clamp(13px,3.6vw,17px);color:var(--red);letter-spacing:.5em;margin-top:2px}
-.date-line{color:var(--sub);font-size:14px;margin-top:6px}
-.rule-line{margin:8px auto 0;max-width:520px;font-size:14px;background:rgba(255,250,240,.75);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-.top-btns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-button{font-family:inherit;cursor:pointer}
-.btn{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;box-shadow:0 2px 0 var(--ink)}
-.btn:active{transform:translateY(2px);box-shadow:none}
-.btn.primary{background:var(--red);border-color:#7e211a;color:#fff;box-shadow:0 2px 0 #7e211a}
-.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:#8a6508;color:#3a2a00;box-shadow:0 2px 0 #8a6508}
-.btn:disabled{opacity:.45;cursor:default}
-.btn.small{padding:5px 12px;font-size:13px}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0 4px}
-.tab{border:1.5px solid var(--line);background:rgba(255,250,240,.7);border-radius:12px;padding:8px 2px 6px;text-align:center;font-size:15px;font-weight:700;color:var(--sub);position:relative}
-.tab .dot{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 3px;background:var(--c)}
-.tab.active{background:var(--card);color:var(--ink);border-color:var(--c);box-shadow:0 3px 0 var(--c)}
-.tab .chip{position:absolute;top:-8px;right:-4px;background:var(--red);color:#fff;font-size:10px;border-radius:999px;padding:1px 6px;font-weight:700}
-.tab.closed{opacity:.55}
-section{margin-top:18px}
-.sec-title{font-size:18px;font-weight:800;letter-spacing:.15em;border-bottom:2px solid var(--gold);padding-bottom:4px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
-.sec-title .note{font-size:12px;color:var(--sub);letter-spacing:0;font-weight:400}
-.battle{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
-.vs{align-self:center;text-align:center;font-weight:800;color:var(--red);font-size:20px}
-.vs .target{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:2px}
-.tanzaku{position:relative;border-radius:10px;padding:14px 8px 12px;text-align:center;border:1.5px solid var(--line);background:linear-gradient(180deg,#fffdf6,#fdf6e3);box-shadow:0 4px 14px rgba(90,60,10,.12);overflow:hidden;width:100%}
+ radial-gradient(ellipse 70% 340px at 50% -60px,rgba(233,180,76,.38),transparent 70%),
+ repeating-linear-gradient(0deg,rgba(140,110,60,.05) 0 1px,transparent 1px 5px),
+ repeating-linear-gradient(90deg,rgba(140,110,60,.04) 0 1px,transparent 1px 7px),
+ var(--paper)}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.wrap{max-width:1024px;margin:0 auto;padding:14px 12px 56px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold-b);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;padding:9px 18px;text-decoration:none}
+.pill.red{background:var(--red);border-color:#8c2417;color:#fff;box-shadow:0 3px 0 #8c2417}
+.pill.red:active{transform:translateY(2px);box-shadow:none}
+.pill.goldp{background:var(--gold-l);border-color:var(--gold-b);color:#6d4e00}
+.pill.small{padding:6px 14px;font-size:13px}
+.linklike{background:none;border:none;color:var(--red);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+.linklike.plain{color:var(--sub)}
+/* ヘッダー */
+.head-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:.04em}
+h1 .sub{font-size:13px;color:var(--red);letter-spacing:.22em;margin-left:10px}
+.date-pill{margin-left:auto;background:var(--gold-l);border:1.5px solid var(--gold-b);color:#6d4e00;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+.rule-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:14px;font-weight:700;color:var(--sub)}
+.howto{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:10px;font-size:14px;line-height:1.9;color:var(--sub)}
+.top-btns{display:flex;gap:8px;margin-top:14px}
+.top-btns .pill{flex:1;padding:12px 10px;font-size:15px}
+/* 注目部門 */
+.featured{margin-top:18px;border:2px solid var(--gold-b);border-radius:24px;padding:16px 14px 14px;position:relative;overflow:hidden;
+background:linear-gradient(160deg,var(--cl,#f9e0ea),#fffdf6 55%,var(--gold-l));animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 4px 18px rgba(169,122,8,.18)}50%{box-shadow:0 4px 30px rgba(233,180,76,.5)}}
+.feat-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feat-badge{background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;letter-spacing:.15em}
+.feat-name{font-size:18px;font-weight:800}
+.chip{margin-left:auto;background:rgba(255,253,246,.85);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.chip.hot{background:var(--red);border-color:var(--red);color:#fff}
+.battle{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin-top:14px}
+.vs{align-self:center;width:32px;height:32px;border-radius:50%;background:#1e1a16;color:#fff;border:2px solid var(--gold-b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;z-index:2}
+.feat-foot{text-align:center;margin-top:14px;font-size:14px;font-weight:700;color:var(--sub)}
+.feat-foot .pill{margin-top:8px}
+.yesterday{text-align:center;font-size:12px;color:var(--sub);margin-top:10px}
+/* 短冊カード */
+.tanzaku{position:relative;border-radius:16px;border:2px solid var(--line);background:linear-gradient(180deg,var(--cl,#eee) 0 34px,#fffdf6 34px),repeating-linear-gradient(0deg,transparent 0 26px,rgba(140,110,60,.06) 26px 27px),#fffdf6;
+padding:12px 6px 10px;text-align:center;width:100%;overflow:hidden;box-shadow:0 4px 14px rgba(90,60,10,.10);display:flex;flex-direction:column;align-items:center}
 .tanzaku::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--c,#999)}
-.tanzaku.champion{border-color:var(--gold);background:linear-gradient(160deg,#fff8dc,#f7e7b8 55%,#fff3cf)}
-.tanzaku.champion::before{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));height:10px}
-.tanzaku.champion::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
-.role{font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--sub)}
-.champion .role{color:#8a6508}
-.crown{font-size:20px;line-height:1}
-.poem-v{display:flex;flex-direction:row-reverse;justify-content:center;gap:10px;margin:10px auto 6px;min-height:190px}
+.tanzaku.champion{border-color:var(--gold-b);
+background:linear-gradient(160deg,#fdf3cf,#f9e29a 30%,#fff8dc 55%,#f0d078 80%,#fbeec0);
+box-shadow:0 6px 22px rgba(169,122,8,.35)}
+.tanzaku.champion::before{background:linear-gradient(90deg,var(--gold),var(--gold-b),var(--gold));height:8px}
+.tanzaku.champion::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(169,122,8,.07) 14px 15px),linear-gradient(115deg,transparent 32%,rgba(255,255,255,.6) 48%,transparent 64%);
+background-size:auto,220% 100%;animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{background-position:0 0,120% 0}90%,100%{background-position:0 0,-120% 0}}
+button.tanzaku{font-size:inherit}
+button.tanzaku:not(:disabled):active{transform:scale(.98)}
+.tanzaku.pop{animation:pop .45s cubic-bezier(.2,2,.4,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.role-badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;color:#fff;background:var(--c,#999);letter-spacing:.08em;white-space:nowrap}
+.champion .role-badge{background:#8a5a00}
+.poem-v{display:flex;flex-direction:row-reverse;justify-content:center;gap:.42em;margin:12px auto 8px;font-weight:700}
 .poem-v .col{display:flex;flex-direction:column;align-items:center}
-.poem-v .ch{font-size:clamp(20px,6vw,27px);font-weight:700;line-height:1.25}
-.author{font-size:13px;color:var(--sub);margin-top:4px;word-break:break-all}
-.seed-tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--sub);margin-left:4px;vertical-align:2px}
-.votes{margin-top:8px;font-size:15px;font-weight:800}
-.votes .pips{letter-spacing:3px;color:var(--red);font-size:14px}
-.votes .pips .off{color:#d9cdb2}
-.total-votes{font-size:11px;color:var(--sub);font-weight:400}
-.vote-btn{margin-top:10px;width:100%}
-.stamp{position:absolute;right:8px;bottom:52px;width:64px;height:64px;border:3px solid var(--red);border-radius:50%;color:var(--red);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);background:rgba(255,255,255,.55);animation:stampIn .35s cubic-bezier(.2,2.2,.4,1)}
-@keyframes stampIn{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
-.banner{margin-top:12px;background:linear-gradient(90deg,#fff3cf,#ffe9a8);border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;text-align:center}
-.queue-list{display:flex;flex-direction:column;gap:8px}
-.queue-item{display:flex;gap:10px;align-items:center;background:rgba(255,250,240,.85);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.queue-pos{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.poem-v .col:nth-child(2){padding-top:1.1em}
+.poem-v .col:nth-child(3){padding-top:2.2em}
+.poem-v .ch{line-height:1.38em}
+.author{font-size:14px;font-weight:700;word-break:break-all}
+.seed-tag{display:inline-block;font-size:11px;border:1px solid var(--line);background:rgba(255,253,246,.8);border-radius:999px;padding:0 8px;color:var(--sub);margin-left:5px;vertical-align:2px;font-weight:700}
+.big-votes{font-size:30px;font-weight:800;line-height:1.15;margin-top:4px}
+.big-votes small{font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:5px}
+.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c,#999);opacity:.45}
+.dots i.on{background:var(--c,#999);opacity:1;box-shadow:0 0 7px var(--c,#999)}
+.champion .dots i{border-color:var(--gold)}
+.champion .dots i.on{background:var(--gold-b);box-shadow:0 0 8px var(--gold-b)}
+.reserve{min-height:24px;margin-top:7px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sub);font-weight:700}
+.reserve .hot{background:var(--red);color:#fff;border-radius:999px;padding:2px 11px;font-size:12px}
+.stamp{position:absolute;right:8px;bottom:64px;width:60px;height:60px;border:3px solid var(--red);border-radius:50%;color:var(--red);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);background:rgba(255,253,246,.6);z-index:3;pointer-events:none}
+.stamp.in{animation:stampIn .4s cubic-bezier(.2,2.2,.4,1)}
+@keyframes stampIn{from{transform:rotate(-12deg) scale(2.4);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.gold-ring{position:absolute;inset:6px;border:3px solid var(--gold-b);border-radius:14px;pointer-events:none;animation:ring .7s ease-out forwards;z-index:3}
+@keyframes ring{from{opacity:1;transform:scale(.96)}to{opacity:0;transform:scale(1.05)}}
+.card-under{display:flex;justify-content:flex-end;margin-top:4px;min-height:24px}
+.report-btn{background:none;border:none;color:var(--sub);font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:3px 6px;font-weight:700}
+.report-btn.danger{color:var(--red)}
+/* 部門一覧 */
+.dept-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.dept-card{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px 12px 22px;width:100%;overflow:hidden;display:flex;gap:10px;align-items:center}
+.dept-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}
+.dept-card.ny{border-color:var(--gold-b);box-shadow:0 3px 14px rgba(233,180,76,.35)}
+.dept-main{flex:1;min-width:0}
+.dept-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dept-tag{background:var(--c);color:#fff;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:800}
+.state-chip{background:var(--cl);color:var(--sub);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700}
+.state-chip.hot{background:var(--red);color:#fff}
+.dept-poem{font-size:15px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dept-sub{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dept-score{text-align:right;flex:0 0 auto}
+.dept-score .num{font-size:20px;font-weight:800}
+.dept-score .cap{font-size:11px;color:var(--sub)}
+.foot-note{text-align:center;font-size:12px;color:var(--sub);margin-top:16px}
+/* 対戦画面 */
+.view{max-width:768px;margin:0 auto}
+.view.narrow{max-width:672px}
+.view.share{max-width:448px}
+.topbar{display:flex;align-items:center;gap:8px}
+.topbar .spacer{flex:1}
+.view-title{font-size:19px;font-weight:800;text-align:center}
+.view-title.big{font-size:26px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:14px}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;min-height:42px;padding:5px 1px;font-size:13px;font-weight:800;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.tab.active{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 8px rgba(90,60,10,.25)}
+.tab .mini{font-size:10px;color:var(--red);font-weight:800}
+.tab.active .mini{color:#ffe9a8}
+.tab.closed{opacity:.55}
+.battle-date{text-align:center;font-size:12px;color:var(--sub);margin-top:10px;font-weight:700}
+.status-row{text-align:center;margin-top:8px;font-size:13px;font-weight:700;color:var(--sub);min-height:34px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.banner-thin{display:inline-flex;align-items:center;gap:8px;background:var(--gold-l);border:1.5px solid var(--gold-b);border-radius:999px;padding:4px 6px 4px 16px;font-size:13px;font-weight:800;color:#6d4e00;flex-wrap:wrap;justify-content:center}
+.queue-head{font-size:15px;font-weight:800;margin:22px auto 8px;max-width:448px}
+.queue-list{display:flex;flex-direction:column;gap:6px;max-width:448px;margin:0 auto}
+.queue-item{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.queue-pos{flex:0 0 auto;font-size:17px;font-weight:800;min-width:22px;text-align:center}
 .queue-body{flex:1;min-width:0}
-.queue-poem{font-size:16px;font-weight:700;word-break:break-all}
+.queue-poem{font-size:15px;font-weight:700;word-break:break-all}
 .queue-meta{font-size:12px;color:var(--sub)}
-.empty{color:var(--sub);text-align:center;padding:14px;font-size:14px}
-form .row{margin-bottom:10px}
-label{font-size:13px;font-weight:700;color:var(--sub);display:block;margin-bottom:4px}
-input[type=text],select{width:100%;font-family:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf6;color:var(--ink)}
-input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
-.line-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
-.count{font-size:13px;color:var(--sub);min-width:52px;text-align:center}
-.count b{font-size:17px;color:var(--ink)}
-.count.ok b{color:#2e7d32}
-.preview{display:flex;justify-content:center;background:rgba(255,250,240,.6);border:1px dashed var(--line);border-radius:12px;padding:8px;margin:10px 0}
-.preview .poem-v{min-height:150px;margin:2px auto}
-.my-item{background:rgba(255,250,240,.9);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.my-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.my-poem{font-size:16px;font-weight:700;word-break:break-all}
-.my-meta{font-size:12px;color:var(--sub);margin-top:3px}
-.my-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-details{background:rgba(255,250,240,.7);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px;line-height:1.8}
-summary{font-weight:800;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff8e6;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.empty{color:var(--sub);text-align:center;padding:16px;font-size:14px;font-weight:700}
+/* 投稿 */
+.dept-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+.dept-pill{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 4px;font-size:14px;font-weight:800;color:var(--sub)}
+.dept-pill.active{background:var(--c);border-color:var(--c);color:#fff}
+.post-note{text-align:center;font-size:12px;color:var(--sub);margin-top:10px;font-weight:700}
+.post-grid{display:grid;grid-template-columns:1fr 118px;gap:14px;margin-top:14px;align-items:start}
+.field{margin-bottom:12px}
+.field label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:5px}
+.count-pill{border-radius:999px;padding:1px 11px;font-size:12px;background:#efe6cf;color:var(--sub)}
+.count-pill.ok{background:#dcefd8;color:#2e6b2a}
+.count-pill.over{background:#f7d9d4;color:var(--red)}
+.field input{width:100%;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:18px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.field input:focus{outline:2px solid var(--gold-b);outline-offset:1px}
+.field-note{font-size:12px;color:var(--sub);margin:-4px 0 12px}
+.preview-card{border:2px solid var(--c);border-top:8px solid var(--c);border-radius:14px;background:var(--surface);padding:10px 4px;text-align:center;position:sticky;top:12px}
+.preview-cap{font-size:11px;font-weight:800}
+.submit-btn{width:100%;padding:15px;font-size:16px;margin-top:6px}
+/* 自分の句 */
+.my-item{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:0 auto 10px;max-width:448px}
+.my-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.my-state{font-size:13px;font-weight:800}
+.my-stats{margin-left:auto;font-size:12px;color:var(--sub);font-weight:700}
+.my-poem{font-size:17px;font-weight:700;margin-top:8px;word-break:break-all}
+.my-author{font-size:11px;color:var(--sub);margin-top:2px}
+.my-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
+.my-btns .pill{padding:8px 4px;font-size:13px}
+.my-btns .edit{border-color:var(--red);color:var(--red)}
+.my-btns .del-confirm{background:var(--red);border-color:var(--red);color:#fff}
+.hist-item{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 auto 6px;max-width:448px;font-size:13px}
+.wl{border-radius:999px;padding:2px 11px;font-size:12px;font-weight:800;color:#fff;flex:0 0 auto}
+.wl.win{background:#3e7d3a}.wl.lose{background:var(--red)}
+/* 共有 */
+.result-card{background:var(--surface);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:24px;padding:22px 14px 18px;text-align:center;box-shadow:0 8px 26px rgba(90,60,10,.14);margin-top:16px}
+.result-card .t1{font-size:18px;font-weight:800}
+.result-card .t2{font-size:11px;letter-spacing:.3em;color:var(--red);font-weight:800;margin-top:2px}
+.result-state{font-size:18px;font-weight:800;margin-top:6px}
+.share-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.share-btns .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-btns .pill{padding:13px 8px;font-size:15px;width:100%}
+.share-feedback{text-align:center;color:var(--red);font-weight:800;font-size:14px;min-height:22px;margin-top:10px}
+.share-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+/* 演出・その他 */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff8e6;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:55}
 .confetti i{position:absolute;top:-16px;width:9px;height:14px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.loading{text-align:center;padding:60px 0;color:var(--sub);font-size:16px}
-.err{background:#fdecea;border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
-.report-btn{background:none;border:none;color:#a08b6d;font-size:11px;text-decoration:underline;padding:4px;margin-top:6px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (max-width:420px){.poem-v{min-height:165px;gap:7px}.vs{font-size:16px}.tab{font-size:13px}}
-@media (min-width:700px){.battle{gap:16px}}
+.gold-particle{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold-b);box-shadow:0 0 8px var(--gold-b);pointer-events:none;z-index:56;animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.overlay{position:fixed;inset:0;background:rgba(20,14,8,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.overlay-card{background:linear-gradient(160deg,#fdf3cf,#f9e29a 45%,#fff8dc);border:2px solid var(--gold-b);border-radius:24px;padding:24px 20px;text-align:center;max-width:400px;width:100%;animation:rise .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rise{from{transform:translateY(50px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.overlay-title{font-size:36px;font-weight:800;color:var(--red)}
+.loading{text-align:center;padding:70px 0;color:var(--sub);font-size:16px;font-weight:700}
+.err{background:#fdecea;border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px auto;max-width:768px;font-weight:700}
+@media (min-width:700px){
+ h1{font-size:32px}
+ .top-btns .pill{flex:0 1 auto;padding:12px 32px}
+ .dept-list{grid-template-columns:1fr 1fr}
+ .vs{width:40px;height:40px;font-size:16px}
+ .post-grid{grid-template-columns:1fr 150px}
+ .battle{gap:12px}
+}
+@media (max-width:380px){
+ .tab{font-size:12px}
+ .big-votes{font-size:25px}
+ .stamp{width:50px;height:50px;font-size:15px;bottom:58px}
+ .post-grid{grid-template-columns:1fr 104px;gap:10px}
+ .view-title{font-size:17px}
+}
+@media (prefers-color-scheme:dark){
+ :root{--paper:#171310;--ink:#f7eeda;--sub:#cbb894;--line:#4a3d2c;--surface:#26201a;--red:#e0584a;--gold:#e9b44c;--gold-l:#3d2f14}
+ .tanzaku{background:linear-gradient(180deg,var(--cl,#333) 0 34px,#26201a 34px),#26201a}
+ .tanzaku.champion{background:linear-gradient(160deg,#4a3a14,#6d5518 45%,#3d2f14)}
+ .field input{background:#26201a}
+ .count-pill{background:#3a3126}
+}
+@media (prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap" id="app">
-<header>
-<h1>みんなで六歌仙<span class="sub">川柳王座</span></h1>
-<div class="date-line" id="dateLine"></div>
-<div class="rule-line">先に5票で勝ち。1票入れたら投稿できる。</div>
-<div class="top-btns">
-<button class="btn primary" id="goPost">川柳を投稿する</button>
-<button class="btn" id="goMine">自分の句</button>
-<button class="btn small" id="refreshBtn">更新</button>
-</div>
-</header>
-<div id="main"><div class="loading">王座を読み込んでいる…</div></div>
-<details><summary>遊び方</summary>
-<div>
-・部門ごとに、今日の王者と挑戦者が対戦する。先に5票取った方が勝ち。<br>
-・気に入った句をタップして1票。1票入れたら、自分の句も投稿できる。<br>
-・投稿した句は待ち順に並び、順番に必ず対戦へ出る。<br>
-・日付が変わる時、リードしている側が勝ちになる。<br>
-・投稿は1日5句まで（同じ部門は2句まで）。投票は1日20票まで。<br>
-・正月部門は12月1日〜1月7日だけ開く。
-</div></details>
-</div>
+<div class="wrap" id="app"><div id="main"><div class="loading">王座を読み込んでいる…</div></div></div>
 <div class="toast" id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -352,223 +445,479 @@ async function saveMine(){
  if(me){me.poems=myData.poems;me.votes=myData.votes;me.reports=myData.reports;}
  state=buildState(users,todayStr());
 }
-function pips(n){let s="";for(let i=0;i<TARGET;i++)s+=i<n?"●":'<span class="off">○</span>';return s;}
-function poemV(p){return `<div class="poem-v">${p.l.map(line=>`<div class="col">${[...line].map(ch=>`<span class="ch">${esc(ch)}</span>`).join("")}</div>`).join("")}</div>`;}
-function tanzaku(p,role,voteCount,st){
- if(!p)return `<div class="tanzaku" style="--c:${deptOf(st.dept).color}"><div class="role">${role}</div><div class="empty">挑戦者待ち</div></div>`;
- const isChamp=role==="今日の王者";
+/* ---------- UI（Muse版に寄せた見た目） ---------- */
+const DEPT_STYLE={work:["#2f5d8a","#dcebf7"],family:["#c2517d","#f9e0ea"],school:["#3e7d3a","#e0f0da"],phone:["#b97a1e","#f7ead0"],love:["#7a4a9e","#eadcf5"],newyear:["#8a5a00","#fbe9bf"]};
+DEPTS.forEach(d=>{d.color=DEPT_STYLE[d.id][0];d.light=DEPT_STYLE[d.id][1];});
+let view="home",shareId=null,postDept=null,howtoOpen=false,shareMsg="",confirmDeleteId=null,confirmReportId=null,justStampId=null,overlay=null;
+let draft={lines:["","",""],author:""};
+function chipFor(dd){
+ const today=todayStr(),s=state.D[dd.id];
+ if(!deptOpen(dd.id,today))return["終了",""];
+ if(s.votes.champ===TARGET-1||s.votes.chall===TARGET-1)return["あと1票で決着","hot"];
+ if(state.votedBattle.has(myUid+"|"+dd.id+"|"+s.seq))return["投票済み",""];
+ if(s.votes.champ>0&&s.votes.chall>0&&Math.abs(s.votes.champ-s.votes.chall)<=1)return["接戦",""];
+ if(s.queue.length)return[`待ち${s.queue.length}句`,""];
+ return["",""];
+}
+function poemFont(lines,base){
+ const m=Math.max(1,...lines.map(l=>[...l].length));
+ return Math.max(15,Math.round(base*Math.min(1,7.6/m)));
+}
+function poemV(p,base){
+ const fs=poemFont(p.l,base||23);
+ return `<div class="poem-v mincho" style="font-size:${fs}px">${p.l.map(line=>`<div class="col">${[...line].map(ch=>`<span class="ch">${esc(ch)}</span>`).join("")}</div>`).join("")}</div>`;
+}
+function dots(n){let s="";for(let i=0;i<TARGET;i++)s+=`<i class="${i<n?"on":""}"></i>`;return `<div class="dots">${s}</div>`;}
+function reserveLine(p,role,voteCount){
+ if(voteCount===TARGET-1)return `<span class="hot">${role==="今日の王者"||role==="最終王者"?"あと1票で防衛":"あと1票で王座交代"}</span>`;
+ const bits=[];
+ if(p.defenses)bits.push(`防衛${p.defenses}回`);
+ if(p.wins||p.losses)bits.push(`${p.wins}勝${p.losses}敗`);
+ if(p.votes)bits.push(`通算${p.votes}票`);
+ return esc(bits.join("・"));
+}
+function tanzaku(p,role,voteCount,st,base){
+ const dep=deptOf(st.dept);
+ if(!p)return `<div class="tanzaku" style="--c:${dep.color};--cl:${dep.light}"><span class="role-badge">${role}</span><div class="empty">挑戦者待ち</div></div>`;
+ const isChamp=role==="今日の王者"||role==="最終王者";
  const voted=state.votedBattle.has(myUid+"|"+st.dept+"|"+st.seq);
- const mine=p.owner===myUid;
+ const mine=!!myUid&&p.owner===myUid;
  const closed=!deptOpen(st.dept,todayStr());
  const canVote=!closed&&!voted&&st.champion&&st.challenger&&st.champion.owner!==myUid&&st.challenger.owner!==myUid&&myTodayVotes()<20&&!loadError;
- return `<div class="tanzaku ${isChamp?"champion":""}" style="--c:${deptOf(st.dept).color}">
-  ${isChamp?'<div class="crown">👑</div>':""}
-  <div class="role">${role}</div>
-  ${poemV(p)}
+ const roleLabel=p.seed&&!isChamp?"見本の挑戦者":role;
+ const stamped=voted&&myData.votes.some(v=>v.d===st.dept&&v.b===st.seq&&v.p===p.id);
+ return `<button type="button" class="tanzaku ${isChamp?"champion":""} ${justStampId===p.id?"pop":""}" style="--c:${dep.color};--cl:${dep.light}" data-vote="${p.id}" data-dept-vote="${st.dept}" ${canVote?"":"disabled"} aria-label="${esc(poemText(p))}に1票">
+  <span class="role-badge">${isChamp?"♛ ":""}${roleLabel}</span>
+  ${poemV(p,base)}
   <div class="author">${esc(p.author)}${p.seed?'<span class="seed-tag">見本</span>':""}${mine?'<span class="seed-tag">自分の句</span>':""}</div>
-  <div class="votes"><span class="pips">${pips(voteCount)}</span> ${voteCount}票
-   <div class="total-votes">通算${p.votes}票${p.defenses?`・防衛${p.defenses}回`:""}</div></div>
-  ${voted&&myData.votes.some(v=>v.d===st.dept&&v.b===st.seq&&v.p===p.id)?'<div class="stamp">一票</div>':""}
-  <button class="btn ${isChamp?"gold":"primary"} vote-btn" data-vote="${p.id}" ${canVote?"":"disabled"}>${closed?"終了":voted?"投票済み":mine?"自分の句":"この句に1票"}</button>
-  ${!mine&&!p.seed?`<button class="report-btn" data-report="${p.id}">通報</button>`:""}
+  <div class="big-votes mincho" style="color:${isChamp?"#8a5a00":dep.color}">${voteCount} <small>/ ${TARGET}票</small></div>
+  ${dots(voteCount)}
+  <div class="reserve">${reserveLine(p,role,voteCount)}</div>
+  ${stamped?`<div class="stamp mincho ${justStampId===p.id?"in":""}">一票</div>`:""}
+  ${justStampId===p.id?'<div class="gold-ring"></div>':""}
+ </button>`;
+}
+function cardUnder(p,st){
+ if(!p)return `<div class="card-under"></div>`;
+ const mine=!!myUid&&p.owner===myUid;
+ if(mine)return `<div class="card-under"><button class="report-btn danger" data-edit="${p.id}">直す</button></div>`;
+ if(p.seed)return `<div class="card-under"></div>`;
+ if(confirmReportId===p.id)return `<div class="card-under"><button class="report-btn danger" data-report="${p.id}">通報する</button><button class="report-btn" data-report-cancel="1">やめる</button></div>`;
+ return `<div class="card-under"><button class="report-btn" data-report-ask="${p.id}">通報</button></div>`;
+}
+function battleCards(st,base,withUnder){
+ const closed=!deptOpen(st.dept,todayStr());
+ if(closed)return `<div class="battle" style="grid-template-columns:minmax(0,340px);justify-content:center"><div>${tanzaku(st.champion,"最終王者",st.votes.champ,st,base)}</div></div>`;
+ return `<div class="battle">
+  <div>${tanzaku(st.champion,"今日の王者",st.votes.champ,st,base)}${withUnder?cardUnder(st.champion,st):""}</div>
+  <div class="vs">対</div>
+  <div>${tanzaku(st.challenger,"挑戦者",st.votes.chall,st,base)}${withUnder?cardUnder(st.challenger,st):""}</div>
+ </div>`;
+}
+function dateLabel(){
+ const today=todayStr();const d=new Date(today+"T12:00:00+09:00");
+ return `${d.getMonth()+1}月${d.getDate()}日`;
+}
+function renderHome(){
+ const today=todayStr(),feat=featuredDept(today),fst=state.D[feat],fdep=deptOf(feat);
+ const [fchip,fhot]=chipFor(fdep);
+ const mineCount=[...state.poems.values()].filter(p=>myUid&&p.owner===myUid&&p.status!=="hidden").length;
+ let html=`
+ <header>
+  <div class="head-top"><h1 class="mincho">みんなで六歌仙<span class="sub">川柳王座</span></h1>
+  <span class="date-pill">${dateLabel()}・今日の王座</span></div>
+  <div class="rule-row"><span>先に5票で勝ち。1票で投稿できる。</span>
+  <button class="linklike" id="howtoBtn">遊び方</button>
+  <button class="linklike plain" id="refreshBtn">更新</button></div>
+  ${howtoOpen?`<div class="howto">部門ごとに、今日の王者と挑戦者が対戦する。先に5票取った方が勝ち。<br>気に入った句をタップして1票。1票入れたら、自分の句も投稿できる。<br>投稿した句は待ち順に並び、順番に必ず対戦へ出る。日付が変わる時、リードしている側が勝ちになる。</div>`:""}
+  <div class="top-btns">
+   <button class="pill red" id="goPost">${canPost()?"川柳を投稿する":"投稿する（1票の後）"}</button>
+   <button class="pill" id="goMine">自分の句（${mineCount}）</button>
+  </div>
+ </header>
+ <section class="featured" style="--c:${fdep.color};--cl:${fdep.light}">
+  <div class="feat-head"><span class="feat-badge">注目部門</span>
+  <span class="feat-name mincho" style="color:${fdep.color}">${fdep.name}部門</span>
+  ${fchip?`<span class="chip ${fhot}">${fchip}</span>`:""}</div>
+  ${battleCards(fst,23,false)}
+  <div class="feat-foot">好きな句をタップして1票。<br>
+  <button class="pill small" data-goto-dept="${feat}">待ち順を見る</button></div>
+  ${fst.yesterday?`<div class="yesterday">昨日の王者：${esc(fst.yesterday.author)}</div>`:""}
+ </section>
+ <div class="dept-list">`;
+ for(const dd of DEPTS){
+  if(dd.id===feat)continue;
+  const s=state.D[dd.id],[chip,hot]=chipFor(dd),closed=!deptOpen(dd.id,today);
+  html+=`<button type="button" class="dept-card ${dd.id==="newyear"&&!closed?"ny":""}" style="--c:${dd.color};--cl:${dd.light}" data-goto-dept="${dd.id}">
+   <div class="dept-main">
+    <div class="dept-tags"><span class="dept-tag">${dd.name}${dd.id==="newyear"?"・期間限定":""}</span>
+    ${chip?`<span class="state-chip ${hot}">${chip}</span>`:""}</div>
+    <div class="dept-poem mincho">${s.champion?esc(poemText(s.champion)):"王者待ち"}</div>
+    <div class="dept-sub">王者 ${s.champion?esc(s.champion.author):"―"}${s.challenger?` ・ 挑戦者 ${esc(s.challenger.author)}`:""}</div>
+   </div>
+   <div class="dept-score"><div class="num mincho" style="color:${dd.color}">${s.votes.champ}-${s.votes.chall}</div><div class="cap">${closed?"最終王者":"先に5票"}</div></div>
+  </button>`;
+ }
+ html+=`</div><div class="foot-note">「見本」の印は初期句。みんなの投稿が増えると退場する。</div>`;
+ return html;
+}
+function renderBattle(){
+ const today=todayStr(),st=state.D[curDept],dep=deptOf(curDept),closed=!deptOpen(curDept,today),feat=featuredDept(today);
+ const voted=state.votedBattle.has(myUid+"|"+curDept+"|"+st.seq);
+ let status;
+ if(loadError)status=`<span class="banner-thin">${esc(loadError)}</span>`;
+ else if(closed)status=`<span>正月部門は終了した。最終王者だ。</span>`;
+ else if(justVoted||voted)status=`<span class="banner-thin">1票入った・投稿解禁！<button class="pill red small" id="bannerPost">投稿する</button><button class="pill small" id="nextDept">次へ</button></span>`;
+ else status=`<span>好きな句をタップして1票。投稿はその後だ。</span>`;
+ let html=`<div class="view">
+  <div class="topbar">
+   <button class="pill small" data-nav="home">← 一覧</button><div class="spacer"></div>
+   <div class="view-title mincho" style="color:${dep.color}">${curDept===feat?'<span class="feat-badge">注目</span> ':""}${dep.name}部門</div>
+   <div class="spacer"></div>
+   <button class="pill small" data-nav="mine">自分の句</button>
+   <button class="pill red small" data-nav="post">投稿</button>
+  </div>
+  <nav class="tabs">${DEPTS.map(dd=>{
+   const close=!deptOpen(dd.id,today);
+   return `<button class="tab ${dd.id===curDept?"active":""} ${close?"closed":""}" style="--c:${dd.color}" data-dept="${dd.id}">${dd.name}${dd.id==="newyear"?`<span class="mini">${close?"終了":"期間限定"}</span>`:""}</button>`;
+  }).join("")}</nav>
+  <div class="battle-date">${dateLabel()}・先に5票取った方が勝つ</div>
+  <div class="status-row">${status}</div>
+  ${battleCards(st,26,true)}`;
+ if(closed)html+=`<div style="text-align:center;margin-top:14px"><button class="pill red" data-nav="home">他の部門へ</button></div>`;
+ html+=`<h2 class="queue-head">次の挑戦者・待ち順（${st.queue.length}句）</h2>`;
+ if(st.queue.length){
+  html+=`<div class="queue-list">${st.queue.map((p,i)=>`<div class="queue-item" style="--c:${dep.color}">
+   <div class="queue-pos mincho" style="color:${dep.color}">${i+1}</div>
+   <div class="queue-body"><div class="queue-poem mincho">${esc(poemText(p))}</div>
+   <div class="queue-meta">${esc(p.author)}${p.owner===myUid?"・自分の句":""}</div></div>
+   ${p.seed?'<span class="seed-tag">見本</span>':""}
+   ${p.votes?`<span class="queue-meta">通算${p.votes}票</span>`:""}
+   ${(!p.seed&&p.owner!==myUid)?(confirmReportId===p.id?`<button class="report-btn danger" data-report="${p.id}">通報する</button><button class="report-btn" data-report-cancel="1">やめる</button>`:`<button class="report-btn" data-report-ask="${p.id}">通報</button>`):""}
+  </div>`).join("")}</div>`;
+ }else html+=`<div class="empty">待ち句はない。投稿すれば次に出る。</div>`;
+ if(st.yesterday)html+=`<div class="yesterday">昨日の王者：${esc(st.yesterday.author)}「${esc(poemText(st.yesterday))}」</div>`;
+ html+=`</div>`;
+ return html;
+}
+function renderPost(){
+ const today=todayStr();
+ if(!postDept)postDept=curDept;
+ const dep=deptOf(postDept);
+ const placeholders=["冷蔵庫","開けては閉める","何もない"];
+ const labels=["上の句","中の句","下の句"],targets=[5,7,5];
+ let html=`<div class="view narrow">
+  <div class="topbar"><button class="pill small" data-nav="home">← 戻る</button><div class="spacer"></div>
+  <div class="view-title big mincho">${editingId?"自分の句を直す":"川柳を投稿"}</div><div class="spacer"></div><span style="width:74px"></span></div>`;
+ if(editingId){
+  html+=`<div style="text-align:center;margin-top:14px"><span class="dept-tag" style="--c:${dep.color};background:${dep.color}">${dep.name}部門</span></div>`;
+ }else{
+  html+=`<div class="dept-pills">${DEPTS.filter(dd=>deptOpen(dd.id,today)).map(dd=>`<button type="button" class="dept-pill ${dd.id===postDept?"active":""}" style="--c:${dd.color}" data-post-dept="${dd.id}">${dd.name}${dd.id==="newyear"?"・期間限定":""}</button>`).join("")}</div>
+  <div class="post-note">投稿句は待ち順で対戦に出る。1日5句・同じ部門2句まで（今日あと${Math.max(0,5-myTodaySubmits())}句）</div>`;
+ }
+ if(!canPost()&&!editingId){
+  html+=`<div class="empty" style="margin-top:20px">まず1票入れると、投稿できるようになる。</div>
+  <div style="text-align:center"><button class="pill red" data-nav="home">投票しに行く</button></div></div>`;
+  return html;
+ }
+ html+=`<form id="postForm"><div class="post-grid"><div>
+  ${[0,1,2].map(i=>`<div class="field"><label>${labels[i]}（${targets[i]}）<span class="count-pill" id="fCount${i}">0 / ${targets[i]}</span></label>
+  <input type="text" id="fLine${i}" maxlength="15" autocomplete="off" placeholder="${placeholders[i]}" value="${esc(draft.lines[i])}"></div>`).join("")}
+  <div class="field-note">字余り・字足らずでも投稿できる。1行15文字まで。</div>
+  <div class="field"><label>作者名（任意・空なら名無し）</label>
+  <input type="text" id="fAuthor" maxlength="12" autocomplete="off" placeholder="名無し" value="${esc(draft.author)}"></div>
+ </div>
+ <div class="preview-card" style="--c:${dep.color}">
+  <div class="preview-cap" style="color:${dep.color}">${dep.name}部門・縦書き</div>
+  <div id="fPreview"></div>
+  <div class="author" id="fPreviewAuthor" style="font-size:12px"></div>
+ </div></div>
+ <button class="pill red submit-btn" type="submit">${editingId?"直して保存する":`${dep.name}部門に投稿する`}</button>
+ ${editingId?'<button class="pill submit-btn" type="button" id="cancelEdit">やめる</button>':""}
+ </form></div>`;
+ return html;
+}
+function statusOf(p){
+ if(p.status==="champion")return"今日の王者";
+ if(p.status==="battle")return"対戦中";
+ if(p.status==="queue")return`待ち${state.D[p.dept].queue.indexOf(p)+1}番目・次の対戦に出る`;
+ if(p.status==="done")return"対戦終了";
+ return"";
+}
+function renderMine(){
+ const mine=[...state.poems.values()].filter(p=>myUid&&p.owner===myUid&&p.status!=="hidden").slice().reverse();
+ let html=`<div class="view narrow">
+  <div class="topbar"><button class="pill small" data-nav="home">← 王者一覧</button><div class="spacer"></div>
+  <div class="view-title big mincho">自分の句</div><div class="spacer"></div><span style="width:96px"></span></div>
+  <div class="post-note">今日の投票 ${myTodayVotes()}/20・投稿 ${myTodaySubmits()}/5</div>`;
+ if(!mine.length){
+  html+=`<div class="result-card" style="--c:#b93324;max-width:448px;margin-left:auto;margin-right:auto">
+   <div class="t1 mincho">まだ投稿がない。</div>
+   <p style="color:var(--sub);font-size:14px;font-weight:700">1票入れたら、自分の句も投稿できる。</p>
+   <button class="pill red" data-nav="post">川柳を投稿する</button></div>`;
+ }else{
+  html+=`<div style="margin-top:16px">`+mine.map(p=>{
+   const dep=deptOf(p.dept),editsToday=(p.edits&&p.edits[todayStr()])||0;
+   return `<div class="my-item">
+    <div class="my-head"><span class="dept-tag" style="background:${dep.color}">${dep.name}</span>
+    <span class="my-state" style="color:${dep.color}">${statusOf(p)}</span>
+    <span class="my-stats">通算${p.votes}票・${p.wins}勝${p.losses}敗・防衛${p.defenses}回</span></div>
+    <div class="my-poem mincho">${esc(poemText(p))}</div>
+    <div class="my-author">${esc(p.author)}</div>
+    <div class="my-btns">
+     <button class="pill" data-goto-dept="${p.dept}">対戦を見る</button>
+     <button class="pill edit" data-edit="${p.id}" ${editsToday>=5?"disabled":""}>直す</button>
+     ${confirmDeleteId===p.id?`<button class="pill del-confirm" data-delete="${p.id}">本当に消す</button>`:`<button class="pill" data-delete-ask="${p.id}">消す</button>`}
+    </div>
+    <div style="text-align:center;margin-top:8px"><button class="linklike" data-share-view="${p.id}">結果カードで共有</button></div>
+   </div>`;
+  }).join("")+`</div>`;
+ }
+ const myResults=DEPTS.flatMap(dd=>state.D[dd.id].results).filter(r=>{
+  const w=state.poems.get(r.winnerId),l=state.poems.get(r.loserId);
+  return (w&&w.owner===myUid)||(l&&l.owner===myUid);});
+ if(myResults.length){
+  html+=`<h2 class="queue-head">勝敗履歴</h2>`+myResults.slice().reverse().slice(0,10).map(r=>{
+   const w=state.poems.get(r.winnerId),l=state.poems.get(r.loserId),won=w&&w.owner===myUid;
+   const minePoem=won?w:l,opp=won?l:w;
+   return `<div class="hist-item"><span class="wl ${won?"win":"lose"}">${won?"勝ち":"負け"}</span>
+   <div class="queue-body"><div class="queue-poem mincho" style="font-size:14px">${esc(minePoem?poemText(minePoem):"")}</div>
+   <div class="queue-meta">${deptOf(r.dept).name}部門・相手 ${esc(opp?poemText(opp):"")}</div></div>
+   <span class="queue-meta">${esc(r.date.slice(5).replace("-","/"))}</span></div>`;
+  }).join("");
+ }
+ html+=`</div>`;
+ return html;
+}
+function renderShare(){
+ const p=state.poems.get(shareId);
+ if(!p)return renderMine();
+ const dep=deptOf(p.dept),st=statusOf(p).split("・")[0];
+ return `<div class="view share">
+  <div class="view-title big mincho">投稿した！</div>
+  <div class="result-card" style="--c:${dep.color}">
+   <div class="t1 mincho">みんなで六歌仙</div><div class="t2">川柳王座</div>
+   <div style="margin-top:10px"><span class="dept-tag" style="background:${dep.color}">${dep.name}部門</span></div>
+   ${poemV(p,26)}
+   <div class="author" style="font-size:16px">${esc(p.author)}</div>
+   ${st?`<div class="result-state mincho" style="color:${dep.color}">${st}</div>`:""}
+   <div class="queue-meta" style="margin-top:4px">${[p.votes?`通算${p.votes}票`:"",(p.wins||p.losses)?`${p.wins}勝${p.losses}敗`:"",p.defenses?`防衛${p.defenses}回`:""].filter(Boolean).join("・")}</div>
+  </div>
+  <div class="share-btns">
+   <button class="pill red" data-share-act="share">画像付きで共有する</button>
+   <div class="row2"><button class="pill" data-share-act="save">画像を保存</button>
+   <button class="pill" data-share-act="copy">投稿文をコピー</button></div>
+  </div>
+  <div class="share-feedback">${esc(shareMsg)}</div>
+  <div class="share-links">
+   <button class="linklike" data-goto-dept="${p.dept}">対戦へ</button>
+   <button class="linklike plain" data-nav="mine">自分の句</button>
+   <button class="linklike plain" data-nav="home">王者一覧</button>
+   <button class="linklike plain" data-edit="${p.id}">直す</button>
+  </div>
  </div>`;
 }
 function render(){
- const today=todayStr();
- const d=new Date(today+"T12:00:00+09:00");
- $("dateLine").textContent=`${d.getMonth()+1}月${d.getDate()}日・今日の王座`;
- const st=state.D[curDept],dep=deptOf(curDept),closed=!deptOpen(curDept,today);
- const feat=featuredDept(today);
+ if(!state)return;
  let html="";
- if(loadError)html+=`<div class="err">${esc(loadError)}</div>`;
- html+=`<nav class="tabs">${DEPTS.map(dd=>{
-   const s=state.D[dd.id];const close=!deptOpen(dd.id,today);
-   const chip=close?"終了":(s.votes.champ===TARGET-1||s.votes.chall===TARGET-1)?"あと1票":state.votedBattle.has(myUid+"|"+dd.id+"|"+s.seq)?"投票済み":s.queue.length?`待ち${s.queue.length}句`:"";
-   return `<button class="tab ${dd.id===curDept?"active":""} ${close?"closed":""}" style="--c:${dd.color}" data-dept="${dd.id}"><span class="dot"></span>${dd.name}${chip?`<span class="chip">${chip}</span>`:""}</button>`;
- }).join("")}</nav>`;
- html+=`<section><h2 class="sec-title">${curDept===feat?"注目部門・":""}${dep.name}部門<span class="note">${closed?"期間終了・最終王者":st.yesterday?`昨日の王者: ${esc(st.yesterday.author)}`:""}</span></h2>`;
- if(closed){
-  html+=`<div class="battle" style="grid-template-columns:1fr">${tanzaku(st.champion,"最終王者",st.votes.champ,st)}</div>`;
- }else{
-  html+=`<div class="battle">${tanzaku(st.champion,"今日の王者",st.votes.champ,st)}<div class="vs">対<span class="target">先に${TARGET}票</span></div>${tanzaku(st.challenger,"挑戦者",st.votes.chall,st)}</div>`;
+ if(loadError&&view!=="battle")html+=`<div class="err">${esc(loadError)}</div>`;
+ html+=view==="home"?renderHome():view==="battle"?renderBattle():view==="post"?renderPost():view==="share"?renderShare():renderMine();
+ if(overlay){
+  const p=overlay.poem,dep=deptOf(overlay.dept);
+  html+=`<div class="overlay"><div class="overlay-card">
+   <div class="overlay-title mincho">${overlay.defended?"防衛成功！":"王座交代！"}</div>
+   <div style="font-weight:800;color:${dep.color};margin-top:6px">${dep.name}部門・${TARGET}票先取</div>
+   ${p?poemV(p,24):""}
+   <div class="author">${p?esc(p.author):""}</div>
+   <div class="share-btns">
+    <button class="pill red" id="overlayNext">次へ</button>
+    <div class="row2"><button class="pill" id="overlayDept">次の部門へ</button>
+    <button class="pill" id="overlayPost">投稿する</button></div>
+   </div></div></div>`;
  }
- if(justVoted&&canPost())html+=`<div class="banner">1票入れた。自分の句も投稿できるぞ。<br><button class="btn primary small" id="bannerPost" style="margin-top:6px">投稿する</button></div>`;
- html+=`</section>`;
- html+=`<section><h2 class="sec-title">待ち順<span class="note">順番に必ず対戦へ出る</span></h2>`;
- if(st.queue.length){
-  html+=`<div class="queue-list">${st.queue.map((p,i)=>`<div class="queue-item" style="--c:${dep.color}"><div class="queue-pos">${i+1}</div><div class="queue-body"><div class="queue-poem">${esc(poemText(p))}</div><div class="queue-meta">${esc(p.author)}${p.seed?"・見本":""}${p.owner===myUid?"・自分の句":""}・通算${p.votes}票</div></div>${p.owner!==myUid&&!p.seed?`<button class="report-btn" data-report="${p.id}">通報</button>`:""}</div>`).join("")}</div>`;
- }else html+=`<div class="empty">待ち句はない。投稿すれば次に出る。</div>`;
- html+=`</section>`;
- /* 投稿 */
- html+=`<section id="postSec"><h2 class="sec-title">${editingId?"句を直す":"川柳を投稿する"}<span class="note">今日あと${Math.max(0,5-myTodaySubmits())}句</span></h2>`;
- if(!canPost()&&!editingId){
-  html+=`<div class="empty">まず1票入れると、投稿できるようになる。</div>`;
- }else{
-  html+=`<form id="postForm">
-   <div class="row"><label>部門</label><select id="fDept" ${editingId?"disabled":""}>${DEPTS.filter(dd=>deptOpen(dd.id,today)).map(dd=>`<option value="${dd.id}" ${dd.id===curDept?"selected":""}>${dd.name}部門</option>`).join("")}</select></div>
-   ${[0,1,2].map(i=>`<div class="row"><label>${["上の句","中の句","下の句"][i]}</label><div class="line-row"><input type="text" id="fLine${i}" maxlength="14" autocomplete="off"><div class="count" id="fCount${i}"><b>0</b> / ${[5,7,5][i]}</div></div></div>`).join("")}
-   <div class="row"><label>作者名（任意）</label><input type="text" id="fAuthor" maxlength="12" autocomplete="off" placeholder="名無し"></div>
-   <div class="preview" id="fPreview"></div>
-   <button class="btn primary" type="submit" style="width:100%">${editingId?"直して保存する":"投稿する"}</button>
-   ${editingId?'<button class="btn" type="button" id="cancelEdit" style="width:100%;margin-top:8px">やめる</button>':""}
-  </form>`;
- }
- html+=`</section>`;
- /* 自分の句 */
- const mine=[...state.poems.values()].filter(p=>p.owner===myUid&&p.status!=="hidden");
- html+=`<section id="mineSec"><h2 class="sec-title">自分の句（${mine.length}）<span class="note">今日の投票 ${myTodayVotes()}/20</span></h2>`;
- if(mine.length){
-  html+=mine.slice().reverse().map(p=>{
-   const status=p.status==="champion"?"今日の王者":p.status==="battle"?"対戦中":p.status==="queue"?`待ち${state.D[p.dept].queue.indexOf(p)+1}番目`:p.status==="done"?"対戦終了":"";
-   const editsToday=(p.edits&&p.edits[today])||0;
-   return `<div class="my-item"><div class="my-head"><div class="my-poem">${esc(poemText(p))}</div><div class="queue-meta">${deptOf(p.dept).name}部門・${status}</div></div>
-   <div class="my-meta">${esc(p.author)}・通算${p.votes}票・${p.wins}勝${p.losses}敗・防衛${p.defenses}回</div>
-   <div class="my-btns">
-    <button class="btn small" data-edit="${p.id}" ${editsToday>=5?"disabled":""}>直す（今日あと${5-editsToday}回）</button>
-    <button class="btn small" data-delete="${p.id}">消す</button>
-    <button class="btn small gold" data-share="${p.id}">結果カードで共有</button>
-   </div></div>`;
-  }).join("");
- }else html+=`<div class="empty">まだ投稿していない。</div>`;
- const myResults=DEPTS.flatMap(dd=>state.D[dd.id].results).filter(r=>{
-   const w=state.poems.get(r.winnerId),l=state.poems.get(r.loserId);
-   return (w&&w.owner===myUid)||(l&&l.owner===myUid);});
- if(myResults.length){
-  html+=`<h2 class="sec-title" style="margin-top:16px">勝敗履歴</h2>`+myResults.slice().reverse().slice(0,10).map(r=>{
-   const w=state.poems.get(r.winnerId),l=state.poems.get(r.loserId);
-   const won=w&&w.owner===myUid;
-   return `<div class="queue-item"><div class="queue-body"><div class="queue-poem">${won?"勝ち":"負け"}・${deptOf(r.dept).name}部門</div><div class="queue-meta">${esc(r.date)}　${esc(w?poemText(w):"")} 対 ${esc(l?poemText(l):"")}</div></div></div>`;
-  }).join("");
- }
- html+=`</section>`;
  $("main").innerHTML=html;
  bind();
+ justStampId=null;
+}
+function readDraft(){
+ if(!$("fLine0"))return;
+ draft.lines=[0,1,2].map(i=>$("fLine"+i).value);
+ draft.author=$("fAuthor").value;
 }
 function bind(){
- document.querySelectorAll("[data-dept]").forEach(b=>b.onclick=()=>{curDept=b.dataset.dept;justVoted=false;render();});
- document.querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>vote(b.dataset.vote));
+ document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{view=b.dataset.nav;justVoted=false;shareMsg="";confirmDeleteId=null;render();window.scrollTo(0,0);});
+ document.querySelectorAll("[data-goto-dept]").forEach(b=>b.onclick=()=>{curDept=b.dataset.gotoDept;view="battle";justVoted=false;render();window.scrollTo(0,0);});
+ document.querySelectorAll("[data-dept]").forEach(b=>b.onclick=()=>{curDept=b.dataset.dept;justVoted=false;confirmReportId=null;render();});
+ document.querySelectorAll("[data-vote]").forEach(b=>b.onclick=ev=>vote(b.dataset.vote,b.dataset.deptVote,ev));
+ document.querySelectorAll("[data-report-ask]").forEach(b=>b.onclick=()=>{confirmReportId=b.dataset.reportAsk;render();});
+ document.querySelectorAll("[data-report-cancel]").forEach(b=>b.onclick=()=>{confirmReportId=null;render();});
  document.querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>report(b.dataset.report));
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
+ document.querySelectorAll("[data-delete-ask]").forEach(b=>b.onclick=()=>{confirmDeleteId=b.dataset.deleteAsk;render();});
  document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePoem(b.dataset.delete));
- document.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>shareCard(b.dataset.share));
- const bp=$("bannerPost");if(bp)bp.onclick=()=>$("postSec").scrollIntoView({behavior:"smooth"});
+ document.querySelectorAll("[data-share-view]").forEach(b=>b.onclick=()=>{shareId=b.dataset.shareView;shareMsg="";view="share";render();window.scrollTo(0,0);});
+ document.querySelectorAll("[data-share-act]").forEach(b=>b.onclick=()=>shareCard(shareId,b.dataset.shareAct));
+ document.querySelectorAll("[data-post-dept]").forEach(b=>b.onclick=()=>{readDraft();postDept=b.dataset.postDept;render();});
+ const hb=$("howtoBtn");if(hb)hb.onclick=()=>{howtoOpen=!howtoOpen;render();};
+ const rb=$("refreshBtn");if(rb)rb.onclick=async()=>{toast("読み直している…");await loadAll();toast("更新した");};
+ const gp=$("goPost");if(gp)gp.onclick=()=>{postDept=curDept;view="post";render();window.scrollTo(0,0);};
+ const gm=$("goMine");if(gm)gm.onclick=()=>{view="mine";render();window.scrollTo(0,0);};
+ const bp=$("bannerPost");if(bp)bp.onclick=()=>{postDept=curDept;view="post";render();window.scrollTo(0,0);};
+ const nd=$("nextDept");if(nd)nd.onclick=()=>{
+  const open=DEPTS.filter(d=>deptOpen(d.id,todayStr()));
+  const i=open.findIndex(d=>d.id===curDept);
+  curDept=open[(i+1)%open.length].id;justVoted=false;render();};
+ const on=$("overlayNext");if(on)on.onclick=()=>{overlay=null;render();};
+ const od=$("overlayDept");if(od)od.onclick=()=>{overlay=null;const open=DEPTS.filter(d=>deptOpen(d.id,todayStr()));const i=open.findIndex(d=>d.id===curDept);curDept=open[(i+1)%open.length].id;view="battle";render();};
+ const op=$("overlayPost");if(op)op.onclick=()=>{overlay=null;postDept=curDept;view="post";render();};
  const form=$("postForm");
  if(form){
+  const labels=["上の句","中の句","下の句"],targets=[5,7,5];
   const upd=()=>{
-   const lines=[0,1,2].map(i=>$("fLine"+i).value.trim());
-   lines.forEach((line,i)=>{const c=count575(line);const el=$("fCount"+i);
-    el.innerHTML=`<b>${c}</b> / ${[5,7,5][i]}`;el.classList.toggle("ok",c===[5,7,5][i]);});
-   $("fPreview").innerHTML=poemV({l:lines.map(l=>l||"　")});
+   readDraft();
+   const lines=draft.lines.map(s=>s.trim());
+   lines.forEach((line,i)=>{
+    const c=count575(line),el=$("fCount"+i);
+    el.textContent=`${c} / ${targets[i]}`;
+    el.className="count-pill"+(c===targets[i]?" ok":c>15?" over":"");
+   });
+   $("fPreview").innerHTML=poemV({l:lines.map((l,i)=>l||labels[i])},23);
+   $("fPreviewAuthor").textContent=draft.author.trim()||"名無し";
   };
-  [0,1,2].forEach(i=>$("fLine"+i).oninput=upd);upd();
-  if(editingId){
-   const p=myData.poems.find(x=>x.id===editingId);
-   if(p){p.l.forEach((line,i)=>$("fLine"+i).value=line);$("fAuthor").value=p.a==="名無し"?"":p.a;$("fDept").value=p.d;upd();}
-  }
-  form.onsubmit=async e=>{e.preventDefault();await submitPoem();};
-  const ce=$("cancelEdit");if(ce)ce.onclick=()=>{editingId=null;render();};
+  [0,1,2].forEach(i=>$("fLine"+i).oninput=upd);
+  $("fAuthor").oninput=upd;upd();
+  form.onsubmit=async e=>{e.preventDefault();readDraft();await submitPoem();};
+  const ce=$("cancelEdit");if(ce)ce.onclick=()=>{editingId=null;draft={lines:["","",""],author:""};view="mine";render();};
  }
 }
-async function vote(poemId){
- const st=state.D[curDept];
+function goldBurst(ev){
+ if(!ev||!ev.clientX)return;
+ for(let i=0;i<16;i++){
+  const el=document.createElement("div");el.className="gold-particle";
+  el.style.left=ev.clientX+"px";el.style.top=ev.clientY+"px";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*80;
+  el.style.setProperty("--dx",Math.cos(a)*d+"px");
+  el.style.setProperty("--dy",Math.sin(a)*d-30+"px");
+  document.body.appendChild(el);setTimeout(()=>el.remove(),850);
+ }
+}
+async function vote(poemId,dept,ev){
+ const st=state.D[dept];
  if(myTodayVotes()>=20){toast("今日の投票は20票までだ");return;}
- myData.votes.push({d:curDept,b:st.seq,p:poemId,at:Date.now()});
- try{await saveMine();justVoted=true;render();toast("1票入れた");
-  const s2=state.D[curDept];
-  if(s2.seq!==st.seq)confetti();
+ const oldSeq=st.seq,oldChampId=st.champion?st.champion.id:null;
+ myData.votes.push({d:dept,b:st.seq,p:poemId,at:Date.now()});
+ try{
+  await saveMine();
+  curDept=dept;justVoted=true;justStampId=poemId;
+  const s2=state.D[dept];
+  if(s2.seq!==oldSeq){
+   overlay={dept,poem:s2.champion,defended:s2.champion&&s2.champion.id===oldChampId};
+   confetti();
+  }
+  render();goldBurst(ev);toast("1票入れた");
  }catch(e){myData.votes.pop();toast("投票できなかった。通信を確認してくれ");}
 }
 async function submitPoem(){
- const lines=[0,1,2].map(i=>$("fLine"+i).value.trim());
+ const lines=draft.lines.map(s=>s.trim());
  if(lines.some(l=>!l)){toast("三行とも入れてくれ");return;}
- const author=$("fAuthor").value.trim()||"名無し";
+ const author=draft.author.trim()||"名無し";
  const today=todayStr();
  if(editingId){
   const p=myData.poems.find(x=>x.id===editingId);if(!p)return;
   p.e=p.e||{};if((p.e[today]||0)>=5){toast("この句は今日もう直せない");return;}
   const old={l:p.l,a:p.a,e:JSON.stringify(p.e)};
   p.l=lines;p.a=author;p.e[today]=(p.e[today]||0)+1;
-  try{await saveMine();editingId=null;render();toast("直した。票はそのままだ");}
+  try{await saveMine();const id=editingId;editingId=null;draft={lines:["","",""],author:""};shareId=id;shareMsg="";view="share";render();toast("直した。票はそのままだ");}
   catch(e){p.l=old.l;p.a=old.a;p.e=JSON.parse(old.e);toast("保存できなかった");}
   return;
  }
- const dept=$("fDept").value;
+ const dept=postDept||curDept;
  if(!canPost()){toast("まず1票入れてくれ");return;}
  if(myTodaySubmits()>=5){toast("投稿は1日5句までだ");return;}
  if(myTodaySubmits(dept)>=2){toast("同じ部門は1日2句までだ");return;}
  const poem={id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),d:dept,a:author,l:lines,at:Date.now(),e:{}};
  myData.poems.push(poem);
- try{await saveMine();curDept=dept;justVoted=false;render();toast("投稿した。待ち順に入った");confetti();}
- catch(e){myData.poems.pop();toast("投稿できなかった。通信を確認してくれ");}
+ try{
+  await saveMine();curDept=dept;justVoted=false;
+  draft={lines:["","",""],author:""};shareId=poem.id;shareMsg="";view="share";
+  render();window.scrollTo(0,0);confetti();
+ }catch(e){myData.poems.pop();toast("投稿できなかった。通信を確認してくれ");}
 }
-function startEdit(id){editingId=id;const p=myData.poems.find(x=>x.id===id);if(p)curDept=p.d;render();$("postSec").scrollIntoView({behavior:"smooth"});}
-async function deletePoem(id){
- if(!confirm("この句を消すか。消しても今日の投稿数には入る。"))return;
+function startEdit(id){
  const p=myData.poems.find(x=>x.id===id);if(!p)return;
- p.del=Date.now();
+ editingId=id;postDept=p.d;curDept=p.d;
+ draft={lines:[...p.l],author:p.a==="名無し"?"":p.a};
+ view="post";render();window.scrollTo(0,0);
+}
+async function deletePoem(id){
+ const p=myData.poems.find(x=>x.id===id);if(!p)return;
+ p.del=Date.now();confirmDeleteId=null;
  try{await saveMine();render();toast("消した");}
  catch(e){delete p.del;toast("消せなかった");}
 }
 async function report(id){
- if(myData.reports.some(r=>r.p===id)){toast("もう通報している");return;}
- if(!confirm("この句を通報するか。3人から通報されると非表示になる。"))return;
+ confirmReportId=null;
+ if(myData.reports.some(r=>r.p===id)){toast("もう通報している");render();return;}
  myData.reports.push({p:id,at:Date.now()});
  try{await saveMine();render();toast("通報した");}
  catch(e){myData.reports.pop();toast("通報できなかった");}
 }
 function confetti(){
  const box=document.createElement("div");box.className="confetti";
- const colors=["#c9971c","#b3352b","#f3d67b","#4c8a4f","#c94f7c"];
- for(let i=0;i<70;i++){const el=document.createElement("i");
+ const colors=["#e9b44c","#b93324","#2f5d8a","#3e7d3a","#c2517d"];
+ for(let i=0;i<40;i++){
+  const el=document.createElement("i");
   el.style.left=Math.random()*100+"vw";el.style.background=colors[i%colors.length];
   el.style.animationDuration=(1.6+Math.random()*1.6)+"s";el.style.animationDelay=(Math.random()*.5)+"s";
-  box.appendChild(el);}
+  box.appendChild(el);
+ }
  document.body.appendChild(box);setTimeout(()=>box.remove(),3800);
 }
-async function shareCard(id){
+async function shareCard(id,act){
  const p=state.poems.get(id);if(!p)return;
- const dep=deptOf(p.dept);
- const status=p.status==="champion"?"今日の王者":p.status==="battle"?"対戦中":p.status==="queue"?`待ち${state.D[p.dept].queue.indexOf(p)+1}番目`:"";
- const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
- const x=cv.getContext("2d");
- x.fillStyle="#f6efdd";x.fillRect(0,0,1080,1350);
- x.strokeStyle="#c9971c";x.lineWidth=10;x.strokeRect(36,36,1008,1278);
- x.fillStyle=dep.color;x.fillRect(36,36,1008,26);
- x.fillStyle="#2b2118";x.textAlign="center";
- x.font="700 54px 'Hiragino Mincho ProN','Yu Mincho',serif";
- x.fillText("みんなで六歌仙 ― 川柳王座",540,150);
- x.font="700 44px 'Hiragino Mincho ProN','Yu Mincho',serif";x.fillStyle="#b3352b";
- x.fillText(`${dep.name}部門${status?"・"+status:""}`,540,225);
- /* 縦書き短冊 */
- x.fillStyle="#fffaf0";x.strokeStyle="#d8c49a";x.lineWidth=4;
- x.beginPath();x.roundRect(290,290,500,760,24);x.fill();x.stroke();
- x.fillStyle=dep.color;x.fillRect(290,290,500,18);
- x.fillStyle="#2b2118";x.font="700 84px 'Hiragino Mincho ProN','Yu Mincho',serif";
- p.l.forEach((line,li)=>{
-  const cx=690-li*160;
-  [...line].forEach((ch,ci)=>x.fillText(ch,cx,430+ci*104));
- });
- x.font="40px 'Hiragino Mincho ProN','Yu Mincho',serif";x.fillStyle="#6d5c48";
- x.fillText(p.author,540,1130);
- x.font="700 40px 'Hiragino Mincho ProN','Yu Mincho',serif";x.fillStyle="#2b2118";
- x.fillText(`通算${p.votes}票・${p.wins}勝${p.losses}敗・防衛${p.defenses}回`,540,1200);
- x.font="34px sans-serif";x.fillStyle="#6d5c48";
- x.fillText("スマホ対応・無料",540,1265);
+ const dep=deptOf(p.dept),st=statusOf(p).split("・")[0];
  const text=`『みんなで六歌仙 ― 川柳王座』${dep.name}部門\n${poemText(p)}\nスマホ対応・1回約1分・無料\n${SHARE_URL}`;
+ if(act==="copy"){
+  try{await navigator.clipboard.writeText(text);shareMsg="投稿文をコピーした";}
+  catch(e){shareMsg="コピーできなかった";}
+  render();return;
+ }
+ const cv=document.createElement("canvas");cv.width=800;cv.height=1000;
+ const x=cv.getContext("2d"),serif="'Hiragino Mincho ProN','Yu Mincho',serif";
+ x.fillStyle="#f3ead6";x.fillRect(0,0,800,1000);
+ x.fillStyle="#fffdf6";x.strokeStyle=dep.color;x.lineWidth=6;
+ x.beginPath();x.roundRect(60,50,680,900,28);x.fill();x.stroke();
+ x.fillStyle=dep.color;x.fillRect(60,50,680,14);
+ x.textAlign="center";x.fillStyle="#1e1a16";
+ x.font=`800 40px ${serif}`;x.fillText("みんなで六歌仙",400,150);
+ x.font=`800 22px ${serif}`;x.fillStyle="#b93324";x.fillText("川 柳 王 座",400,190);
+ x.fillStyle=dep.color;
+ x.beginPath();x.roundRect(320,215,160,44,22);x.fill();
+ x.fillStyle="#fff";x.font="800 24px sans-serif";x.fillText(`${dep.name}部門`,400,246);
+ x.fillStyle="#1e1a16";x.font=`700 62px ${serif}`;
+ p.l.forEach((line,li)=>{
+  const cx=540-li*140,off=li*68;
+  [...line].forEach((ch,ci)=>x.fillText(ch,cx,360+off+ci*86));
+ });
+ x.font=`700 30px ${serif}`;x.fillText(p.author,400,830);
+ if(st){x.font=`800 32px ${serif}`;x.fillStyle=dep.color;x.fillText(st,400,880);}
+ x.font="26px sans-serif";x.fillStyle="#5f4f3a";x.fillText("スマホ対応・無料",400,925);
  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
  const file=new File([blob],"senryu-card.png",{type:"image/png"});
- try{
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],text});return;
-  }
- }catch(e){if(e.name==="AbortError")return;}
+ if(act==="share"){
+  try{
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],text});shareMsg="共有した";render();return;
+   }
+  }catch(e){if(e.name==="AbortError")return;}
+ }
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="senryu-card.png";a.click();
- try{await navigator.clipboard.writeText(text);toast("画像を保存して、投稿文をコピーした");}
- catch(e){toast("画像を保存した");}
+ if(act==="share"){
+  try{await navigator.clipboard.writeText(text);shareMsg="画像を保存して、投稿文をコピーした";}
+  catch(e){shareMsg="画像を保存した";}
+ }else shareMsg="画像を保存した";
+ render();
 }
-$("goPost").onclick=()=>{const el=$("postSec");if(el)el.scrollIntoView({behavior:"smooth"});};
-$("goMine").onclick=()=>{const el=$("mineSec");if(el)el.scrollIntoView({behavior:"smooth"});};
-$("refreshBtn").onclick=async()=>{toast("読み直している…");await loadAll();toast("更新した");};
 loadAll();
 </script>
 </body>
