@@ -2697,6 +2697,8 @@ html,body{overflow-x:clip}
 #unlockBox .cardChips span{font-size:12px;padding:3px 9px}
 #resultBtns .btn{padding:11px 10px}
 .menuList{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+#dotanbaBtn.ready{box-shadow:0 0 0 4px #ffd94d,0 0 34px rgba(255,90,40,.95)}
+@keyframes dotanbaPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
 </style>
 </head>
 <body>
@@ -3467,7 +3469,7 @@ function dotanbaInfo(f,opp){
     gapToThreshold:Math.max(0,threshold-opp.seed)};
 }
 function dotanbaResultLabel(result){
-  return{price:"自分のオタカラが30%値上がりした",
+  return{price:"自分のオタカラが4,000円値上がりした",
          money:"相手のお金が半分になった",
          miss:"何も起きなかった（しのげなかった）",
          timestop:"時間停止！相手の次のターンを飛ばした"}[result]||"結果不明";
@@ -3511,7 +3513,8 @@ function rollDotanba(defenderIsPlayer,interrupt,roll){
     const msg=`<b>${who}</b>は<b>ドタンバカード</b>を引いた！（抽選${DOTANBA_DISPLAY_CHANCE}%）${interrupt?"相手の行動に割り込んで今すぐ使える。":"このターン無料で使える。"}`;
     logEvent(msg,defenderIsPlayer?"player":"enemy");
     setFxActor(defenderIsPlayer?"player":"enemy");
-    bigFx("待った！！",`${who}がドタンバカードを引いた！\n${interrupt?"今すぐ使える":"このターン無料で使える"}（抽選${DOTANBA_DISPLAY_CHANCE}%）`,"dotanba");
+    bigFx("待った！！ドタンバ使える！",`${who}がドタンバカードを引いた！\n${interrupt?"今すぐ使える":"このターン無料で使える"}（抽選${DOTANBA_DISPLAY_CHANCE}%）`,"dotanba");
+    sfx.bigWin();shake();
     setFxActor(null);
     if(navigator.vibrate)navigator.vibrate([70,40,70]);
     return{drawn:true,chance,interrupt:!!interrupt,msg};
@@ -5615,12 +5618,14 @@ function render(){
     dBtn.style.display=dReady?"":"none";
     dBtn.innerHTML=`待った！ドタンバ<small>無料｜値上げ45%・相手のお金半分30%・時間停止5%</small>`;
     dBtn.setAttribute("aria-label",
-      `ドタンバカード。無料。45%で自分のオタカラが30%値上がり、30%で相手のお金が半分、20%で何も起きない、5%で時間停止`);
+      `ドタンバカード。無料。45%で自分のオタカラが4,000円値上がり、30%で相手のお金が半分、20%で何も起きない、5%で時間停止`);
     dNote.innerHTML=G.over?""
       :(interrupt&&interrupt.defender==="player")?`<b>割り込み！</b>今使う？見送っても残る`
       :(interrupt&&interrupt.defender==="enemy")?`<b>相手がドタンバを考えてる…</b>`
       :dReady?`<b>${dInfo.canBuy?"相手は買える！今が勝負":"引けた！無料で使える"}</b>`
-      :oppReady?`<b>相手がドタンバを持ってる！</b>`:"";
+      :oppReady?`<b>相手がドタンバを持ってる！</b>`
+      :dInfo.danger?`ドタンバ抽選は外れた。次は当たりやすい`
+      :dInfo.gapToThreshold<=3000?`相手があと${fmt(dInfo.gapToThreshold)}円でドタンバ抽選`:"";
   }
   /* 割り込み待ち：行動した側には毎回「確認中…（自分の番のまま）」と出す。
      守る側がCPUの時は、手札を漏らさないよう種類は出さない */
