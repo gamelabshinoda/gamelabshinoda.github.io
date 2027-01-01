@@ -2432,7 +2432,7 @@ html,body{overflow-x:clip}
 #stepCards .cardSummary{margin-top:14px;text-align:center}
 #stepCards .detailToggle{margin-top:12px}
 #stepCpu .castStrip{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;width:100%;max-width:360px}
-#stepCpu .castCard img{height:104px}
+#stepCpu .castCard img{height:176px;object-fit:contain;object-position:50% 50%!important;background:var(--face-bg,var(--char-color))}
 #stepCpu .castDiff{bottom:52px}
 #stepCpu .castName{font-size:20px}
 #stepCpu .castTrait{font-size:11.5px;padding-bottom:5px}
@@ -2599,7 +2599,7 @@ html,body{overflow-x:clip}
   #stepHome{gap:13px;padding-top:0}
   #stepHome .logo{width:min(68vw,262px)}
   .bigChoice{font-size:21px;padding:14px 12px}
-  #stepCpu .castCard img{height:82px}
+  #stepCpu .castCard img{height:138px}
   #stepCpu .castDiff{bottom:50px}
   .stepHead{margin:0 0 14px}
   .zone{padding:7px 11px 8px}
@@ -10898,7 +10898,7 @@ function updateTitle(){
   const stage=currentStage();
   const st=STAGES[stage-1];
   $("castStrip").innerHTML=STAGES.map((c,i)=>`
-    <button type="button" class="castCard${i===stage-1?" on":""}" style="--char-color:${c.color}"
+    <button type="button" class="castCard${i===stage-1?" on":""}" style="--char-color:${c.color};--face-bg:${c.bg}"
       data-opponent-stage="${i+1}"
       aria-pressed="${i===stage-1}"
       aria-label="対戦相手に${c.enemy}（${c.diff}・${c.trait}）を選ぶ${i===stage-1?"。選択中":""}">
