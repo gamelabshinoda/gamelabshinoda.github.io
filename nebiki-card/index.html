@@ -2687,6 +2687,15 @@ html,body{overflow-x:clip}
 .volRow span{width:64px;text-align:left}
 .volRow input{flex:1;min-width:0;height:36px;accent-color:#d94f70}
 .volRow b{width:52px;text-align:right}
+#resultScreen{padding-top:30px}
+#resultCard{padding:12px 14px 14px}
+#resultScreen.win #resultTitle{font-size:40px}
+.resultPortrait{width:72px}.resultPortrait img{height:78px}
+#resultItem{width:72px;height:94px}
+.resultRows .row{padding:5px 2px;font-size:14.5px}
+#unlockBox{margin-top:8px;padding:7px 10px}
+#unlockBox .cardChips span{font-size:12px;padding:3px 9px}
+#resultBtns .btn{padding:11px 10px}
 </style>
 </head>
 <body>
@@ -3725,9 +3734,14 @@ function resetInterruptLocal(){
 /* 守る側の決定を受け付け、待ち時間が終わってから確定させる */
 function decideInterrupt(use,silent,after){
   const pending=G&&G.pendingInterrupt;
-  if(!pending)return;
-  if(interruptDecision&&interruptDecision.seq===pending.seq)return;
-  interruptDecision={seq:pending.seq,use:!!use,silent:!!silent,after:after||null};
+  if(!pending){if(after)after(false,null);return}
+  if(interruptDecision&&interruptDecision.seq===pending.seq){
+    /* すでに決定済みでも、後処理（busy解除など）は必ず呼ぶ。
+       ここで捨てると賭けた直後に進行不能になる */
+    if(after)interruptDecision.afters.push(after);
+    return;
+  }
+  interruptDecision={seq:pending.seq,use:!!use,silent:!!silent,afters:after?[after]:[]};
   const remain=Math.max(0,(pending.waitUntil||0)-Date.now());
   if(interruptTimer)clearTimeout(interruptTimer);
   if(remain>0)interruptTimer=setTimeout(applyInterruptDecision,remain);
@@ -3820,8 +3834,31 @@ function applyInterruptDecision(){
   }
   render();
   settleInterruptPromise();
-  if(decision.after)decision.after(used,pending);
+  (decision.afters||[]).forEach(fn=>{try{fn(used,pending)}catch(e){}});
 }
+/* 進行不能防止の見張り：割り込み待ちが長すぎたら自動で見送り確定。
+   確認画面が出ている時は長め（30秒）、出ていない時は短め（8秒）。
+   自分の番でbusyのまま表示も待ちもない状態が続いたら解除する */
+let busySince=0;
+setInterval(()=>{
+  if(!G||G.over)return;
+  const pending=G.pendingInterrupt;
+  if(pending&&pending.createdAt&&!(PVP&&pending.defender!=="player")){
+    const limit=interruptPromptOpen?30000:8000;
+    if(Date.now()-pending.createdAt>limit&&!(interruptDecision&&interruptDecision.seq===pending.seq)){
+      if(interruptPromptOpen)closeModal();
+      decideInterrupt(false,true,()=>{
+        if(PVP)pvpAfterInterruptResolve(pending);
+        else{busy=false;render()}
+      });
+    }
+    return;
+  }
+  if(busy&&!PVP&&G.turnOwner==="player"&&!G.dotanbaInterrupt&&!actionCurrent){
+    if(!busySince)busySince=Date.now();
+    else if(Date.now()-busySince>8000){busy=false;busySince=0;render()}
+  }else busySince=0;
+},1000);
 /* 割り込み確認（守る側がプレイヤーの時）。大きく出して、ボタンで即決する */
 function openInterruptPrompt(pending){
   if(!pending||interruptPromptSeq===pending.seq)return;
