@@ -1176,11 +1176,11 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
   text-shadow:2px 2px 0 rgba(28,20,16,.8)}
 .shopGroupHead span{font-size:10px;font-weight:900;background:rgba(28,20,16,.72);
   border:2px solid #fffdf4;border-radius:999px;padding:0 7px;white-space:nowrap;line-height:1.5}
-#rerollBtn{flex:none;border:2.5px solid var(--ink);background:var(--gold);color:var(--ink);
+.rerollBtn{flex:none;border:2.5px solid var(--ink);background:var(--gold);color:var(--ink);
   border-radius:999px;font-family:inherit;font-weight:900;font-size:10.5px;line-height:1.3;
   padding:2px 6px;cursor:pointer;min-height:24px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
-#rerollBtn:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
-#rerollBtn:disabled{filter:grayscale(.75) brightness(.9);cursor:default}
+.rerollBtn:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+.rerollBtn:disabled{filter:grayscale(.75) brightness(.9);cursor:default}
 .shopRow{display:flex;gap:4px}
 .shopCard.mini{flex:1 1 0;min-width:0;padding:3px 2px 4px;border-width:2.5px;border-radius:11px;
   box-shadow:2.5px 2.5px 0 rgba(28,20,16,.85);cursor:pointer}
@@ -1427,7 +1427,7 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
 .shopShelfHead b{font-family:var(--poster);font-size:17px;letter-spacing:.04em;text-shadow:2px 2px 0 rgba(28,20,16,.8)}
 .shopShelfHead span{font-size:11px;font-weight:900;background:rgba(28,20,16,.72);border:2px solid #fffdf4;
   border-radius:999px;padding:1px 9px;white-space:nowrap}
-.shopShelfHead #rerollBtn{font-size:12px;padding:4px 10px;min-height:32px}
+.shopShelfHead .rerollBtn{font-size:12px;padding:4px 10px;min-height:32px}
 .shopPanelRow{display:flex;gap:7px;align-items:stretch}
 .shopCard.large{flex:1 1 0;min-width:0;padding:7px 5px 8px;border-radius:14px;cursor:pointer;
   box-shadow:3px 3px 0 rgba(28,20,16,.85)}
@@ -1516,6 +1516,20 @@ body{background:linear-gradient(90deg,#0b7d7d 0 25%,#c92432 25% 50%,#6a2b99 50% 
 .karmaBar{height:9px;background:#e6def2;box-shadow:inset 0 1px 3px rgba(60,30,90,.25)}
 .karmaNum{color:#7a5fc0;font-variant-numeric:tabular-nums}
 .karmaWarn{font-size:11px}
+/* カルマゲージ：詳細を開かなくても危なさが分かる常時表示。
+   自分・相手とも同じ大きさ。色は安全=紫→注意=橙→危険=赤 */
+#enemyZone .karmaRow,#playerZone .karmaRow{font-size:12.5px;opacity:1;gap:6px;margin-top:4px}
+.karmaLabel{white-space:nowrap}
+.karmaVal{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.karmaVal small{font-size:10.5px;opacity:.75}
+.karmaBar{min-width:36px;height:10px}
+.karmaBar i{background:#9b7ede}
+.karmaRow.lv1{color:#b97a00}.karmaRow.lv1 .karmaBar i{background:linear-gradient(90deg,#f5b921,#e07b00)}
+.karmaRow.lv2{color:#c62f22}.karmaRow.lv2 .karmaBar i{background:linear-gradient(90deg,#f0563f,#c62f22)}
+.karmaRow.lv3{color:#8f1d12}.karmaRow.lv3 .karmaBar i{background:linear-gradient(90deg,#d63a2f,#8f1d12)}
+.karmaInv{white-space:nowrap;font-variant-numeric:tabular-nums;padding:1px 8px;border-radius:999px;background:#efe9fa;color:#7a5fc0}
+.karmaRow.lv1 .karmaInv{background:#fff1d6;color:#9a5b00}
+.karmaRow.lv2 .karmaInv,.karmaRow.lv3 .karmaInv{background:#fde3e0;color:#b3261a}
 /* オタカラ欄 */
 .treasure{margin-top:7px;background:#fffdf6;border:2.5px solid #f3c1c6;border-radius:16px;
   padding:6px 10px 7px 6px;box-shadow:none}
@@ -2370,7 +2384,7 @@ html,body{overflow-x:clip}
 .sheet{box-shadow:inset 0 0 0 2px rgba(245,185,33,.65),8px 8px 0 rgba(28,20,16,.9),0 24px 48px rgba(60,30,0,.45)}
 .shopShelf{box-shadow:inset 0 0 0 2px rgba(255,217,77,.75),0 10px 22px rgba(60,30,0,.35)}
 .shopCard.large{box-shadow:inset 0 0 0 1.5px rgba(245,185,33,.55),3px 3px 0 rgba(28,20,16,.85),0 10px 20px rgba(60,30,0,.3)}
-#rerollBtn{box-shadow:inset 0 0 0 1.5px #fff3b0,0 3px 0 rgba(28,20,16,.8),0 8px 16px rgba(90,50,0,.35)}
+.rerollBtn{box-shadow:inset 0 0 0 1.5px #fff3b0,0 3px 0 rgba(28,20,16,.8),0 8px 16px rgba(90,50,0,.35)}
 #topBar .iconBtn,#turnLabel,#logBtn{box-shadow:inset 0 0 0 1.5px rgba(245,185,33,.6),0 6px 16px rgba(90,50,0,.24)}
 @media (max-width:360px){
   .treasure .tstatus{font-size:15px;padding:4px 9px}
@@ -2402,13 +2416,20 @@ html,body{overflow-x:clip}
 .stepTitle{flex:1;text-align:center;font-family:var(--poster);font-weight:900;font-size:30px;
   text-shadow:3px 3px 0 var(--gold)}
 .stepHeadSpacer{flex:none;width:44px}
-#stepCpu,#stepCardMode,#stepFriend{gap:16px}
+#stepCpu,#stepCards,#stepFriend{gap:16px}
+#stepCards .presetCol{display:flex;flex-direction:column;gap:12px;width:100%}
+#stepCards .presetCol button{position:relative;border:3.5px solid var(--ink);border-radius:16px;background:#fffdf4;font-family:inherit;font-weight:900;font-size:19px;padding:15px 12px;cursor:pointer;box-shadow:4px 4px 0 rgba(28,20,16,.85);color:var(--ink)}
+#stepCards .presetCol button small{display:block;font-size:12.5px;font-weight:900;color:#6b4a22;margin-top:3px}
+#stepCards .presetCol button.on{background:var(--teal);color:#fff}
+#stepCards .presetCol button.on small{color:#dff7f2}
+#stepCards .cardSummary{margin-top:14px;text-align:center}
+#stepCards .detailToggle{margin-top:12px}
 #stepCpu .castStrip{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;width:100%;max-width:360px}
 #stepCpu .castCard img{height:104px}
 #stepCpu .castDiff{bottom:52px}
 #stepCpu .castName{font-size:20px}
 #stepCpu .castTrait{font-size:11.5px;padding-bottom:5px}
-#stepCpu .bigChoice,#stepCardMode .bigChoice{max-width:340px}
+#stepCpu .bigChoice,#stepCards .bigChoice{max-width:340px}
 .stepLinks{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .stepLink{border:2.5px solid var(--ink);background:#fffdf4;border-radius:999px;
   font-family:inherit;font-weight:900;font-size:13.5px;padding:8px 16px;cursor:pointer;
@@ -2707,8 +2728,8 @@ html,body{overflow-x:clip}
   <div class="awning" id="awning"></div>
 
   <section class="screen on" id="titleScreen">
-    <button type="button" class="chip" id="soundBtnTitle" aria-label="音のオン・オフ" aria-pressed="true"
-      style="position:absolute;top:42px;right:12px;z-index:6;border:none;cursor:pointer;font-family:inherit;min-height:36px">♪ 音ON</button>
+    <button type="button" class="chip" id="soundBtnTitle" aria-label="音量調節を開く"
+      style="position:absolute;top:42px;right:12px;z-index:6;border:none;cursor:pointer;font-family:inherit;min-height:36px;min-width:44px">♪</button>
 
     <!-- 1画面で聞くのは1つだけ。最初は2つだけ -->
     <div class="step on" id="stepHome">
@@ -2717,7 +2738,7 @@ html,body{overflow-x:clip}
         <span class="tag">相手のオタカラを買えば勝ち！</span>
       </div>
       <div class="stepBtns">
-        <button type="button" class="btn bigChoice" id="cpuModeBtn">CPUとすぐ遊ぶ<small id="cpuModeSub">ミオ（やさしい）</small></button>
+        <button type="button" class="btn bigChoice" id="cpuModeBtn">CPUと遊ぶ<small id="cpuModeSub">相手とカードを選ぶ</small></button>
         <button type="button" class="btn teal bigChoice" id="pvpBtn">友達と遊ぶ<small id="pvpSub">合言葉で対戦</small></button>
         <button type="button" class="btn gold bigChoice" id="continueBtn" hidden>続きから</button>
       </div>
@@ -2736,9 +2757,8 @@ html,body{overflow-x:clip}
         <span class="stepHeadSpacer"></span>
       </div>
       <div class="castStrip" id="castStrip" role="group" aria-label="CPUの対戦相手を選ぶ。ミオはやさしい、サチはふつう、レイはつよい、カグラは最強"></div>
-      <button class="btn bigChoice" id="cpuBtn">この相手で遊ぶ<small id="cpuSub">ミオ（やさしい）</small></button>
+      <button class="btn bigChoice" id="cpuBtn">この相手で次へ<small id="cpuSub">ミオ（やさしい）</small></button>
       <div class="stepLinks">
-        <button type="button" class="stepLink" id="cardModeBtn">カード：徐々に増える ›</button>
         <button type="button" class="stepLink" id="nameBtn">名前：自分 ›</button>
       </div>
       <div class="nameInputRow" id="nameInputRow" hidden>
@@ -2746,24 +2766,17 @@ html,body{overflow-x:clip}
         <input id="playerNameInput" type="text" maxlength="10" autocomplete="off"
           placeholder="未入力なら「自分」" aria-label="自分の名前">
       </div>
-      <span class="chip" id="unlockChip">カード6種</span>
     </div>
 
-    <!-- カードの増え方：ここだけ聞く -->
-    <div class="step" id="stepCardMode">
+    <!-- 使うカード：ここだけ聞く。プリセットか、1枚ずつ選ぶ -->
+    <div class="step" id="stepCards">
       <div class="stepHead">
         <button type="button" class="backBtn" data-step="cpu" aria-label="相手選択に戻る">‹</button>
-        <div class="stepTitle">カードは？</div>
+        <div class="stepTitle">使うカードは？</div>
         <span class="stepHeadSpacer"></span>
       </div>
-      <div class="modeSwitch" role="group" aria-label="カードの増え方">
-        <div class="modeBtns col">
-          <button type="button" data-card-mode="gradual"><span class="modeRecommend">おすすめ</span>徐々に増える<small>勝つと新しいカード追加</small></button>
-          <button type="button" data-card-mode="all">最初から全部<small>全カードですぐ対戦</small></button>
-        </div>
-        <div class="modeNote" data-mode-note></div>
-      </div>
-      <button type="button" class="btn bigChoice" id="cardModeDoneBtn">これでOK</button>
+      <div id="cpuCardBody" style="width:100%;max-width:360px"></div>
+      <button type="button" class="btn bigChoice" id="cpuCardsDoneBtn">これで次へ</button>
     </div>
 
     <!-- 友達：作る／入るだけ。観戦は奥 -->
@@ -2812,7 +2825,7 @@ html,body{overflow-x:clip}
       <button type="button" id="speedBtn" aria-label="演出速度。いま1倍。タップで2倍に切り替え" aria-pressed="false">1倍</button>
       <button type="button" id="logBtn" aria-label="ログを開く">ログ</button>
       <button type="button" class="iconBtn" id="helpBtnGame" aria-label="ヘルプを開く">？</button>
-      <button class="iconBtn" id="soundBtn" aria-label="音のオン・オフ" aria-pressed="true">♪</button>
+      <button class="iconBtn" id="soundBtn" aria-label="音量調節を開く">♪</button>
     </div>
 
     <div id="waitBanner" role="status" aria-live="polite">
@@ -2986,7 +2999,7 @@ const PACKS=[
   cards:["discount","seed","tsuriage","scratch","field_gamble","common_reset"]},
  {name:"割引を伸ばすカード",learn:"割引を重ねて、一気に安くできる",
   cards:["matomegai","heiten","nebikirensa","field_shotengai","field_fukubukuro","sale","neageyokoku"]},
- {name:"相手とお金のカード",learn:"相手を止めたり、借金・投資・ギャンブルでお金を回せる。横取り・上前はねの割り込みと、割引を防ぐ鉄壁の値札も使える",
+ {name:"相手とお金のカード",learn:"相手を止めたり、借金・投資・ギャンブルでお金を回せる。横取り（共通棚から奪う）・上前はねの割り込みと、割引を防ぐ鉄壁の値札も使える",
   cards:["goudatsu","zaiko_oshitsuke","tefuda_arashi","yokodori","uwamae","nefuda_surikae","jama_na_kyaku","teppeki_nefuda","shakkin","toshi","keiba","pachinko","hoken","ryogae","kottouhin"]},
  {name:"複雑で強いカード",learn:"スキルや強い札。保険金・悪の帝王・スキル強奪・ネオニートもここ",
   cards:["coupon","haipin","torikaesu","kyuuryoubi","hanjo","mamori","nisatsu","field_tenbai","field_black","casino","takarakuji","golden_sale","destiny_jackpot","crown_raise","inga_ouhou","akumei","hokenkin","aku_no_teio","skill_goudatsu","neoneet"]},
@@ -3008,13 +3021,14 @@ const CARDS={
  toshi:{name:"投資",kind:"money",kindLabel:"お金",desc:"1,000円を3ターン預ける。戻る額は最大2,500円。20%で暴落して0円",w:7,buy:200,use:1000},
  nisatsu:{name:"偽札",kind:"money",kindLabel:"お金",desc:"お金+2,100円、カルマ+15。40%でバレて罰金最大1,600円・カルマ追加+10",w:6,buy:400,use:500},
  sale:{name:"セール",kind:"money",kindLabel:"お金",desc:"このターン、カードの購入額が半額（最大1,200円分まで）",w:5,buy:200,use:300},
- common_reset:{name:"共通の棚リセット",kind:"shop",kindLabel:"ショップ",desc:"共通の棚3枚を引き直す。0円。売れない",w:6,buy:0,use:0},
+ common_reset:{name:"共通の棚リセット",kind:"shop",kindLabel:"ショップ",desc:"共通の棚3枚を引き直す。2ターンに1回配られる",w:0,buy:0,use:100},
  neageyokoku:{name:"値上げ予告",kind:"attack",kindLabel:"妨害",desc:"次の値上げに+2,000円分（合計5,000円）",w:6,buy:200,use:300},
  ryogae:{name:"両替",kind:"money",kindLabel:"お金",desc:"他の手札を全部売る。1枚450円（タダの札・在庫の山は除く）",w:5,buy:100,use:200},
  field_shotengai:{name:"商店街フィールド",kind:"field",kindLabel:"場所",desc:"値引きが成功するたび500円もらう（1ターン1回）",w:4,buy:550,use:650},
  field_fukubukuro:{name:"福袋フィールド",kind:"field",kindLabel:"場所",desc:"毎ターン最初の1枚、購入額0円（その札は売れない）",w:4,buy:450,use:550},
  field_gamble:{name:"ギャンブルフィールド",kind:"field",kindLabel:"場所",desc:"ギャンブルの当たる確率+10%分（最大95%）",w:4,buy:300,use:400},
  field_black:{name:"ブラック企業",kind:"field",kindLabel:"場所",desc:"収入+600円。手札の上限4枚。カルマ+15／ターン",w:4,buy:500,use:600},
+ /* 骨董品：手札で温めるほど売値が上がるお金カード */
  kottouhin:{name:"骨董品",kind:"money",kindLabel:"お金",desc:"手札にある間、売値が毎ターン+200円（最大+1,000円）。使うと売値を受け取る",w:6,buy:450,use:50},
  haipin:{name:"廃品回収",kind:"money",kindLabel:"スキル",desc:"カードを売るたび+300円（最大1,800円）",w:6,buy:300,use:300},
  torikaesu:{name:"負けを取り返す",kind:"gamble",kindLabel:"スキル",desc:"外れるたび、次の当たる確率+5%分（最大+25%分。当たると0）",w:6,buy:250,use:250},
@@ -3029,7 +3043,7 @@ const CARDS={
  mamori:{name:"守りの構え",kind:"attack",kindLabel:"スキル",desc:"値上げを使うたび、次の値上げ+500円分（最大+1,000円分）",w:6,buy:250,use:300},
  zaiko_oshitsuke:{name:"在庫処分押し付け",kind:"attack",kindLabel:"妨害",desc:"相手に「在庫の山」2枚。入らない分は在庫へ。カルマ+10",w:5,buy:200,use:300},
  tefuda_arashi:{name:"手札荒らし",kind:"attack",kindLabel:"妨害",desc:"相手の手札1枚（裏向き）を選んで捨てさせる。カルマ+5",w:5,buy:300,use:300},
- yokodori:{name:"横取り",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手が買ったカードを、購入額+300円で横取りする。カルマ+5",shopDesc:"相手が買ったカードを横取りする割り込み札",w:2,buy:300,use:0},
+ yokodori:{name:"横取り",kind:"attack",kindLabel:"妨害",desc:"共通棚のカードを1枚選んで奪う。購入額+300円、カルマ+5",shopDesc:"共通棚から1枚選んで奪う",w:2,buy:300,use:0},
  uwamae:{name:"上前はね",kind:"attack",kindLabel:"妨害",desc:"【割り込み】相手のギャンブル当選の儲け30%をくすね、自分のオタカラが値上がり。カルマ+5",shopDesc:"相手のギャンブル当選の儲けをくすねる割り込み札",w:5,buy:300,use:300},
  nefuda_surikae:{name:"値札すり替え",kind:"attack",kindLabel:"妨害",desc:"相手の手札1枚（裏向き）の使用額を2倍にする（最大×8）。カルマ+5",shopDesc:"相手の手札1枚の使用額を2倍にする",w:5,buy:300,use:300},
  jama_na_kyaku:{name:"邪魔な客",kind:"attack",kindLabel:"妨害",desc:"相手は次のターン、ショップで買えない。カルマ+5",shopDesc:"相手の次のターンはショップで買えなくする",w:5,buy:300,use:300},
@@ -3177,6 +3191,13 @@ function sanitizeLogHtml(html){
 function namedHtml(html){return String(html).split("あなた").join(escHtml(myName()))}
 function namedText(text){return String(text).split("あなた").join(myName())}
 let cardMode="gradual"; /* "gradual"=徐々に増える / "all"=最初から全部。切り替えは次の対戦から反映 */
+let cpuCardSelection=null; /* CPU戦で1枚ずつ選んだ使うカード。nullならcardModeの範囲そのまま */
+let cpuCardsOpen=false; /* カード選択画面で1枚ずつの一覧を開いているか */
+function cpuPool(){
+  const ids=cpuCardSelection?[...cpuCardSelection].filter(id=>isShopCard(id)):[];
+  return ids.length?ids:poolForMode(cardMode);
+}
+function cpuEffectiveMode(){return cpuCardSelection&&cpuCardSelection.size?"custom":cardMode}
 /* ルームマッチで使えるカードの選択。この画面で保持し、CPU戦のカード範囲には影響しない */
 let pvpCardSelection=new Set(SHOP_CARD_IDS);
 /* CPUの相手は最初から4人全員選べる（タイトルの相手アイコンで選択）。
@@ -3187,7 +3208,7 @@ let selectedStage=1;
 let gradualUnlockStage=1;
 function currentStage(){return selectedStage}
 function poolForMode(mode){return mode==="all"?unlockedCards(4):unlockedCards(gradualUnlockStage)}
-function modeLabel(mode){return mode==="all"?"最初から全部":"徐々に増える"}
+function modeLabel(mode){return mode==="all"?"最初から全部":mode==="custom"?"選んだカード":"徐々に増える"}
 let G=null, busy=false, soundOn=true, audioCtx=null, lastResultText="", logs=[];
 /* 音量：BGMと効果音を分けて0〜1。端末に保存して次回も残る */
 const VOLUME_KEY="nebiki-volume-v1";
@@ -3233,6 +3254,15 @@ function skillStealValue(f,opp,skillId){
   return v;
 }
 /* CPUがスキル強奪で奪う1つ。一番価値の高いスキルを選ぶ */
+/* CPUの横取り：共通棚だけから、一番価値の高い札を選ぶ */
+function aiPickYokodoriTarget(){
+  const t=yokodoriTargets(G.enemy);
+  if(!t.length)return undefined;
+  return t.sort((a,b)=>{
+    const va=(G.commonShop[a]==="yokodori"?20:aiScore(G.commonShop[a]))-CARDS[G.commonShop[a]].buy/50;
+    const vb=(G.commonShop[b]==="yokodori"?20:aiScore(G.commonShop[b]))-CARDS[G.commonShop[b]].buy/50;
+    return vb-va})[0];
+}
 function aiPickStealSkill(){
   const skills=activeSkills(G.player);
   if(!skills.length)return null;
@@ -3281,7 +3311,7 @@ function genreIconHTML(genre){
 function logGenreOf(html){
   const t=String(html||"").replace(/<[^>]+>/g,"");
   if(/ドタンバ|時間停止/.test(t))return "dotanba";
-  if(/内容は秘密|専用棚だけを引き直した|専用棚を引き直した/.test(t))return "shop";
+  if(/内容は秘密|専用棚だけを引き直した|専用棚を引き直した|共通棚を引き直した/.test(t))return "shop";
   if(/強制捜査|ドロボー|使えない|持ち時間|時間切れ|ショップボタンを押すと|は「(?:黄金の壺|運命の宝石|値上げの王冠)」/.test(t))return "event";
   let best=null;
   for(const id of Object.keys(CARDS)){
@@ -3309,7 +3339,7 @@ function actionGenreOf(item){
 function newFighter(seed,income,treasure){return{seed,incomeBase:income||INCOME,price:BASE_PRICE,hand:[],field:null,treasure:treasure||"pot",
   passives:{coupon:false,haipin:false,torikaesu:false,kyuuryoubi:false,nebikirensa:false,hanjo:false,mamori:false,inga_ouhou:false,akumei:false,hokenkin:false,aku_no_teio:false,neoneet:false},haipinTotal:0,shield:0,obstructedSinceTurnStart:false,
   teppekiGuard:false,destinyDouble:false,crownIncome:0,ingaTotal:0,akumeiCount:0,akumeiTotal:0,hokenkinTotal:0,
-  discountChain:0,guardStance:0,zaikoStock:0,prosperity:0,usedDiscountThisTurn:false,usedTsuriageThisTurn:false,boughtThisTurn:false,
+  discountChain:0,guardStance:0,zaikoStock:0,resetStock:0,prosperity:0,usedDiscountThisTurn:false,usedTsuriageThisTurn:false,boughtThisTurn:false,
   couponSavedTotal:0,saleRemaining:0,fukuFreeUsed:false,shotengaiPaidThisTurn:false,momentum:0,
   neageBoost:false,debts:[],invests:[],pendingTax:0,gambleWin:0,tenbaiProfit:0,mood:"normal",turnsTaken:0,
   soldCount:0,missStreak:0,comeback:0,dotanbaChance:65,dotanbaReady:false,dotanbaRollTurn:-1,dotanbaResult:null,dotanbaUses:0,
@@ -3322,13 +3352,13 @@ function effectiveUseCost(f,id,entry){
   return use-Math.min(Math.ceil(use/2),couponRemaining(f));
 }
 function useCostText(id,f,entry){
-  if(id==="yokodori")return "割り込み時 購入額＋300円";
+  if(id==="yokodori")return "使う時 購入額＋300円";
   if(id==="uwamae")return `割り込み時 ${fmt(effectiveUseCost(f,id,entry))}円`;
   return `使う時 ${fmt(effectiveUseCost(f,id,entry))}円`;
 }
 /* 一覧タイル用の短い表示（見切れ防止） */
 function useCostShortText(id){
-  if(id==="yokodori")return "割り込み+300円";
+  if(id==="yokodori")return "購入額+300円";
   if(id==="uwamae")return `割り込み時 ${fmt(CARDS.uwamae.use)}円`;
   return `使用 <b>${fmt(CARDS[id].use)}円</b>`;
 }
@@ -3371,7 +3401,18 @@ function gambleBack(c,stake,f){
   const base=c.consolation?Math.round(stake*c.consolation/10)*10:0;
   return f&&f.treasure==="gem"?Math.max(base,Math.round(stake/2/10)*10):base;
 }
-function cardPlayCost(c,f,id,entry){return (f&&id?effectiveUseCost(f,id,entry):c.use*(entry&&entry.useMult?entry.useMult:1))+(isStakeGamble(c)?100:0)} /* ギャンブルは最低掛金100円も必要 */
+function cardPlayCost(c,f,id,entry){
+  if(id==="yokodori")return yokodoriMinCost(); /* 共通棚の一番安い札の購入額+300円 */
+  return (f&&id?effectiveUseCost(f,id,entry):c.use*(entry&&entry.useMult?entry.useMult:1))+(isStakeGamble(c)?100:0)} /* ギャンブルは最低掛金100円も必要 */
+/* 横取りで選べるのは共通棚だけ。相手の専用棚・手札は見せない */
+function yokodoriTargets(f){
+  if(!G||!G.commonShop||!f)return[];
+  return G.commonShop.map((id,i)=>id&&f.seed>=CARDS[id].buy+300?i:-1).filter(i=>i>=0);
+}
+function yokodoriMinCost(){
+  const ids=(G&&G.commonShop?G.commonShop:[]).filter(Boolean);
+  return ids.length?Math.min(...ids.map(id=>CARDS[id].buy))+300:300;
+}
 function refreshCouldUse(f){
   const opp=G?(f===G.player?G.enemy:G.player):null;
   if(f.hand.some((e,i)=>opp?!cardUseBlock(e.id,f,opp,i):f.seed>=cardPlayCost(CARDS[e.id],f,e.id,e)))
@@ -3686,7 +3727,7 @@ function useDotanba(isPlayer,roll){
    儲けの30%を引いて守る側のオタカラを値上げする。
    ルームマッチでは pendingInterrupt を同期し、守る側の画面で決めて返す。
    待ち時間の間、ターンの持ち時間は止まる（確定時にその分延ばす）。 */
-const INTERRUPT_IDS=["yokodori","uwamae"];
+const INTERRUPT_IDS=["uwamae"]; /* 横取りは割り込みではなく、自分の番に共通棚から選んで奪う札 */
 const INTERRUPT_WAIT_MS=1200;
 let interruptDecision=null;      /* {seq,use,silent,after} 守る側の決定 */
 let interruptTimer=null;
@@ -4000,9 +4041,13 @@ function cardUseBlock(id,f,opp,index){
   if(id==="jama_na_kyaku"&&opp&&opp.shopBlocked)
     return{short:"もう邪魔な客がいる",full:"相手にはもう邪魔な客がいる。次の相手のターンはショップで買えない"};
   if(INTERRUPT_IDS.includes(id))
-    return{short:"割り込み専用",full:id==="yokodori"
-      ?"横取りは割り込み専用。相手がショップでカードを買った時に確認が出る。自分の番には使えない"
-      :"上前はねは割り込み専用。相手のギャンブルが当たった時に確認が出る。自分の番には使えない"};
+    return{short:"割り込み専用",full:"上前はねは割り込み専用。相手のギャンブルが当たった時に確認が出る。自分の番には使えない"};
+  if(id==="yokodori"){
+    const shelf=(G&&G.commonShop?G.commonShop:[]).filter(Boolean);
+    if(!shelf.length)return{short:"共通棚が空",full:"共通棚にカードがないので横取りできない"};
+    if(!yokodoriTargets(f).length)
+      return{short:"お金不足",full:`共通棚から横取りするには最低${fmt(yokodoriMinCost())}円必要。あと${fmt(yokodoriMinCost()-f.seed)}円足りない`};
+  }
   if(PASSIVE_IDS.includes(id)&&hasPassive(f,id))
     return{short:"発動中",full:`スキル「${c.name}」は発動中`};
   if(id==="hoken"&&f.shield)
@@ -4072,7 +4117,7 @@ function dynamicNote(id,f,opp,entry){
     case "nisatsu":return `自分のお金<b>+2,100円</b>、カルマ<b>${f.karma}→${Math.min(100,f.karma+15)}</b>。バレると罰金（最大1,600円）・カルマ追加+10で合計+25（保険なら+15のまま）`;
     case "seed":return `使うと自分のお金<b>+1,000円</b>（使用額${fmt(effectiveUseCost(f,"seed"))}円を引いて実質<b>+${fmt(1000-effectiveUseCost(f,"seed"))}円</b>）`;
     case "shakkin":return `<b>3,000円</b>借りて、計<b>3,600円</b>返す。カルマ<b>${f.karma}→${Math.min(100,f.karma+10)}</b>。買う直前の不足を埋める札`;
-    case "common_reset":return `使うと共通の棚3枚を<b>全部引き直す</b>（売り切れの枠も）。購入額も使用額も<b>0円</b>。今の共通の棚：${G&&G.commonShop?G.commonShop.map(id=>id?CARDS[id].name:"売り切れ").join("・"):""}`;
+    case "common_reset":return `今の共通の棚：${G&&G.commonShop?G.commonShop.map(id=>id?CARDS[id].name:"売り切れ").join("・"):""}`;
     case "sale":return (f.saleRemaining||0)>0
       ?`【セール中】このターンは購入額が<b>半額</b>（あと<b>${fmt(f.saleRemaining)}円</b>まで節約できる）`
       :`使うと、このターンだけショップの購入額が<b>半額</b>になる（節約できる合計は最大1,200円）。福袋でタダの分には重ならない`;
@@ -4138,7 +4183,7 @@ function dynamicNote(id,f,opp,entry){
       if((f.momentum||0)>0)notes.push(`勢い<b>${f.momentum}</b>：次の払い戻しが<b>+${f.momentum*20}%</b>。外れると勢いは0に戻る`);
       else notes.push("当たると<b>勢い+1</b>（最大3）。次の払い戻しが勢い1につき20%増える（最大+60%）");
       return notes.join("<br>")}
-    case "yokodori":return `相手が買った直後に確認が出る。払う額は<b>購入額＋300円</b>。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
+    case "yokodori":return `共通棚から1枚選んで奪う。払う額は<b>購入額＋300円</b>。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
     case "uwamae":return `相手が当たった直後に確認が出る。見送れば札は残る。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`;
     case "nefuda_surikae":return opp
       ?`相手の手札は<b>${opp.hand.length}枚</b>。${opp.hand.length?"使うと裏向きのまま1枚選んで、そのカードの使用額を<b>2倍</b>にする（相手の画面では金額札が赤く×2表示）":"すり替える札がない"}。カルマ<b>${f.karma}→${Math.min(100,f.karma+5)}</b>`
@@ -4251,6 +4296,7 @@ function skillCapReached(f){return !!f&&activeSkills(f).length>=3}
 function shopPool(pool,f){
   if(!f)return pool;
   const p=pool.filter(id=>{
+    if(id==="common_reset")return false; /* リセットは2ターンに1回の配布だけ */
     if(PASSIVE_IDS.includes(id)&&(hasPassive(f,id)||skillCapReached(f)))return false;
     /* オタカラ専用札は、選んだオタカラに合う人の初期手札・専用棚にだけ出る */
     if(CARDS[id].treasure&&CARDS[id].treasure!==f.treasure)return false;
@@ -4281,6 +4327,7 @@ function drawCard(pool,f){pool=shopPool(pool,f);
 function commonPool(pool,fighters,turn){
   const bothCapped=fighters.length>=2&&fighters.every(f=>skillCapReached(f));
   const p=pool.filter(id=>{
+    if(id==="common_reset")return false; /* リセットは配布だけ。共通棚には出ない */
     if(PASSIVE_IDS.includes(id)&&fighters.length
        &&(fighters.every(f=>hasPassive(f,id))||bothCapped))return false;
     if(id==="toshi"&&(turn||1)>MAX_TURN-3)return false;
@@ -5476,18 +5523,25 @@ function priceDelta(key,current){
 /* 公開版のカード上部：名前・手札枚数・お金・毎ターン収入・カルマバー */
 function zoneHTML(name,f,isPlayer){
   const backs=isPlayer?"":`<span class="handBacks">${f.hand.map(()=>"<i></i>").join("")}<em>${f.hand.length}枚</em></span>`;
-  /* 常時出すのは名前・お金だけ。収入・カルマ・発動中はタップした窓で見る。
-     危ない時だけ1つ警告を出す */
+  /* 常時出すのは名前・お金・カルマ。収入・発動中はタップした窓で見る */
   const warn=f.stunned?"動けない":f.timeStop?"時間停止":f.shopBlocked?"買えない"
-    :hasPassive(f,"aku_no_teio")?`帝王まであと${Math.max(0,100-f.karma)}`
-    :f.karma>=35?`カルマ${f.karma}・捜査注意`:"";
+    :hasPassive(f,"aku_no_teio")?`帝王まであと${Math.max(0,100-f.karma)}`:"";
   const hasState=f.field||activeSkills(f).length||f.shield||f.teppekiGuard
-    ||f.destinyDouble||(f.saleRemaining||0)>0||(f.momentum||0)>0||f.karma>0;
+    ||f.destinyDouble||(f.saleRemaining||0)>0||(f.momentum||0)>0;
   const dot=warn?`<span class="stateDot warn">${warn}</span>`
     :hasState?`<span class="stateDot">状態 ›</span>`:"";
+  /* カルマゲージ：数字・色・次の強制捜査確率を1行で。詳細不要 */
+  const karma=Math.max(0,Math.min(100,f.karma||0));
+  const invPct=Math.round(nextInvestigationInfo(f).chance*100);
+  const lv=karma>=75?3:karma>=50?2:karma>=20?1:0;
+  const karmaRow=`<div class="karmaRow lv${lv}" role="img" aria-label="${isPlayer?"自分":"相手"}のカルマ${karma}。次の強制捜査は約${invPct}%">
+      <span class="karmaLabel">カルマ</span><span class="karmaVal">${karma}<small>/100</small></span>
+      <span class="karmaBar"><i style="width:${karma}%"></i></span>
+      <span class="karmaInv">捜査 ${invPct}%</span></div>`;
   return `<div class="nameRow"><span class="name">${name}</span>${backs}${dot}</div>
     <div class="seedRow"><span class="seedLabel">お金</span>
-      <span class="seedNum"><span class="countNum" data-count="seed-${isPlayer?"player":"enemy"}">${fmt(f.seed)}</span><small>円</small></span></div>`;
+      <span class="seedNum"><span class="countNum" data-count="seed-${isPlayer?"player":"enemy"}">${fmt(f.seed)}</span><small>円</small></span></div>
+    ${karmaRow}`;
 }
 /* オタカラはカード全幅。効果の札は意味が分かる文にする */
 function treasureHTML(f,opp,item,isPlayer,delta){
@@ -5640,7 +5694,8 @@ function render(){
   }
   renderShopBand();
   $("endBtn").disabled=busy||G.over||G.turnOwner!=="player"||!!G.pendingInterrupt;
-  $("handCount").textContent=`${G.player.hand.length}/${handMax(G.player)}枚${(G.player.zaikoStock||0)>0?`｜在庫${G.player.zaikoStock}枚`:""}`;
+  {const stock=(G.player.zaikoStock||0)+(G.player.resetStock||0);
+  $("handCount").textContent=`${G.player.hand.length}/${handMax(G.player)}枚${stock>0?`｜在庫${stock}枚`:""}`;}
   const hand=$("hand");hand.innerHTML="";
   if(!G.player.hand.length){
     hand.innerHTML=`<div id="handEmpty">手札なし。ショップへ</div>`;
@@ -5658,7 +5713,7 @@ function render(){
     el.style.animationDelay=(i*45/fxSpeed)+"ms";
     el.innerHTML=`${entry.free?`<span class="freeBadge">タダ</span>`:id==="kottouhin"?`<span class="ageBadge">売${fmt(sellPrice(G.player,entry))}円</span>`:INTERRUPT_IDS.includes(id)?`<span class="interruptBadge">割り込み</span>`:""}<div class="art">${cardArt(id)}</div>
       <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
-      <div class="ccost${entry.useMult>1?" surikae":""}">${id==="zaiko_yama"?(zaikoSellable(entry)?"売100円":"まだ売れない"):id==="yokodori"?"割り込み":id==="uwamae"?`割り込み${fmt(effectiveUseCost(G.player,id,entry))}円`:isStakeGamble(c)?`${fmt(cardPlayCost(c,G.player,id,entry))}円〜${entry.useMult>1?` ×${entry.useMult}`:""}`:`${fmt(effectiveUseCost(G.player,id,entry))}円${entry.useMult>1?` ×${entry.useMult}`:""}`}</div>`;
+      <div class="ccost${entry.useMult>1?" surikae":""}">${id==="zaiko_yama"?(zaikoSellable(entry)?"売100円":"まだ売れない"):id==="yokodori"?"共通棚から奪う":id==="uwamae"?`割り込み${fmt(effectiveUseCost(G.player,id,entry))}円`:isStakeGamble(c)?`${fmt(cardPlayCost(c,G.player,id,entry))}円〜${entry.useMult>1?` ×${entry.useMult}`:""}`:`${fmt(effectiveUseCost(G.player,id,entry))}円${entry.useMult>1?` ×${entry.useMult}`:""}`}</div>`;
     el.onclick=()=>{ /* 使えない札も詳細を開く。理由は詳細側に出し、使うボタンだけ無効 */
       hideHandBlock();openZoom(i);
     };
@@ -5670,7 +5725,7 @@ function render(){
   saveCpuGame(); /* 自分の番なら続きを残す（合言葉対戦は部屋側に残る） */
 }
 /* ================= モーダル（拡大・ショップ・フィールド・ログ） ================= */
-let modalBackToCards=false;let modalBackToPvp=false; /* カード詳細表示中は、×も外側タップも一覧に戻るだけ（一個ずつ閉じる） */
+let modalBackToCards=false;let modalBackToPvp=false;let modalBackToCpu=false; /* カード詳細表示中は、×も外側タップも一覧に戻るだけ（一個ずつ閉じる） */
 /* 横スクロール位置が残ると画面全体がずれて見える。詳細・ショップの
    開閉のたびに横位置を0へ戻し、ずれたままにならないようにする */
 function resetHorizontalScroll(){
@@ -5693,14 +5748,15 @@ function openModal(html,cls,closeAction){
   const backToCards=closeAction==="backToCards";
   modalBackToCards=backToCards;
   modalBackToPvp=closeAction==="backToPvpCards";
+  modalBackToCpu=closeAction==="backToCpuCards";
   sheet.innerHTML=(cls&&cls.includes("hasClose")
-    ?`<button class="modalClose" onclick="${backToCards?"backToCardList()":modalBackToPvp?"backToPvpCardSelect()":"closeModal()"}"
-      aria-label="${backToCards||modalBackToPvp?"選択に戻る":"閉じる"}">×</button>`:"")+html;
+    ?`<button class="modalClose" onclick="${backToCards?"backToCardList()":modalBackToPvp?"backToPvpCardSelect()":modalBackToCpu?"backToCpuCardSelect()":"closeModal()"}"
+      aria-label="${backToCards||modalBackToPvp||modalBackToCpu?"選択に戻る":"閉じる"}">×</button>`:"")+html;
   sheet.scrollTop=0;
   $("modal").classList.add("on");
   resetHorizontalScroll();
 }
-function closeModal(){shopPanelOpen=false;shopBoughtNote="";modalBackToCards=false;modalBackToPvp=false;interruptPromptOpen=false;modalLocked=false;zoomState=null;$("modal").classList.remove("on");resetHorizontalScroll()}
+function closeModal(){shopPanelOpen=false;shopBoughtNote="";modalBackToCards=false;modalBackToPvp=false;modalBackToCpu=false;interruptPromptOpen=false;modalLocked=false;zoomState=null;$("modal").classList.remove("on");resetHorizontalScroll()}
 window.closeModal=closeModal;
 let zoomStake=0;
 let zoomState=null; /* 開いている手札詳細 {index,id}。ボタンの有効表示を追随させる */
@@ -5733,6 +5789,7 @@ function refreshZoomButtons(){
     :block?handBlockShort(block,id)
     :noAction?"このターンは3枚使った"
     :cantPay?"お金が足りない"
+    :id==="yokodori"?"共通棚から横取り"
     :`${fmt(effUse+stake)}円で使う`;
   if(recycleBtn){
     const sellable=canSell(G.player,entry);
@@ -5790,7 +5847,7 @@ function openZoom(index){
     </div>
     <div class="costRow">
       ${id==="zaiko_yama"?`<span class="costPill">売値 <b>${sellable?"100円":"まだ売れない"}</b></span>`
-      :`<span class="costPill${entry.useMult>1?" surikae":""}">${INTERRUPT_IDS.includes(id)?useCostText(id,G.player,entry):`使う <b>${fmt(effUse)}円</b>${entry.useMult>1?`（×${entry.useMult}）`:""}`}</span>`}
+      :`<span class="costPill${entry.useMult>1?" surikae":""}">${(INTERRUPT_IDS.includes(id)||id==="yokodori")?useCostText(id,G.player,entry):`使う <b>${fmt(effUse)}円</b>${entry.useMult>1?`（×${entry.useMult}）`:""}`}</span>`}
       <span class="costPill">自分のお金 <b>${fmt(G.player.seed)}円</b></span>
     </div>
     ${PVP?`<p id="pvpTimerNote" style="color:#0a5a63;font-weight:900;text-align:center"></p>`:""}
@@ -5805,7 +5862,7 @@ function openZoom(index){
       <div class="stakeSummary" id="stakeSummary"></div>
     </div>`:`<div class="zoomBlock">掛金100円＋使用額${fmt(effUse)}円が必要</div>`):""}
     <button class="btn" id="zoomUse" ${viewOnly||noAction||waste?"disabled":""}>
-      ${viewOnly?"相手のターン":waste?handBlockShort(block,id):(noAction?"このターンは3枚使った":`${fmt(effUse)}円で使う`)}
+      ${viewOnly?"相手のターン":waste?handBlockShort(block,id):(noAction?"このターンは3枚使った":id==="yokodori"?"共通棚から横取り":`${fmt(effUse)}円で使う`)}
     </button>
     <div class="btnRow">
       <button class="btn ${isTenbai?"tenbai":"grey"}" id="recycleBtn" style="flex:1.35" ${sellable&&!viewOnly?"":"disabled"}>
@@ -5845,6 +5902,13 @@ function openZoom(index){
       if(busy||G.pendingInterrupt||G.turnOwner!=="player"||G.actions<=0){zoomReject(useBtn);return}
       if(cardUseBlock(entry.id,G.player,G.enemy,index)){zoomReject(useBtn);return}
       openTefudaPicker(index);
+      return;
+    }
+    /* 横取りは、共通棚だけを見せて1枚選んでから使う */
+    if(entry.id==="yokodori"){
+      if(busy||G.pendingInterrupt||G.turnOwner!=="player"||G.actions<=0){zoomReject(useBtn);return}
+      if(cardUseBlock(entry.id,G.player,G.enemy,index)){zoomReject(useBtn);return}
+      openYokodoriPicker(index);
       return;
     }
     /* スキル強奪は、相手の発動中スキル一覧から1つ選んでから使う */
@@ -5965,6 +6029,44 @@ function chooseSkillStealTarget(index,skillId){
   else{G.actions++;render()}
 }
 window.chooseSkillStealTarget=chooseSkillStealTarget;
+/* 横取りの対象選択。見せるのは共通棚だけ。
+   相手の自分専用棚と手札は見せない。やめたらカード詳細に戻る（消費しない） */
+function openYokodoriPicker(index){
+  const entry=G.player.hand[index];
+  if(!entry||entry.id!=="yokodori")return;
+  openModal(`
+    <h2>横取り</h2>
+    <p style="text-align:center;font-weight:900;color:#6b4a22">共通棚から横取り</p>
+    <div class="skillPickList" role="group" aria-label="共通棚から横取りする1枚を選ぶ">
+      ${G.commonShop.map((id,i)=>{
+        if(!id)return `<button type="button" class="skillPick" disabled aria-label="共通棚は売り切れ">
+          <span class="spBody"><span class="spName">売り切れ</span><span class="spDesc">補充待ち</span></span></button>`;
+        const c=CARDS[id],pay=c.buy+300,afford=G.player.seed>=pay;
+        return `<button type="button" class="skillPick" ${afford?"":"disabled"}
+          onclick="chooseYokodoriTarget(${index},${i})"
+          aria-label="共通棚の「${c.name}」を${fmt(pay)}円払って横取りする">
+          <span class="art">${cardArt(id)}</span>
+          <span class="spBody"><span class="spName">${c.name}<small>${fmt(pay)}円で奪う</small></span>
+          <span class="spDesc">${shopDesc(id)}</span></span>
+        </button>`}).join("")}
+    </div>
+    <div class="btnRow">
+      <button type="button" class="btn ghost" onclick="openZoom(${index})">やめる</button>
+    </div>`);
+}
+window.openYokodoriPicker=openYokodoriPicker;
+function chooseYokodoriTarget(index,shelfIndex){
+  const entry=G.player.hand[index];
+  if(!entry||entry.id!=="yokodori")return;
+  if(busy||G.over||G.turnOwner!=="player"||G.actions<=0)return;
+  if(cardUseBlock(entry.id,G.player,G.enemy,index))return;
+  if(!yokodoriTargets(G.player).includes(shelfIndex)){openYokodoriPicker(index);return}
+  sfx.cardUse();
+  closeModal();G.actions--;
+  if(playCard(index,true,0,shelfIndex))afterPlayerCard();
+  else{G.actions++;render()}
+}
+window.chooseYokodoriTarget=chooseYokodoriTarget;
 /* 自分専用の棚2枚だけを入れ替える。共通の棚は引き直しでは変わらない */
 function refreshPersonalShop(){
   G.personalShop=drawPersonalShop(G.pool,G.player);
@@ -6023,7 +6125,7 @@ function shopPanelHTML(){
     </div>
     <div class="shopShelf personalShelf">
       <div class="shopShelfHead"><b>自分専用の棚</b>${skillCapReached(G.player)?`<span>スキル上限</span>`:""}
-        <button type="button" id="rerollBtn" ${rrDisabled?"disabled":""}
+        <button type="button" class="rerollBtn" id="rerollBtn" ${rrDisabled?"disabled":""}
           aria-label="${cost===null?"引き直しはこのターン3回までで終了":`自分専用の棚2枚を引き直す。${cost===0?"無料":fmt(cost)+"円"}。あと${rrLeft}回`}">
           ${cost===null?"引き直し 終わり":cost===0?`引き直し 無料・あと${rrLeft}回`:`引き直し ${fmt(cost)}円・あと${rrLeft}回`}</button></div>
       <div class="shopPanelRow" id="personalShopRow">${(G.personalShop||[null,null])
@@ -6102,7 +6204,7 @@ function openShopDetail(kind,i){
     </div>
     <div class="costRow">
       <span class="costPill">買う <b>${fmt(price)}円</b>${info.free?"（タダ）":""}</span>
-      <span class="costPill">${INTERRUPT_IDS.includes(id)?useCostText(id,f):`使う <b>${fmt(effectiveUseCost(f,id))}円</b>${isStakeGamble(c)?"＋掛金":""}`}</span>
+      <span class="costPill">${(INTERRUPT_IDS.includes(id)||id==="yokodori")?useCostText(id,f):`使う <b>${fmt(effectiveUseCost(f,id))}円</b>${isStakeGamble(c)?"＋掛金":""}`}</span>
     </div>
     ${favNote?`<p style="text-align:center;font-weight:900;color:#b3261a;margin:10px 0 0">${favNote}</p>`:""}
     ${cant?`<div class="zoomBlock">${f.shopBlocked&&G.turnOwner==="player"?"邪魔な客で買えない":G.turnOwner!=="player"?"相手のターン":full?"手札がいっぱい":f.seed<price?`お金が${fmt(price-f.seed)}円足りない`:deadBuy?block.full:"確認中…"}</div>`
@@ -6149,16 +6251,8 @@ function buyShopCard(kind,i){
   if(id==="toshi"&&G.turn>MAX_TURN-3){sfx.bad();return} /* 戻る前に終わる投資は買わせない */
   if(f.seed<price||f.hand.length>=handMax(f)){sfx.bad();return}
   const before=snapState();
-  const boughtBefore=!!f.boughtThisTurn;
-  const hanjoApplied=hasPassive(f,"hanjo");
   applyPurchase(f,id);
   const commonResult=kind==="common"?markCommonSold(i):null;
-  /* 横取りの割り込み確認。持っているかどうかに関係なく毎回同じ
-     待ち時間を入れ、その間は「確認中…（自分の番のまま）」と出す */
-  createPendingInterrupt({type:"yokodori",defender:"enemy",actor:"player",
-    cardId:id,price,shelfKind:kind,handIndex:f.hand.length-1,
-    free:!!info.free,saleSaving:info.saleSaving||0,hanjoApplied,boughtBefore});
-  busy=true;
   if(kind!=="common")G.personalShop[i]=null;
   /* 購入音とかごは、行動パネルが出る瞬間に showBasketFx で合わせる */
   /* 購入も行動パネルで見せる。ルームマッチの専用棚は相手には伏せる */
@@ -6191,21 +6285,14 @@ function buyShopCard(kind,i){
       :`<b>【買った】あなた</b>は自分専用の棚の「${CARDS[id].name}」を${priceNote}。`,"player");
   }
   /* 購入してもショップから退出させない。続けて買えるよう開いたまま更新する。
-     閉じるのは×ボタンだけ。詳細から買った時は棚に戻る。
-     割り込み待ちの間は「確認中…（自分の番のまま）」と出し、確定してから結果を出す */
-  shopBoughtNote=`確認中…`;
+     閉じるのは×ボタンだけ。詳細から買った時は棚に戻る */
+  shopBoughtNote=`「${CARDS[id].name}」を買った！`
+    +(commonResult&&commonResult.instant?" 共通の棚が新しくなった":"");
   const wasShopPanel=shopPanelOpen&&$("sheet").classList.contains("shopSheet");
   const modalWasOpen=$("modal").classList.contains("on");
   render(); /* パネル表示中なら renderShopBand がスクロール位置を保って中身を更新する */
   if(modalWasOpen&&!wasShopPanel)openShopPanel();
-  if(PVP){pvpPush();return} /* 守る側の画面で決めて返ってくる */
-  cpuDecideInterrupt(used=>{
-    busy=false;
-    shopBoughtNote=used?`「${CARDS[id].name}」を横取りされた！`
-      :`「${CARDS[id].name}」を買った！`
-        +(commonResult&&commonResult.instant?" 共通の棚が新しくなった":"");
-    render();
-  });
+  if(PVP)pvpPush();
 }
 function effectsList(f,isPlayer){
   const tr=TREASURES[f.treasure];
@@ -6236,7 +6323,7 @@ function effectsList(f,isPlayer){
   if(f.timeStop)items.push(`<li>時間停止<small>次のターンは飛ぶ。収入なし</small></li>`);
   if(f.noUseStreak>=2)items.push(`<li>ドロボー接近<small>カードを使わないとお金を盗まれる</small></li>`);
   if(f.shield)items.push(`<li>保険<small>値上げ・強奪・罰金を1回防ぐ</small></li>`);
-  if((f.zaikoStock||0)>0)items.push(`<li>在庫<small>「在庫の山」${f.zaikoStock}枚。空きができたら手札へ</small></li>`);
+  if((f.zaikoStock||0)+(f.resetStock||0)>0)items.push(`<li>在庫<small>${[f.zaikoStock?`「在庫の山」${f.zaikoStock}枚`:"",f.resetStock?`リセット${f.resetStock}枚`:""].filter(Boolean).join("・")}。空きができたら手札へ</small></li>`);
   if(f.teppekiGuard)items.push(`<li>鉄壁の値札<small>相手の次の割引を無効にする</small></li>`);
   if(f.destinyDouble)items.push(`<li>運命の大当たり<small>次の当選で払い戻し2倍</small></li>`);
   if((f.crownIncome||0)>0)items.push(`<li>王冠の大値上げ<small>収入+${fmt(f.crownIncome)}円</small></li>`);
@@ -6293,7 +6380,7 @@ let helpInBattle=false;
 const GLOSSARY=[
  ["相手のオタカラ","赤い表示。買えば勝ち。"],
  ["自分のオタカラ","青い表示。買われたら負け。"],
- ["共通の棚","両者で取り合う3枚。買うと相手は買えない。"],
+ ["共通の棚","両者で取り合う3枚。買うと相手は買えない。自分のターンに1回、無料で引き直せる。"],
  ["自分専用の棚","自分だけの2枚。引き直しは1ターン3回まで。"],
  ["出やすいカード","自分のオタカラに合う札。3倍出やすい。"],
  ["割り込み","相手の行動時に使う札。"],
@@ -6341,7 +6428,7 @@ function helpModeStage(){
 }
 function cardLocked(packIndex){
   const {mode,stage}=helpModeStage();
-  return mode!=="all"&&packIndex>=stage;
+  return mode==="gradual"&&packIndex>=stage;
 }
 /* カード一覧のカテゴリ。1枚の札は1つのカテゴリに入る。
    スキルの札はスキルに入れる。フィールドは場所 */
@@ -6471,7 +6558,7 @@ function openCardDetail(id){
     </div>
     <div class="costRow">
       <span class="costPill">買う <b>${fmt(c.buy)}円</b></span>
-      <span class="costPill">${INTERRUPT_IDS.includes(id)?useCostText(id,null):`使う <b>${fmt(c.use)}円</b>`}</span>
+      <span class="costPill">${(INTERRUPT_IDS.includes(id)||id==="yokodori")?useCostText(id,null):`使う <b>${fmt(c.use)}円</b>`}</span>
       ${c.rarity?`<span class="costPill">掛金 <b>100〜${fmt(c.maxStake)}円</b></span>`:""}
     </div>
     ${locked?`<p style="text-align:center;font-weight:900;color:#b3261a">未解放。勝つと使える</p>`:""}
@@ -6486,7 +6573,7 @@ window.openCardDetail=openCardDetail;
    タップしたらそのまま対戦開始（入口を重くしない） */
 function openTreasureSelect(){
   if(PVP){pvpRenderPick();return}
-  $("pickBackBtn").textContent="‹ 相手選択に戻る";
+  $("pickBackBtn").textContent="‹ カード選択に戻る";
   const pickTitle=document.querySelector("#treasureScreen .pickTitle");
   if(pickTitle)pickTitle.textContent="自分のオタカラを選べ";
   const pickSub=document.querySelector("#treasureScreen .pickSub");
@@ -6525,19 +6612,20 @@ function chooseTreasure(id){
 window.chooseTreasure=chooseTreasure;
 function startGame(treasureId){
   const stage=currentStage();
-  const st=STAGES[stage-1],pool=poolForMode(cardMode);
+  const st=STAGES[stage-1],pool=cpuPool();
   const myTreasure=TREASURES[treasureId]?treasureId:selectedTreasure;
   selectedTreasure=myTreasure;
   /* 先手有利対策：ステージ1・2はプレイヤー先攻固定、ステージ3以降はランダム。
      後攻に足す側で、後攻ボーナスは初期お金+800円だけ */
   const first=stage<=2?"player":(Math.random()<.5?"player":"enemy");
-  G={stage,cardMode,pool,playerAvatar:playerChar(cpuAvatar)?cpuAvatar:PLAYER_CHARS[0].id,enemyAvatar:null,
+  G={stage,cardMode:cpuEffectiveMode(),pool,playerAvatar:playerChar(cpuAvatar)?cpuAvatar:PLAYER_CHARS[0].id,enemyAvatar:null,
      playerItem:TREASURES[myTreasure],enemyItem:TREASURES[st.treasure],
      player:newFighter(5000,INCOME,myTreasure),enemy:newFighter(st.seed,st.income,st.treasure),
      turn:1,ply:0,actions:3,turnOwner:first,first,over:false,emperor:null,dotanbaInterrupt:null,
      pendingInterrupt:null,interruptSeq:0,lastInterruptResult:null,
      commonShop:[],commonRefillAt:[null,null,null],commonInstantRefillPly:-1,
-     personalShop:[],enemyPersonalShop:[],rerollCount:0,enemyRerollCount:0};
+     personalShop:[],enemyPersonalShop:[],rerollCount:0,enemyRerollCount:0,
+     commonRerollUsed:false,enemyCommonRerollUsed:false};
   const second=first==="player"?"enemy":"player";
   const secondF=second==="player"?G.player:G.enemy;
   secondF.seed+=800; /* 後攻ボーナス */
@@ -6760,6 +6848,21 @@ function playEffect(id,f,opp,isPlayer,targetIndex){
       const warn=addKarma(f,5);
       bigFx("値札すり替え！！",`${target}の「${CARDS[victim.id].name}」の使用額が×${victim.useMult}になった（カルマ+5）`,2);
       return `<b>${who}</b>は値札すり替えを使い、${target}の手札を裏向きのまま1枚選んだ。選ばれた「<b>${CARDS[victim.id].name}</b>」の使用額が<b>×${victim.useMult}</b>になった。カルマ+5。${warn}`}
+    case "yokodori":{
+      /* 共通棚から1枚選んで奪う。相手の専用棚・手札には触れない。
+         プレイヤーは選んだ枠、CPUは一番価値の高い枠（aiPickYokodoriTarget） */
+      const targets=yokodoriTargets(f);
+      const ti=targets.includes(targetIndex)?targetIndex:targets[0];
+      if(ti===undefined)return `<b>${who}</b>は横取りを使ったが、共通棚に奪えるカードがなかった。`;
+      const stolenId=G.commonShop[ti],pay=CARDS[stolenId].buy+300;
+      f.seed-=pay;
+      const sold=markCommonSold(ti);
+      f.hand.push({id:stolenId,paid:pay});
+      markObstructed(opp); /* 共通棚の札を先に奪われた */
+      const warn=addKarma(f,5);
+      bigFx("横取り！！",`共通棚から『${CARDS[stolenId].name}』を奪った（${fmt(pay)}円・カルマ+5）`,2);
+      return `<b>${who}</b>は<b>横取り</b>！共通棚の「<b>${CARDS[stolenId].name}</b>」を<b>${fmt(pay)}円</b>（購入額${fmt(CARDS[stolenId].buy)}円＋追加300円）で奪い、自分の手札に入れた。${target}はもうこのカードを買えない。カルマ+5。${warn}`
+        +(sold&&sold.instant?`共通の棚が<b>0枚</b>になったので、新しい3枚に<b>即リセット</b>された。`:"")}
     case "jama_na_kyaku":{
       opp.shopBlocked=true;opp.shopBlockNoted=false;markObstructed(opp);
       const warn=addKarma(f,5);
@@ -6827,7 +6930,7 @@ function playEffect(id,f,opp,isPlayer,targetIndex){
     case "common_reset":{
       G.commonShop=newCommonShop(G.pool,[G.player,G.enemy],G.turn);
       G.commonRefillAt=[null,null,null];
-      bigFx("共通棚リセット！！",`${who}は共通の棚3枚を引き直した`,2);
+      bigFx("共通棚が引き直された！！",`${who}が共通の棚3枚を引き直した`,2);
       return `<b>${who}</b>は共通棚リセットを使い、共通の棚3枚を全部引き直した。新しい共通の棚は「${G.commonShop.map(id=>CARDS[id].name).join("」「")}」。`}
     case "sale":{f.saleRemaining=1200;bigFx("セール！！",`${who}はこのターン、購入額が半額`,2);
       return `<b>${who}</b>はセールを使った。このターンはショップの購入額が<b>半額</b>になる（節約できる合計は最大1,200円）。`}
@@ -6931,6 +7034,14 @@ function refillZaikoStock(f){
   }
   return moved;
 }
+/* 配られたリセットが手札に入らなかった分は在庫へ。空きができたら補充 */
+function refillResetStock(f){
+  let moved=0;
+  while((f.resetStock||0)>0&&f.hand.length<handMax(f)){
+    f.resetStock--;f.hand.push({id:"common_reset",paid:0,age:0,free:true});moved++;
+  }
+  return moved;
+}
 function startTurnEffects(f,opp,isPlayer){
   const msgs=[],who=isPlayer?"あなた":"相手";
   f.usedThisTurn=false;f.couldUseThisTurn=false;
@@ -6941,6 +7052,13 @@ function startTurnEffects(f,opp,isPlayer){
   f.hand.forEach(e=>{if(e.id==="zaiko_yama"||f.turnsTaken>0)e.age=(e.age||0)+1});
   const stocked=refillZaikoStock(f);
   if(stocked)msgs.push(`${who}の在庫から「在庫の山」<b>${stocked}枚</b>が手札に補充された。`);
+  refillResetStock(f);
+  if(f.turnsTaken%2===1){ /* 2ターンに1回、両者にリセットカードを無料配布 */
+    if(f.hand.length<handMax(f)){f.hand.push({id:"common_reset",paid:0,age:0,free:true});
+      msgs.push(`${who}にリセットカードが配られた。`)}
+    else{f.resetStock=(f.resetStock||0)+1;
+      msgs.push(`${who}のリセットカードは在庫へ回った。`)}
+  }
   f.shopBlockNoted=false; /* 邪魔な客の表示はそのターンに1回 */
   f.saleRemaining=0; /* セールはそのターンだけ */
   if(f.turnsTaken>0){
@@ -7039,7 +7157,7 @@ function playCard(index,isPlayer,stake,targetIndex){
   const sfxBefore=sfxSeq;
   fxCapture={};
   let msg=playEffect(id,f,opp,isPlayer,targetIndex);
-  refillZaikoStock(f);refillZaikoStock(opp); /* 空きができたら在庫から補充 */
+  refillZaikoStock(f);refillZaikoStock(opp);refillResetStock(f);refillResetStock(opp); /* 空きができたら在庫から補充 */
   const captured=fxCapture;fxCapture=null;
   if((PASSIVE_IDS.includes(id)||id==="skill_goudatsu")&&activeSkills(f).length===3){
     msg+=`スキルが<b>3つ</b>になったので、${isPlayer?"あなた":"相手"}の専用棚に新しいスキルは出ない。`;
@@ -7248,18 +7366,32 @@ function openMoreMenu(){
       <button class="btn ghost" onclick="openHelp('cards',false)">カード</button>
       <button class="btn ghost" onclick="openHelp('glossary',false)">ヘルプ</button>
       <button class="btn ghost" onclick="openHistory()">履歴</button>
-      <button class="btn ghost" onclick="openVolume()">音量</button>
     </div>
     <button class="btn" onclick="closeModal()">閉じる</button>`,"hasClose");
 }
 window.openMoreMenu=openMoreMenu;
+function syncSoundBtns(){
+  const t=$("soundBtn"),tt=$("soundBtnTitle");
+  if(t)t.textContent=soundOn?"♪":"×";
+  if(tt)tt.textContent=soundOn?"♪":"×";
+  const tg=$("soundToggleBtn");
+  if(tg){tg.textContent=soundOn?"音ON（タップでOFF）":"音OFF（タップでON）";
+    tg.setAttribute("aria-pressed",String(soundOn))}
+}
+function toggleSound(){
+  soundOn=!soundOn;syncSoundBtns();
+  if(soundOn){warmFileSfx();startBgm();sfx.coin()}else stopBgm();
+}
+window.toggleSound=toggleSound;
 function openVolume(){
   const row=(kind,label,val)=>`<label class="volRow"><span>${label}</span>
     <input type="range" min="0" max="100" step="5" value="${Math.round(val*100)}"
       aria-label="${label}の音量" oninput="setVolume('${kind}',this.value)">
     <b id="${kind}VolVal">${Math.round(val*100)}%</b></label>`;
   openModal(`<h2>音量</h2>`+row("bgm","BGM",bgmVolume)+row("sfx","効果音",sfxVolume)
-    +`<button class="btn" onclick="closeModal()">閉じる</button>`,"hasClose");
+    +`<button type="button" class="btn ghost" id="soundToggleBtn" aria-pressed="${soundOn}"
+        onclick="toggleSound()">${soundOn?"音ON（タップでOFF）":"音OFF（タップでON）"}</button>
+      <button class="btn" onclick="closeModal()">閉じる</button>`,"hasClose");
 }
 window.setVolume=setVolume;window.openVolume=openVolume;
 function openHistory(){
@@ -7794,7 +7926,10 @@ function aiScoreBase(id){
     case "mamori":return hasPassive(f,"mamori")?0:28+fav+early*2+(f.hand.some(e=>e.id==="tsuriage")?14:0);
     case "zaiko_oshitsuke":return 22+fav+p.hand.length*4; /* 2枚＋溢れても在庫へ回る */
     case "tefuda_arashi":return p.hand.length===0?0:18+fav+p.hand.length*5+(p.hand.length>=4?8:0)+(danger?10:0)-karmaPenalty/2;
-    case "yokodori":return f.hand.some(e=>e.id==="yokodori")?14:30+fav+early*2-karmaPenalty/2;
+    case "yokodori":{const t=yokodoriTargets(f);
+      if(!t.length)return f.hand.some(e=>e.id==="yokodori")?0:16;
+      const best=Math.max(...t.map(i=>G.commonShop[i]==="yokodori"?20:aiScoreBase(G.commonShop[i])));
+      return 14+best*.55-karmaPenalty/2}
     case "uwamae":return f.hand.some(e=>e.id==="uwamae")?14:28+fav+(p.treasure==="gem"?12:0)+early*2-karmaPenalty/2;
     case "nefuda_surikae":return p.hand.length===0?0:18+fav+p.hand.length*5+(danger?8:0)-karmaPenalty/2;
     case "jama_na_kyaku":return p.shopBlocked?0:27+fav+(p.hand.length<=2?12:p.hand.length<=3?6:0)+(danger?8:0)-karmaPenalty/2;
@@ -8175,16 +8310,9 @@ async function aiShop(extraBuys){
     }
     if(!best)break;
     const before=snapState();
-    const boughtBefore=!!f.boughtThisTurn;
-    const hanjoApplied=hasPassive(f,"hanjo");
     const bought=applyPurchase(f,best.id);
     const aiCommonResult=best.kind==="common"?markCommonSold(best.index):null;
     if(best.kind!=="common")G.enemyPersonalShop[best.index]=null;
-    /* 横取りの割り込み確認。毎回同じ待ち時間を入れる */
-    createPendingInterrupt({type:"yokodori",defender:"player",actor:"enemy",
-      cardId:best.id,price:bought.info.price,shelfKind:best.kind,
-      handIndex:f.hand.length-1,free:!!bought.info.free,
-      saleSaving:bought.info.saleSaving||0,hanjoApplied,boughtBefore});
     const buyPanel=best.kind==="common"
       ?showAction({actor:"enemy",
         title:`${enemyName()}が『${CARDS[best.id].name}』を買った！`,
@@ -8214,7 +8342,6 @@ async function aiShop(extraBuys){
         :`<b>【買った】相手</b>は自分の専用棚でカードを1枚買った。内容は秘密。`,"enemy");
     }
     render();await buyPanel;
-    await awaitPlayerInterrupt(); /* 横取り確認（持っていない時も同じ待ち時間） */
     if(!G||G.over)return;
   }
 }
@@ -8345,6 +8472,7 @@ function turnStartPanelMs(msgs,f){
 async function startPlayerTurn(){
   G.turnOwner="player";G.actions=3;busy=false;resetTurnActionCounts("player");
   G.rerollCount=0; /* 自分専用棚の引き直しは1ターン3回まで（無料→300円→600円） */
+  G.commonRerollUsed=false; /* 旧データ互換。共通棚はリセットカードでのみ引き直す */
   if(consumeTimeStop(G.player,"player")){ /* 時間停止：収入も行動もなしで丸ごと飛ぶ */
     busy=true;
     toast(`<b>時間停止。</b>あなたのターンは丸ごと飛んだ。収入も入らない。`,"event");
@@ -8421,7 +8549,7 @@ async function aiTurn(){
   if(!G||G.over)return;
   busy=true;G.turnOwner="enemy";closeModal();
   G.actions=3;G._enemyActed=0;resetTurnActionCounts("enemy");
-  G.enemyRerollCount=0;
+  G.enemyRerollCount=0;G.enemyCommonRerollUsed=false;
   if(consumeTimeStop(G.enemy,"enemy")){ /* 時間停止：収入も行動もなしで丸ごと飛ぶ */
     G._enemyActed=2; /* 終了時の「何もしなかった」とは言わない */
     toast(`<b>時間停止。</b>相手のターンは丸ごと飛んだ。収入も入らない。`,"event");
@@ -8545,7 +8673,8 @@ async function aiTurn(){
     const playedId=G.enemy.hand[best].id;
     const playedEntry=G.enemy.hand[best];
     const played=playCard(best,false,isStakeGamble(CARDS[playedId])?aiStake(playedId,playedEntry):0,
-      playedId==="skill_goudatsu"?aiPickStealSkill():undefined);
+      playedId==="skill_goudatsu"?aiPickStealSkill()
+      :playedId==="yokodori"?aiPickYokodoriTarget():undefined);
     if(!played)break;
     await lastActionPromise; /* 行動パネルを読み終わってから次へ */
     await awaitPlayerInterrupt(); /* 上前はね確認（持っていない時も同じ待ち時間） */
@@ -9195,6 +9324,7 @@ function pvpSanitizeState(state){
       f.discountChain=Math.max(0,Math.min(1000,num(f.discountChain,0)));
       f.guardStance=Math.max(0,Math.min(1000,num(f.guardStance,0)));
       f.zaikoStock=Math.max(0,Math.min(20,Math.round(num(f.zaikoStock,0))));
+      f.resetStock=Math.max(0,Math.min(20,Math.round(num(f.resetStock,0))));
       f.prosperity=Math.max(0,Math.min(320,num(f.prosperity,0)));
       f.shopBlocked=!!f.shopBlocked;f.shopBlockNoted=!!f.shopBlockNoted;
       f.shotengaiPaidThisTurn=!!f.shotengaiPaidThisTurn;
@@ -9219,6 +9349,8 @@ function pvpSanitizeState(state){
     while(g.shops[role].length<2)g.shops[role].push(null);
     g.rerollFree=g.rerollFree||{};
     g.rerollFree[role]=!!g.rerollFree[role];
+    g.commonRerollUsed=g.commonRerollUsed||{};
+    g.commonRerollUsed[role]=!!g.commonRerollUsed[role];
     g.rerollCount=g.rerollCount||{};
     g.rerollCount[role]=Math.max(0,Math.min(3,
       Number.isFinite(g.rerollCount[role])?Math.round(g.rerollCount[role])
@@ -9283,6 +9415,8 @@ function pvpBuildLocalG(){
     commonInstantRefillPly:Number.isFinite(g.commonInstantRefillPly)?g.commonInstantRefillPly:-1,
     personalShop:g.shops[role]||[null,null],enemyPersonalShop:[null,null],
     rerollCount:(g.rerollCount&&g.rerollCount[role])||0,enemyRerollCount:0,
+    commonRerollUsed:!!(g.commonRerollUsed&&g.commonRerollUsed[role]),
+    enemyCommonRerollUsed:!!(g.commonRerollUsed&&g.commonRerollUsed[opp]),
     dotanbaInterrupt:g.dotanbaInterrupt
       ?{defender:g.dotanbaInterrupt.defender===role?"player":"enemy",deadline:g.dotanbaInterrupt.deadline}
       :null,
@@ -9309,6 +9443,7 @@ function pvpSyncLocalToState(){
   /* 自分専用の棚は自分の分だけ書き、共通の棚は両画面で同じ状態を共有する */
   g.shops[role]=G.personalShop;
   g.rerollCount=g.rerollCount||{};g.rerollCount[role]=G.rerollCount||0;
+  g.commonRerollUsed=g.commonRerollUsed||{};g.commonRerollUsed[role]=!!G.commonRerollUsed;
   g.rerollFree=g.rerollFree||{};g.rerollFree[role]=(G.rerollCount||0)>0;
   g.commonShop=G.commonShop;g.commonRefillAt=G.commonRefillAt;
   g.commonInstantRefillPly=Number.isFinite(G.commonInstantRefillPly)?G.commonInstantRefillPly:-1;
@@ -9711,6 +9846,7 @@ function pvpStartGame(){
     pendingInterrupt:null,interruptSeq:0,lastInterruptResult:null,
     fighters,shops,commonShop,commonRefillAt:[null,null,null],commonInstantRefillPly:-1,
     rerollFree:{host:false,guest:false},rerollCount:{host:0,guest:0},
+    commonRerollUsed:{host:false,guest:false},
     logs:[],lastFx:null,fxSeq:0,logSeq:0,lastAction:null,actionSeq:0};
   state.phase="playing";
   state.rematch={host:false,guest:false};
@@ -9738,7 +9874,7 @@ async function pvpProcessTurnStart(seq){
   if(!PVP||!G||PVP.processingTurnStart||PVP.processedTurnStartSeq===seq)return;
   PVP.processedTurnStartSeq=seq;PVP.processingTurnStart=true;busy=true;
   if($("zoomUse"))closeModal(); /* 相手の番に読んでいた手札詳細は閉じて、自分の番を知らせる */
-  G.turnOwner="player";G.actions=3;G.rerollCount=0;resetTurnActionCounts("player");
+  G.turnOwner="player";G.actions=3;G.rerollCount=0;G.commonRerollUsed=false;resetTurnActionCounts("player");
   if(consumeTimeStop(G.player,"player")){ /* 時間停止：収入も行動もなしで丸ごと飛ぶ */
     if(PVP.state&&PVP.state.game){
       PVP.state.game.turnStartFor=null;
@@ -10491,6 +10627,93 @@ window.cancelRandomMatch=cancelRandomMatch;
 window.randomGoCpu=randomGoCpu;
 
 /* ================= 画面まわり ================= */
+/* CPUの使うカード選択。プリセット4つ＋1枚ずつ（詳細も見れる）。
+   徐々に増える／最初から全部は今までの解放の仕組みそのまま */
+function cpuPresetState(){
+  if(!cpuCardSelection)return cardMode;
+  for(const key of["discount","gamble"]){
+    const ids=pvpPresetIds(key);
+    if(ids.length===cpuCardSelection.size&&ids.every(id=>cpuCardSelection.has(id)))return key;
+  }
+  return "custom";
+}
+function setCpuPreset(key){
+  if(key==="gradual"||key==="all"){cardMode=key;cpuCardSelection=null}
+  else cpuCardSelection=new Set(pvpPresetIds(key));
+  renderCpuCardStep(true);
+}
+window.setCpuPreset=setCpuPreset;
+function toggleCpuCardsOpen(){cpuCardsOpen=!cpuCardsOpen;renderCpuCardStep(true)}
+window.toggleCpuCardsOpen=toggleCpuCardsOpen;
+function toggleCpuCard(id){
+  if(!isShopCard(id))return;
+  const next=new Set(cpuPool());
+  if(next.has(id))next.delete(id);else next.add(id);
+  if(next.size===0){showToastHtml("使うカードが0種では対戦できません。");return}
+  cpuCardSelection=next;
+  renderCpuCardStep(true);
+}
+window.toggleCpuCard=toggleCpuCard;
+function cpuCardTilesHTML(){
+  const pool=new Set(cpuPool());
+  return SHOP_CARD_IDS.map(id=>{
+    const c=CARDS[id],on=pool.has(id);
+    return `<div class="pvpTileWrap"><button type="button" class="cardTile pvpTile ${cardClass(id)}${on?" on":" off"}"
+      aria-pressed="${on}" onclick="toggleCpuCard('${id}')"
+      aria-label="${c.name}を${on?"使わない":"使う"}。購入${fmt(c.buy)}円、${useCostText(id,null)}">
+      <span class="pvpState">${on?"使う":"使わない"}</span>
+      <span class="kind">${c.kindLabel}</span>${c.treasure?`<br><span class="rarity">${TREASURES[c.treasure].name}専用</span>`:c.rarity?`<br><span class="rarity">${c.rarity.split(" ")[0]}</span>`:""}
+      <div class="art">${cardArt(id)}</div>
+      <div class="cname ${c.name.length>=7?"long":""}">${c.name}</div>
+      <div class="ccosts">購入 <b>${fmt(c.buy)}円</b><br>${useCostShortText(id)}</div>
+    </button><button type="button" class="pvpDetailBtn" onclick="openCpuCardDetail('${id}')"
+      aria-label="${c.name}の詳細を見る">詳細</button></div>`;
+  }).join("");
+}
+function renderCpuCardStep(keepScroll){
+  const body=$("cpuCardBody");if(!body)return;
+  const y=keepScroll?$("titleScreen").scrollTop:0;
+  const cur=cpuPresetState(),pool=cpuPool();
+  const presets=[
+    ["gradual","徐々に増える",`おすすめ｜今は${poolForMode("gradual").length}種・勝つと追加`],
+    ["all","最初から全部",`全${SHOP_CARD_IDS.length}種`],
+    ["discount","割引バトル",`${pvpPresetIds("discount").length}種`],
+    ["gamble","ギャンブル大会",`${pvpPresetIds("gamble").length}種`],
+  ];
+  body.innerHTML=`<div class="presetCol" role="group" aria-label="使うカードのプリセット">`
+    +presets.map(([key,label,sub])=>`<button type="button" class="${cur===key?"on":""}"
+      aria-pressed="${cur===key}" onclick="setCpuPreset('${key}')">${label}<small>${sub}</small></button>`).join("")
+    +`</div>
+    <div class="cardSummary"><b>使うカード ${pool.length} / ${SHOP_CARD_IDS.length}種</b>${cur==="custom"?"（カスタム）":""}</div>
+    <button type="button" class="detailToggle" aria-expanded="${cpuCardsOpen}"
+      onclick="toggleCpuCardsOpen()">${cpuCardsOpen?"カード選択を閉じる":"カードを1枚ずつ選ぶ"}</button>`
+    +(cpuCardsOpen?`<div class="cardGrid" style="margin-top:10px">${cpuCardTilesHTML()}</div>`:"");
+  if(keepScroll)$("titleScreen").scrollTop=y;
+}
+/* CPUのカード選択の詳細。閉じたら選択画面に戻る */
+function openCpuCardDetail(id){
+  if(!isShopCard(id))return;
+  const c=CARDS[id],on=cpuPool().includes(id);
+  openModal(`
+    <div class="bigCard ${cardClass(id)}">
+      <span class="kind">${c.kindLabel}</span>
+      <div class="art">${cardArt(id)}</div>
+      <div class="cname">${c.name}</div>
+      <div class="cdesc">${c.desc}</div>
+    </div>
+    <div class="costRow">
+      <span class="costPill">買う <b>${fmt(c.buy)}円</b></span>
+      <span class="costPill">${(INTERRUPT_IDS.includes(id)||id==="yokodori")?useCostText(id,null):`使う <b>${fmt(c.use)}円</b>`}</span>
+      ${c.rarity?`<span class="costPill">掛金 <b>100〜${fmt(c.maxStake)}円</b></span>`:""}
+      <span class="costPill">${on?"いま使う":"いま使わない"}</span>
+    </div>
+    <div class="btnRow">
+      <button type="button" class="btn teal" onclick="backToCpuCardSelect()">選択に戻る</button>
+    </div>`,"hasClose","backToCpuCards");
+}
+window.openCpuCardDetail=openCpuCardDetail;
+function backToCpuCardSelect(){closeModal();showStep("cards")}
+window.backToCpuCardSelect=backToCpuCardSelect;
 function setCardMode(mode){
   if(mode!=="gradual"&&mode!=="all")return;
   cardMode=mode; /* 対戦中でも切り替えられる。反映は次の対戦から */
@@ -10514,7 +10737,8 @@ function saveCpuGame(){
     pool:G.pool,playerAvatar:G.playerAvatar,turn:G.turn,ply:G.ply,actions:G.actions,first:G.first,
     player:G.player,enemy:G.enemy,commonShop:G.commonShop,commonRefillAt:G.commonRefillAt,
     commonInstantRefillPly:G.commonInstantRefillPly,personalShop:G.personalShop,
-    enemyPersonalShop:G.enemyPersonalShop,rerollCount:G.rerollCount,logs:logs.slice(-60),
+    enemyPersonalShop:G.enemyPersonalShop,rerollCount:G.rerollCount,
+    commonRerollUsed:!!G.commonRerollUsed,logs:logs.slice(-60),
     playerName,gradualUnlockStage,selectedStage,selectedTreasure,turnActionCounts}))}catch(e){}
 }
 function loadCpuSave(){
@@ -10524,6 +10748,22 @@ function loadCpuSave(){
 function clearCpuSave(){try{localStorage.removeItem(CPU_SAVE_KEY)}catch(e){}}
 function resumeCpuGame(){
   const d=loadCpuSave();if(!d)return;
+  /* プールに無い札は続きデータからも取り除く。
+     手札にあった分は払った額を戻し、棚は売り切れ扱いにする */
+  d.pool=(d.pool||[]).filter(id=>isShopCard(id));
+  if(!d.pool.length)d.pool=poolForMode(d.cardMode==="all"?"all":"gradual");
+  for(const f of[d.player,d.enemy]){
+    if(!f)continue;
+    f.hand=(f.hand||[]).filter(e=>{
+      if(isShopCard(e.id)||e.id==="zaiko_yama")return true;
+      f.seed=(f.seed||0)+(e.paid||0);return false});
+  }
+  const cleanShelf=a=>(a||[]).map(id=>id&&isShopCard(id)?id:null);
+  d.commonShop=cleanShelf(d.commonShop);
+  d.personalShop=cleanShelf(d.personalShop);
+  d.enemyPersonalShop=cleanShelf(d.enemyPersonalShop);
+  cpuCardSelection=d.cardMode==="custom"?new Set(d.pool):null;
+  if(d.cardMode==="gradual"||d.cardMode==="all")cardMode=d.cardMode;
   endRandomSearch();pvpResetLocal();
   playerName=d.playerName||"";$("playerNameInput").value=playerName;
   gradualUnlockStage=d.gradualUnlockStage||1;selectedStage=d.selectedStage||d.stage;
@@ -10535,7 +10775,8 @@ function resumeCpuGame(){
     interruptSeq:0,lastInterruptResult:null,commonShop:d.commonShop||[],
     commonRefillAt:d.commonRefillAt||[null,null,null],
     commonInstantRefillPly:d.commonInstantRefillPly,personalShop:d.personalShop||[],
-    enemyPersonalShop:d.enemyPersonalShop||[],rerollCount:d.rerollCount||0,enemyRerollCount:0};
+    enemyPersonalShop:d.enemyPersonalShop||[],rerollCount:d.rerollCount||0,enemyRerollCount:0,
+    commonRerollUsed:!!d.commonRerollUsed,enemyCommonRerollUsed:false};
   logs=d.logs||[];logFilter="all";busy=false;
   turnActionCounts=d.turnActionCounts||{player:{buy:0,use:0,sell:0},enemy:{buy:0,use:0,sell:0}};
   prevPrices={player:null,enemy:null};priceFx={player:null,enemy:null};
@@ -10547,6 +10788,7 @@ function showStep(name){
   const id="step"+name.charAt(0).toUpperCase()+name.slice(1);
   document.querySelectorAll("#titleScreen .step").forEach(s=>s.classList.toggle("on",s.id===id));
   $("titleScreen").scrollTop=0;
+  if(name==="cards")renderCpuCardStep();
 }
 window.showStep=showStep;
 function updateTitle(){
@@ -10569,9 +10811,7 @@ function updateTitle(){
     btn.addEventListener("click",()=>selectOpponent(Number(btn.getAttribute("data-opponent-stage"))));
   });
   $("cpuSub").textContent=`${st.short}（${st.diff}）`;
-  $("cpuModeSub").textContent=`${st.short}（${st.diff}）｜1タップで開始`;
-  $("unlockChip").textContent=`カード${poolForMode(cardMode).length}種`;
-  $("cardModeBtn").textContent=`カード：${modeLabel(cardMode)} ›`;
+  $("cpuModeSub").textContent=`${st.short}（${st.diff}）｜相手とカードを選ぶ`;
   $("nameBtn").textContent=`名前：${playerName||"自分"} ›`;
   const save=PVP?null:loadCpuSave(),cont=$("continueBtn");
   if(cont){cont.hidden=!save;
@@ -10579,15 +10819,7 @@ function updateTitle(){
   $("pvpSub").textContent=PVP?(PVP.random?`ランダム対戦｜${pvpPhaseLabel()}`
       :`合言葉「${PVP.code}」｜${pvpPhaseLabel()}`)
     :`合言葉で対戦`;
-  document.querySelectorAll("[data-card-mode]").forEach(btn=>{
-    const on=btn.getAttribute("data-card-mode")===cardMode;
-    btn.classList.toggle("on",on);
-    btn.setAttribute("aria-pressed",String(on));
-  });
-  document.querySelectorAll("[data-mode-note]").forEach(el=>{
-    el.textContent=cardMode==="all"?`全${unlockedCards(4).length}種`
-      :`カード${unlockedCards(gradualUnlockStage).length}種${gradualUnlockStage<4?"｜勝つと追加":""}`;
-  });
+
 }
 function cardChipsHTML(ids,locked){
   return `<div class="cardChips">`+ids.map(id=>
@@ -10650,7 +10882,7 @@ function openPvpCardDetail(id){
     </div>
     <div class="costRow">
       <span class="costPill">買う <b>${fmt(c.buy)}円</b></span>
-      <span class="costPill">${INTERRUPT_IDS.includes(id)?useCostText(id,null):`使う <b>${fmt(c.use)}円</b>`}</span>
+      <span class="costPill">${(INTERRUPT_IDS.includes(id)||id==="yokodori")?useCostText(id,null):`使う <b>${fmt(c.use)}円</b>`}</span>
       ${c.rarity?`<span class="costPill">掛金 <b>100〜${fmt(c.maxStake)}円</b></span>`:""}
       <span class="costPill">${on?"いま使う":"いま使わない"}</span>
     </div>
@@ -10766,21 +10998,17 @@ function init(){
   nameInput.value=playerName;
   nameInput.addEventListener("input",()=>{playerName=nameInput.value.trim().slice(0,10);updateTitle()});
   updateTitle();
-  document.querySelectorAll("[data-card-mode]").forEach(btn=>{
-    btn.onclick=()=>{setCardMode(btn.getAttribute("data-card-mode"))};
-  });
-  /* Xから開いたら1タップで対戦開始。相手・カード・オタカラはおすすめ／前回のまま。
-     変えたい人だけ「相手を選ぶ」から細かく選べる */
-  $("cpuModeBtn").onclick=()=>{endRandomSearch();pvpResetLocal();clearCpuSave();chooseTreasure(selectedTreasure)};
+
+  /* CPUと遊ぶ→相手選択→使うカード選択→オタカラ選択。1画面で聞くのは1つだけ */
+  $("cpuModeBtn").onclick=()=>{endRandomSearch();if(PVP)pvpResetLocal();updateTitle();showStep("cpu")};
   $("continueBtn").onclick=()=>resumeCpuGame();
-  $("cardModeBtn").onclick=()=>showStep("cardMode");
-  $("cardModeDoneBtn").onclick=()=>showStep("cpu");
+  $("cpuCardsDoneBtn").onclick=()=>{endRandomSearch();pvpResetLocal();openTreasureSelect()};
   $("nameBtn").onclick=()=>{const r=$("nameInputRow");r.hidden=!r.hidden;
     if(!r.hidden)$("playerNameInput").focus()};
   document.querySelectorAll("[data-step]").forEach(b=>{
     b.onclick=()=>showStep(b.getAttribute("data-step"))});
-  $("cpuBtn").onclick=()=>{endRandomSearch();pvpResetLocal();openTreasureSelect()};
-  $("pickBackBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}updateTitle();show("titleScreen");showStep("cpu")};
+  $("cpuBtn").onclick=()=>showStep("cards");
+  $("pickBackBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}updateTitle();show("titleScreen");showStep("cards")};
   $("pvpBtn").onclick=()=>{if(PVP){openPvp();return}showStep("friend")};
   $("friendCreateBtn").onclick=()=>setPvpEntryMode("create");
   $("friendJoinBtn").onclick=()=>setPvpEntryMode("join");
@@ -10799,16 +11027,9 @@ function init(){
   $("quitBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}if(busy)return;clearCpuSave();G=null;hideActionFx();resetNumberFx();closeModal();updateTitle();show("titleScreen");showStep("home")};
   applyFxSpeed();
   $("speedBtn").onclick=()=>{setFxSpeed(fxSpeed===1?2:1);sfx.coin()};
-  const syncSoundBtns=()=>{
-    $("soundBtn").textContent=soundOn?"♪":"×";
-    $("soundBtn").setAttribute("aria-pressed",String(soundOn));
-    $("soundBtnTitle").textContent=soundOn?"♪ 音ON":"× 音OFF";
-    $("soundBtnTitle").setAttribute("aria-pressed",String(soundOn));
-  };
-  const toggleSound=()=>{soundOn=!soundOn;syncSoundBtns();
-    if(soundOn){warmFileSfx();startBgm();sfx.coin()}else stopBgm()};
-  $("soundBtn").onclick=toggleSound;
-  $("soundBtnTitle").onclick=toggleSound;
+  syncSoundBtns();
+  $("soundBtn").onclick=()=>openVolume();
+  $("soundBtnTitle").onclick=()=>openVolume();
   /* BGMはタイトル画面から鳴らす。自動再生が止められた場合は最初の操作で開始する */
   const kickBgm=e=>{
     if(e.target&&e.target.closest&&e.target.closest("#soundBtn,#soundBtnTitle"))return;
@@ -10850,7 +11071,7 @@ function init(){
   /* ショップは×ボタンだけで閉じる。カード詳細は外側タップでも一覧に戻るだけ */
   $("modal").addEventListener("click",e=>{
     if(e.target.id!=="modal"||shopPanelOpen||interruptPromptOpen||modalLocked)return;
-    if(modalBackToCards)backToCardList();else if(modalBackToPvp)backToPvpCardSelect();else closeModal();
+    if(modalBackToCards)backToCardList();else if(modalBackToPvp)backToPvpCardSelect();else if(modalBackToCpu)backToCpuCardSelect();else closeModal();
   });
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PVP)pvpHeartbeat()});
 }
