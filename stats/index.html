@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ゲーム表示回数</title>
+<style>body{font-family:sans-serif;margin:16px;background:#f6f9ff;color:#223}h1{font-size:20px}table{border-collapse:collapse;width:100%;max-width:640px;background:#fff}th,td{border:1px solid #ccd;padding:8px;text-align:right}th:first-child,td:first-child{text-align:left}button{padding:8px 16px;margin:8px 0}p{font-size:13px;color:#556}</style>
+</head><body>
+<h1>ゲーム表示回数</h1>
+<button onclick="load()">更新</button>
+<table><thead><tr><th>ゲーム</th><th>今日</th><th>直近7日</th><th>累計</th></tr></thead>
+<tbody id="rows"><tr><td colspan="4">読み込み中…</td></tr></tbody></table>
+<p>2027-01-01に計測開始。開かれた回数の目安で、確認アクセスや再読み込みも含む。</p>
+<script>
+var KEY="AIzaSyDY71TQNCOEaKTIhnTN6vnzma4s0P2Deog";
+var GAMES=[
+ ["hub","ゲーム置き場"],["nebiki-card","値引き王カード"],["senryu-ouza","みんなで六歌仙"],
+ ["enadori-battle","エナドリ納期バトル"],["icedance","氷上ペアライン"],
+ ["glitch-runner","バグ走破 GLITCH RUNNER"],["wankosoba","年越しわんこそば"]
+];
+function ymd(offset){
+  var d=new Date(Date.now()+9*3600*1000-offset*86400000);
+  return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0");
+}
+var token=null;
+function auth(){
+  if(token)return Promise.resolve(token);
+  return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+KEY,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({returnSecureToken:true})
+  }).then(function(r){return r.json()}).then(function(a){token=a.idToken;return token});
+}
+function count(game,suffix){
+  return auth().then(function(t){
+    var base="https://firestore.googleapis.com/v1/projects/icedance-pairline/databases/(default)/documents/rooms/analytics-"+game+"-"+suffix+"/players";
+    var total=0;
+    function page(next){
+      var url=base+"?pageSize=1000"+(next?"&pageToken="+encodeURIComponent(next):"");
+      return fetch(url,{headers:{"Authorization":"Bearer "+t}})
+        .then(function(r){return r.json()})
+        .then(function(j){
+          total+=(j.documents||[]).length;
+          if(j.nextPageToken)return page(j.nextPageToken);
+          return total;
+        }).catch(function(){return total});
+    }
+    return page(null);
+  });
+}
+function load(){
+  document.getElementById("rows").innerHTML='<tr><td colspan="4">読み込み中…</td></tr>';
+  Promise.all(GAMES.map(function(g){
+    var jobs=[count(g[0],ymd(0)),count(g[0],"total")];
+    for(var i=0;i<7;i++)jobs.push(count(g[0],ymd(i)));
+    return Promise.all(jobs).then(function(v){
+      var week=v.slice(2).reduce(function(a,b){return a+b},0);
+      return "<tr><td>"+g[1]+"</td><td>"+v[0]+"</td><td>"+week+"</td><td>"+v[1]+"</td></tr>";
+    });
+  })).then(function(rows){document.getElementById("rows").innerHTML=rows.join("")});
+}
+load();
+</script></body></html>
