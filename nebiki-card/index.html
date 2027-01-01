@@ -2721,7 +2721,6 @@ html,body{overflow-x:clip}
         <button type="button" class="btn teal bigChoice" id="pvpBtn">友達と遊ぶ<small id="pvpSub">合言葉で対戦</small></button>
         <button type="button" class="btn gold bigChoice" id="continueBtn" hidden>続きから</button>
       </div>
-      <button type="button" class="stepLink" id="cpuSelectBtn">相手を選ぶ ›</button>
       <button type="button" class="stepLink" id="moreBtn">その他 ›</button>
       <div class="homeFoot">
         <div class="credit">BGM:MusMus｜効果音：効果音ラボ</div>
@@ -7244,6 +7243,7 @@ function setVolume(kind,val){
 function openMoreMenu(){
   openModal(`<h2>その他</h2>
     <div class="menuList">
+      <button class="btn ghost" onclick="closeModal();showStep('cpu')">相手を選ぶ</button>
       <button class="btn ghost" onclick="openHelp('how',false)">遊び方</button>
       <button class="btn ghost" onclick="openHelp('cards',false)">カード</button>
       <button class="btn ghost" onclick="openHelp('glossary',false)">ヘルプ</button>
@@ -10772,7 +10772,6 @@ function init(){
   /* Xから開いたら1タップで対戦開始。相手・カード・オタカラはおすすめ／前回のまま。
      変えたい人だけ「相手を選ぶ」から細かく選べる */
   $("cpuModeBtn").onclick=()=>{endRandomSearch();pvpResetLocal();clearCpuSave();chooseTreasure(selectedTreasure)};
-  $("cpuSelectBtn").onclick=()=>showStep("cpu");
   $("continueBtn").onclick=()=>resumeCpuGame();
   $("cardModeBtn").onclick=()=>showStep("cardMode");
   $("cardModeDoneBtn").onclick=()=>showStep("cpu");
