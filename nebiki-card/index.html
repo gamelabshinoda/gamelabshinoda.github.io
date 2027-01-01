@@ -2695,6 +2695,32 @@ html,body{overflow-x:clip}
 #hand .card .art{width:30px}
 #turnLabel{font-size:13.5px}
 
+/* 残り時間（合言葉対戦は残り秒、CPU戦は残りターン）と残り使用枚数。
+   新しい行は作らず、上のタブと手札ラベルの中だけで数字と色で見せる。
+   残り20秒以下は上のタブがゆっくり点滅。割り込み確認中（時間停止）は
+   青く止めて、確認の15秒表示と混ざらないようにする */
+#turnLabel{display:flex;align-items:baseline;justify-content:center;gap:1px;
+  min-height:40px;padding:4px 6px;color:#0a6a74}
+#turnLabel b{font-size:25px;line-height:1;font-variant-numeric:tabular-nums}
+#turnLabel small{font-size:11px;font-weight:900}
+#turnLabel.enemy{color:#8a7a63}
+#turnLabel.warn{color:#d97706}
+#turnLabel.danger{color:#b3261a;animation:tlBlink 1s ease-in-out infinite}
+@keyframes tlBlink{0%,100%{background:#fffdf4}50%{background:#ffd9d2}}
+#turnLabel.paused{color:#1b4f9c;background:#dbeafe;animation:none}
+@media (prefers-reduced-motion:reduce){
+  #turnLabel.danger{animation:none;background:#ffd9d2}}
+#playsLeft{display:inline-flex;align-items:center;gap:5px;color:#e4572e}
+#playsLeft b{font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+#playsLeft small{font-size:11px;font-weight:900;margin-left:-3px}
+#playsLeft.enemy{color:#9a8a76}
+#playsLeft.none{color:#b3261a}
+.tlPips{display:inline-flex;gap:3px}
+.tlPips i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);
+  background:#fffdf6;box-sizing:border-box}
+.tlPips i.on{background:#e4572e}
+#playsLeft.enemy .tlPips i.on{background:#9a8a76}
+
 #continueBtn{font-size:19px;padding:12px 10px}
 #stepHome:has(#continueBtn:not([hidden])){gap:12px;padding-top:0}
 #stepHome:has(#continueBtn:not([hidden])) .logo{width:min(66vw,258px)}
@@ -2828,7 +2854,7 @@ html,body{overflow-x:clip}
     <!-- 上部：戻る・ターン表示・ログ・音 -->
     <div id="topBar">
       <button class="iconBtn" id="quitBtn" aria-label="戻る">‹</button>
-      <div id="turnLabel">1/14｜あと3枚</div>
+      <div id="turnLabel"><b id="tlTimeNum">14</b><small id="tlTimeUnit">ターン</small></div>
       <button type="button" id="speedBtn" aria-label="演出速度。いま1倍。タップで2倍に切り替え" aria-pressed="false">1倍</button>
       <button type="button" id="logBtn" aria-label="ログを開く">ログ</button>
       <button type="button" class="iconBtn" id="helpBtnGame" aria-label="ヘルプを開く">？</button>
@@ -2880,7 +2906,7 @@ html,body{overflow-x:clip}
     <div id="interruptNote" role="status" aria-live="polite"></div>
 
     <div id="handWrap">
-      <div id="handLabel"><span>手札</span><span id="thiefWarn" style="color:#b3261a"></span><span id="handCount"></span></div>
+      <div id="handLabel"><span>手札</span><span id="playsLeft"><span class="tlPips" id="tlPips"><i class="on"></i><i class="on"></i><i class="on"></i></span><b id="tlPlaysNum">3</b><small>枚</small></span><span id="thiefWarn" style="color:#b3261a"></span><span id="handCount"></span></div>
       <div id="handBlockNote" role="alert"></div>
       <div id="hand"></div>
     </div>
@@ -3028,7 +3054,7 @@ const CARDS={
  toshi:{name:"投資",kind:"money",kindLabel:"お金",desc:"1,000円を3ターン預ける。戻る額は最大2,500円。20%で暴落して0円",w:7,buy:200,use:1000},
  nisatsu:{name:"偽札",kind:"money",kindLabel:"お金",desc:"お金+2,100円、カルマ+15。40%でバレて罰金最大1,600円・カルマ追加+10",w:6,buy:400,use:500},
  sale:{name:"セール",kind:"money",kindLabel:"お金",desc:"このターン、カードの購入額が半額（最大1,200円分まで）",w:5,buy:200,use:300},
- common_reset:{name:"共通の棚リセット",kind:"shop",kindLabel:"ショップ",desc:"共通の棚3枚を引き直す。2ターンに1回配られる",w:0,buy:0,use:100},
+ common_reset:{name:"共通の棚リセット",kind:"shop",kindLabel:"ショップ",desc:"共通の棚3枚を引き直す。2ターンに1回配られる",w:0,buy:0,use:0},
  neageyokoku:{name:"値上げ予告",kind:"attack",kindLabel:"妨害",desc:"次の値上げに+2,000円分（合計5,000円）",w:6,buy:200,use:300},
  ryogae:{name:"両替",kind:"money",kindLabel:"お金",desc:"他の手札を全部売る。1枚450円（在庫の山は除く）",w:5,buy:100,use:200},
  field_shotengai:{name:"商店街フィールド",kind:"field",kindLabel:"場所",desc:"値引きが成功するたび500円もらう（1ターン1回）",w:4,buy:550,use:650},
@@ -3066,7 +3092,7 @@ const CARDS={
  inga_ouhou:{name:"因果応報",kind:"attack",kindLabel:"スキル",desc:"妨害するたび+300円",shopDesc:"妨害するたびお金+300円もらえるスキル",w:5,buy:400,use:400},
  akumei:{name:"悪名",kind:"attack",kindLabel:"スキル",desc:"妨害するたび、自分のオタカラ+500円（上限30,000円）",shopDesc:"妨害するたび自分のオタカラが500円値上がりするスキル",w:5,buy:400,use:400},
  hokenkin:{name:"保険金",kind:"money",kindLabel:"スキル",desc:"相手の割引を防ぐたび、防いだ額の50%をもらう",shopDesc:"割引を防ぐたび、防いだ額の50%をもらう",w:5,buy:400,use:400},
- aku_no_teio:{name:"悪の帝王",kind:"attack",kindLabel:"スキル",desc:"カルマ100で相手のオタカラを奪って勝つ",shopDesc:"カルマ100でオタカラを奪って勝つ",w:1,buy:600,use:600},
+ aku_no_teio:{name:"悪の帝王",kind:"attack",kindLabel:"スキル",desc:"カルマ100で相手のオタカラを奪って勝つ",shopDesc:"カルマ100でオタカラを奪って勝つ",w:4,buy:600,use:600},
  /* 相手の発動中スキルを見て1つ選んで奪う妨害。悪の帝王も奪え、
     奪った後にカルマ100ならその瞬間に悪の帝王で勝つ。絵は記号表示（手と星） */
  skill_goudatsu:{name:"スキル強奪",kind:"attack",kindLabel:"妨害",desc:"相手の発動中スキルを1つ選んで奪う。カルマ+10",shopDesc:"相手の発動中スキルを1つ選んで奪う",w:1,buy:400,use:400},
@@ -4366,8 +4392,8 @@ function shopPool(pool,f){
   return q.length?q:["seed"];
 }
 /* オタカラで出やすい札は3倍出やすい（自分専用の棚）。
-   強い札は w を下げてある：悪の帝王・スキル強奪・ネオニートは w:1 で一番出にくく、
-   横取り・鉄壁の値札は w:2（通常札は w:4〜16）。共通の棚も CARDS[id].w を
+   強い札は w を下げてある：スキル強奪・ネオニートは w:1 で一番出にくく、
+   横取り・鉄壁の値札は w:2、悪の帝王は勝ち筋に気づけるよう w:4（通常札は w:4〜16）。共通の棚も CARDS[id].w を
    直接使うので、共通棚・自分専用の棚の全部で出にくくなる */
 function cardWeight(id,f){
   return CARDS[id].w*(f&&TREASURES[f.treasure]&&TREASURES[f.treasure].favored.includes(id)?3:1);
@@ -5663,14 +5689,49 @@ function showHandBlock(index,name,reason,el){
   sfx.bad();
 }
 function hideHandBlock(){const n=$("handBlockNote");if(n){n.className="";n.innerHTML=""}}
+/* 残り時間と残り使用枚数を、数字と色だけで大きく見せる。
+   合言葉対戦は残り秒（20秒以下で上のタブが点滅、割り込み確認中は
+   時間停止なので青く止める）、CPU戦は持ち時間が無いので残りターン。
+   残り使用枚数は手札ラベルのピップ＋数字（相手の番は灰色） */
+function updateTurnLabel(){
+  const el=$("turnLabel");if(!el||!G)return;
+  const mine=G.turnOwner==="player";
+  const frozen=!!(G.pendingInterrupt||G.dotanbaInterrupt);
+  let num,unit,aria,cls=mine?"":"enemy";
+  if(G.over){num="決着";unit="";aria="決着"}
+  else if(PVP){
+    const remain=pvpTurnRemainSec();
+    num=remain===null?"--":remain;unit="秒";
+    if(frozen)cls+=" paused";
+    else if(remain!==null&&remain<=20)cls+=" danger";
+    else if(remain!==null&&remain<=30)cls+=" warn";
+    aria=`残り${remain===null?"":remain}秒${frozen?"（時間停止中）":""}`;
+  }else{
+    const left=Math.max(0,MAX_TURN-G.turn+1);
+    num=left;unit="ターン";
+    if(left<=3)cls+=" warn";
+    aria=`残り${left}ターン`;
+  }
+  el.className=cls.trim();
+  const numEl=$("tlTimeNum"),unitEl=$("tlTimeUnit");
+  if(numEl&&numEl.textContent!==String(num))numEl.textContent=num;
+  if(unitEl&&unitEl.textContent!==unit)unitEl.textContent=unit;
+  const plays=Math.max(0,Math.min(3,G.actions));
+  const playsEl=$("playsLeft");
+  if(playsEl){
+    playsEl.className=(mine?"":"enemy")+(plays===0&&mine&&!G.over?" none":"");
+    const pNum=$("tlPlaysNum");
+    if(pNum&&pNum.textContent!==String(plays))pNum.textContent=plays;
+    const pips=$("tlPips");
+    if(pips)[...pips.children].forEach((p,i)=>p.classList.toggle("on",i<plays));
+    playsEl.setAttribute("aria-label",mine?`あと${plays}枚使える`:`相手はあと${plays}枚使える`);
+  }
+  el.setAttribute("aria-label",aria+(G.over?"":mine?`、あと${plays}枚使える`:"、相手の番"));
+}
 function render(){
   if(!G)return;
   const st=STAGES[G.stage-1];
-  /* ルームマッチは下のバナーに「14ターン制・いまNターン目・残り秒数」を出す。
-     上のラベルは短くして、スマホ幅で見切れないようにする */
-  $("turnLabel").textContent=G.over?"決着"
-    :G.turnOwner==="player"?`${G.turn}/${MAX_TURN} あと${G.actions}枚`
-    :`${G.turn}/${MAX_TURN} 相手の番`;
+  updateTurnLabel();
   if(PVP)pvpUpdateWaitBanner();else{const wb=$("waitBanner");if(wb)wb.classList.remove("on")}
   /* 使える札があったかどうかを記録する（無かったターンはドロボーの対象外） */
   if(G.turnOwner==="player"&&!G.over)refreshCouldUse(G.player);
@@ -10082,6 +10143,7 @@ function pvpUpdateWaitBanner(){
   }
   const mine=G.turnOwner==="player";
   const remain=pvpTurnRemainSec();
+  updateTurnLabel(); /* 残り秒の大きな表示と20秒以下の点滅も毎tick更新 */
   const pr=pvpOppPresence();
   wb.className="on"+(mine?" mine":"")+(remain!==null&&remain<=10?" urgent":"");
   const pend=G.pendingInterrupt;
