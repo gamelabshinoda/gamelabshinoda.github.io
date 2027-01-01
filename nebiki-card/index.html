@@ -2696,6 +2696,7 @@ html,body{overflow-x:clip}
 #unlockBox{margin-top:8px;padding:7px 10px}
 #unlockBox .cardChips span{font-size:12px;padding:3px 9px}
 #resultBtns .btn{padding:11px 10px}
+.menuList{display:flex;flex-direction:column;gap:10px;margin:18px 0}
 </style>
 </head>
 <body>
@@ -2719,13 +2720,7 @@ html,body{overflow-x:clip}
         <button type="button" class="btn gold bigChoice" id="continueBtn" hidden>続きから</button>
       </div>
       <button type="button" class="stepLink" id="cpuSelectBtn">相手を選ぶ ›</button>
-      <div class="menuRow subRow">
-        <button class="btn ghost" id="howBtn">遊び方</button>
-        <button class="btn ghost" id="cardsBtn">カード</button>
-        <button class="btn ghost" id="helpBtn">ヘルプ</button>
-        <button class="btn ghost" id="historyBtn">履歴</button>
-        <button class="btn ghost" id="volumeBtn">音量</button>
-      </div>
+      <button type="button" class="stepLink" id="moreBtn">その他 ›</button>
       <div class="homeFoot">
         <div class="credit">BGM:MusMus｜効果音：効果音ラボ</div>
         <a class="xLink" href="https://x.com/GameLabShinoda" target="_blank" rel="noopener noreferrer" aria-label="Xで @GameLabShinoda を開く">X&nbsp;@GameLabShinoda</a>
@@ -3006,7 +3001,7 @@ const CARDS={
  goudatsu:{name:"強奪",kind:"attack",kindLabel:"妨害",desc:"相手のお金の25%を奪う（300〜1,100円）。カルマ+15",w:6,buy:200,use:400},
  keiba:{name:"競馬",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率50%。当たれば掛金の2.2倍。外れれば掛金は没収",shopDesc:"当たれば掛金が増える",w:10,buy:100,use:100,rarity:"★2 レア",maxStake:800,mult:2.2,chance:.50},
  pachinko:{name:"パチンコ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率15%。当たれば掛金の7倍。外れれば掛金は没収",shopDesc:"滅多に当たらない。当たれば大きく増える",w:10,buy:100,use:100,rarity:"★3 スーパーレア",maxStake:1200,mult:7,chance:.15},
- takarakuji:{name:"宝くじ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率20%。当たれば掛金の5.5倍。外れれば掛金は没収",shopDesc:"当たれば掛金がドカンと増える",w:9,buy:100,use:200,rarity:"★5 レジェンド",maxStake:3000,mult:5.5,chance:.20},
+ takarakuji:{name:"宝くじ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率10%。当たれば掛金の5.5倍（最大7,000円）。外れれば没収",shopDesc:"当たれば掛金がドカンと増える",w:9,buy:100,use:200,rarity:"★5 レジェンド",maxStake:2000,mult:5.5,chance:.10,payCap:7000},
  casino:{name:"カジノ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率60%。当たれば掛金の1.8倍。外れれば掛金は没収",shopDesc:"当たりやすい。当たれば掛金が増える",w:9,buy:100,use:200,rarity:"★4 ウルトラレア",maxStake:2000,mult:1.8,chance:.60},
  shakkin:{name:"借金",kind:"money",kindLabel:"お金",desc:"3,000円借りる。返済は900円×4回（計3,600円）。カルマ+10",w:6,buy:200,use:200},
  toshi:{name:"投資",kind:"money",kindLabel:"お金",desc:"1,000円を3ターン預ける。戻る額は最大2,500円。20%で暴落して0円",w:7,buy:200,use:1000},
@@ -3369,7 +3364,8 @@ function gambleChance(f,c){
    外れると勢いは0に戻る。運命の宝石とは掛け算 */
 const GEM_PAY_MULT=1.3;
 function momentumRate(f){return 1+(f?(f.momentum||0):0)*.20}
-function gamblePay(c,stake,f){return Math.round(stake*c.mult*(f&&f.treasure==="gem"?GEM_PAY_MULT:1)*(f&&f.destinyDouble?2:1)*momentumRate(f)/10)*10}
+function gamblePay(c,stake,f){const pay=Math.round(stake*c.mult*(f&&f.treasure==="gem"?GEM_PAY_MULT:1)*(f&&f.destinyDouble?2:1)*momentumRate(f)/10)*10;
+  return c.payCap?Math.min(c.payCap,pay):pay} /* 宝くじは当選額に上限。一発で即買いにはならない */
 function gambleBack(c,stake,f){
   const base=c.consolation?Math.round(stake*c.consolation/10)*10:0;
   return f&&f.treasure==="gem"?Math.max(base,Math.round(stake/2/10)*10):base;
@@ -6891,7 +6887,7 @@ function gamble(id,f,opp,isPlayer,who,fxX){
        当たった時だけ長く豪華に見せ、外れは短く流す。
        金額はパネルの大きな表示にだけ出し、文では繰り返さない */
     const boost=(momentumBefore>0?1:0)+(f.treasure==="gem"?1:0)+(destinyUsed?1:0);
-    const level=pay>=12000?2:(id==="pachinko"||pay>=6000||boost>=2)?1:0;
+    const level=(pay>=12000||id==="takarakuji")?2:(id==="pachinko"||pay>=6000||boost>=2)?1:0; /* 宝くじは額に上限があってもジャックポット級の演出 */
     if(fxCapture)fxCapture.gamble={result:"win",amount:"+"+fmt(pay)+"円",boost,level};
     bigFx(label+(level>=2?"\nジャックポット！！":"\n大当たり！！"),
       `掛金${fmt(stake)}円${fxNote?`｜${fxNote}`:""}｜勢い${f.momentum}`,
@@ -7240,6 +7236,18 @@ function setVolume(kind,val){
   const el=$(kind==="bgm"?"bgmVolVal":"sfxVolVal");
   if(el)el.textContent=Math.round(v*100)+"%";
 }
+function openMoreMenu(){
+  openModal(`<h2>その他</h2>
+    <div class="menuList">
+      <button class="btn ghost" onclick="openHelp('how',false)">遊び方</button>
+      <button class="btn ghost" onclick="openHelp('cards',false)">カード</button>
+      <button class="btn ghost" onclick="openHelp('glossary',false)">ヘルプ</button>
+      <button class="btn ghost" onclick="openHistory()">履歴</button>
+      <button class="btn ghost" onclick="openVolume()">音量</button>
+    </div>
+    <button class="btn" onclick="closeModal()">閉じる</button>`,"hasClose");
+}
+window.openMoreMenu=openMoreMenu;
 function openVolume(){
   const row=(kind,label,val)=>`<label class="volRow"><span>${label}</span>
     <input type="range" min="0" max="100" step="5" value="${Math.round(val*100)}"
@@ -10781,12 +10789,9 @@ function init(){
     rb.onclick=()=>{startRandomMatch()};
     $("pvpBtn").after(rb);
   }
-  $("historyBtn").onclick=()=>{openHistory()};
-  $("volumeBtn").onclick=()=>{openVolume()};
+  $("moreBtn").onclick=()=>{openMoreMenu()};
   $("spectateLeaveBtn").onclick=()=>{spectateLeave()};
-  $("howBtn").onclick=()=>{openHelp("how",false)};
-  $("cardsBtn").onclick=()=>{openHelp("cards",false)};
-  $("helpBtn").onclick=()=>{openHelp("glossary",false)};
+  
   $("quitBtn").onclick=()=>{if(PVP){pvpConfirmLeave();return}if(busy)return;clearCpuSave();G=null;hideActionFx();resetNumberFx();closeModal();updateTitle();show("titleScreen");showStep("home")};
   applyFxSpeed();
   $("speedBtn").onclick=()=>{setFxSpeed(fxSpeed===1?2:1);sfx.coin()};
