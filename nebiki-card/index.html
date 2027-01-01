@@ -3014,12 +3014,12 @@ const PACKS=[
 const CARDS={
  discount:{name:"割引",kind:"discount",kindLabel:"割引",desc:"相手のオタカラを12%値引き",w:16,buy:200,use:300},
  seed:{name:"お金",kind:"money",kindLabel:"お金",desc:"自分のお金+1,000円",w:13,buy:100,use:300},
- tsuriage:{name:"値上げ",kind:"attack",kindLabel:"妨害",desc:"自分のオタカラを3,000円値上げ",w:10,buy:300,use:400},
+ tsuriage:{name:"値上げ",kind:"attack",kindLabel:"妨害",desc:"自分のオタカラを3,000円値上げ（上限分は1割お金）",w:10,buy:300,use:400},
  scratch:{name:"スクラッチ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率45%。当たれば掛金の2倍。外れても掛金の25%が戻る",shopDesc:"当たれば掛金が増える。外れても少し戻る",w:8,buy:100,use:100,rarity:"★1 コモン",maxStake:500,mult:2,chance:.45,consolation:.25},
  coupon:{name:"クーポン",kind:"money",kindLabel:"スキル",desc:"使用額が半額（最大2,000円分まで）",w:8,buy:300,use:400},
  matomegai:{name:"まとめ買い",kind:"discount",kindLabel:"割引",desc:"相手のオタカラを18%値引き。他の手札1枚をランダムに捨てる",w:7,buy:300,use:400},
  hoken:{name:"保険",kind:"money",kindLabel:"守り",desc:"値上げ・強奪・偽札の罰金を1回防ぐ。防いだら相手から最大700円もらう",w:6,buy:150,use:200},
- goudatsu:{name:"強奪",kind:"attack",kindLabel:"妨害",desc:"相手のお金の25%を奪う（300〜1,100円）。カルマ+15",w:6,buy:200,use:400},
+ goudatsu:{name:"強奪",kind:"attack",kindLabel:"妨害",desc:"相手のお金の35%を奪う（400〜1,500円）。カルマ+15",w:6,buy:200,use:400},
  keiba:{name:"競馬",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率50%。当たれば掛金の2.2倍。外れれば掛金は没収",shopDesc:"当たれば掛金が増える",w:10,buy:100,use:100,rarity:"★2 レア",maxStake:800,mult:2.2,chance:.50},
  pachinko:{name:"パチンコ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率15%。当たれば掛金の7倍。外れれば掛金は没収",shopDesc:"滅多に当たらない。当たれば大きく増える",w:10,buy:100,use:100,rarity:"★3 スーパーレア",maxStake:1200,mult:7,chance:.15},
  takarakuji:{name:"宝くじ",kind:"gamble",kindLabel:"ギャンブル",desc:"当たる確率10%。当たれば掛金の5.5倍（最大7,000円）。外れれば没収",shopDesc:"当たれば掛金がドカンと増える",w:9,buy:100,use:200,rarity:"★5 レジェンド",maxStake:2000,mult:5.5,chance:.10,payCap:7000},
@@ -3062,7 +3062,7 @@ const CARDS={
     横取りで奪えば、合わないオタカラの人でも使える */
  golden_sale:{name:"黄金の大セール",kind:"discount",kindLabel:"割引",treasure:"pot",desc:"相手のオタカラを30%値引き（壺で37.5%）",shopDesc:"黄金の壺専用。相手のオタカラを30%値引き",w:1,buy:500,use:500},
  destiny_jackpot:{name:"運命の大当たり",kind:"gamble",kindLabel:"ギャンブル",treasure:"gem",desc:"次にギャンブルで当たると、払い戻しがさらに2倍（1回限り）",shopDesc:"運命の宝石専用。次のギャンブル当選の払い戻しがさらに2倍（1回限り）",w:1,buy:500,use:500},
- crown_raise:{name:"王冠の大値上げ",kind:"attack",kindLabel:"妨害",treasure:"crown",desc:"自分のオタカラを4,000円値上げ＋収入+500円",shopDesc:"値上げの王冠専用。自分のオタカラを4,000円値上げ＋収入+500円",w:1,buy:500,use:500},
+ crown_raise:{name:"王冠の大値上げ",kind:"attack",kindLabel:"妨害",treasure:"crown",desc:"自分のオタカラを4,000円値上げ＋収入+500円（上限分は1割お金）",shopDesc:"値上げの王冠専用。自分のオタカラを4,000円値上げ＋収入+500円（上限分は1割お金）",w:1,buy:500,use:500},
  inga_ouhou:{name:"因果応報",kind:"attack",kindLabel:"スキル",desc:"妨害するたび+300円",shopDesc:"妨害するたびお金+300円もらえるスキル",w:5,buy:400,use:400},
  akumei:{name:"悪名",kind:"attack",kindLabel:"スキル",desc:"妨害するたび、自分のオタカラ+500円（上限30,000円）",shopDesc:"妨害するたび自分のオタカラが500円値上がりするスキル",w:5,buy:400,use:400},
  hokenkin:{name:"保険金",kind:"money",kindLabel:"スキル",desc:"相手の割引を防ぐたび、防いだ額の50%をもらう",shopDesc:"割引を防ぐたび、防いだ額の50%をもらう",w:5,buy:400,use:400},
@@ -3476,7 +3476,7 @@ function registerSaleFor(f,entry){
   return registerSale(f);
 }
 function goudatsuAmount(opp){
-  return Math.min(opp.seed,Math.max(300,Math.min(1100,Math.round(opp.seed*.25/10)*10)));
+  return Math.min(opp.seed,Math.max(400,Math.min(1500,Math.round(opp.seed*.35/10)*10)));
 }
 function toshiBonus(seedAfter){return Math.min(1500,Math.round(seedAfter*.5/10)*10)}
 /* 時間切れ判定の「買う力」：お金＋売れる手札の売値−借金の残り返済−当たり税。
@@ -4116,8 +4116,6 @@ function cardUseBlock(id,f,opp,index){
     return{short:"展開中",full:"このフィールドは展開中。1人1つまで"};
   if(DISCOUNT_IDS.includes(id)&&f.price<=PRICE_MIN)
     return{short:"価格が下限",full:`相手のオタカラは下限${fmt(PRICE_MIN)}円で、これ以上安くならない`};
-  if(["tsuriage","neageyokoku","crown_raise"].includes(id)&&opp&&opp.price>=PRICE_MAX)
-    return{short:"価格が上限",full:`自分のオタカラは上限${fmt(PRICE_MAX)}円で、これ以上高くならない`};
   if(id==="ryogae"&&!f.hand.some((e,i)=>i!==index&&e.id!=="zaiko_yama"&&canSell(f,e)))
     return{short:"売る札なし",full:"売れる手札が他にない"};
   if(id==="goudatsu"&&opp&&opp.seed<=0)
@@ -4149,7 +4147,15 @@ function discountPreview(f,opp,base){
 }
 function raisePreview(opp,amt){
   const after=Math.min(PRICE_MAX,opp.price+amt);
-  return {after,up:after-opp.price};
+  /* 上限を超えた分は安めに1割だけお金になる */
+  const cash=Math.floor((opp.price+amt-after)/10/10)*10;
+  return {after,up:after-opp.price,cash};
+}
+function applyRaise(f,opp,amt){
+  const p=raisePreview(opp,amt);
+  opp.price=p.after;if(p.cash>0)f.seed+=p.cash;
+  if(p.up>0)markObstructed(opp);
+  return p;
 }
 /* 状況で価値が変わる札は、今の数字をカード面に出す */
 function dynamicNote(id,f,opp,entry){
@@ -4207,10 +4213,10 @@ function dynamicNote(id,f,opp,entry){
       return `支払い後の自分のお金<b>${fmt(after)}円</b>｜戻り予定<b>${fmt(1000+toshiBonus(after))}円</b>（暴落時は0円）`}
     case "neageyokoku":{if(!opp)return "";
       const p=raisePreview(opp,RAISE_BASE+RAISE_BOOST+stanceBonus(f));
-      return `${f.neageBoost?"【発動中】":"使うと、"}次の値上げで自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる（今の金額で計算）`}
+      return `${f.neageBoost?"【発動中】":"使うと、"}次の値上げで自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる${p.cash?`。上限だからお金<b>+${fmt(p.cash)}円</b>`:""}（今の金額で計算）`}
     case "tsuriage":{if(!opp)return "";
       const p=raisePreview(opp,RAISE_BASE+(f.neageBoost?RAISE_BOOST:0)+stanceBonus(f));
-      return `今使うと自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる`}
+      return `今使うと自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる${p.cash?`。上限だからお金<b>+${fmt(p.cash)}円</b>`:""}`}
     case "discount":case "golden_sale":
       return discountPreview(f,opp,DISCOUNT_BASE[id])
         +(opp&&opp.teppekiGuard?"。ただし相手の<b>鉄壁の値札</b>で無効になる":"");
@@ -4248,7 +4254,7 @@ function dynamicNote(id,f,opp,entry){
       :`使うと、次にギャンブルで当たった時の払い戻しが<b>さらに2倍</b>になる（1回限り。外れても消えない）`;
     case "crown_raise":{if(!opp)return "";
       const p=raisePreview(opp,CROWN_RAISE);
-      return `今使うと自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる。毎ターンの収入が<b>+500円</b>増える（今の収入は毎ターン${fmt(nextIncome(f))}円）`}
+      return `今使うと自分のオタカラが約<b>${fmt(p.up)}円</b>高くなって、<b>${fmt(p.after)}円</b>になる${p.cash?`。上限だからお金<b>+${fmt(p.cash)}円</b>`:""}。毎ターンの収入が<b>+500円</b>増える（今の収入は毎ターン${fmt(nextIncome(f))}円）`}
     case "inga_ouhou":return hasPassive(f,"inga_ouhou")
       ?`【発動中】妨害するたびお金<b>+300円</b>。累計<b>${fmt(f.ingaTotal||0)}円</b>もらった`
       :`妨害するたびお金<b>+300円</b>`;
@@ -6827,12 +6833,12 @@ function playEffect(id,f,opp,isPlayer,targetIndex){
       bigFx("運命の大当たり！！",`${who}の次のギャンブル当選は払い戻しがさらに2倍`,3);
       return `<b>${who}</b>は運命の大当たりを使った。次にギャンブルで当たった時、払い戻しが<b>さらに2倍</b>になる（1回限り。外れても消えない）。`}
     case "crown_raise":{
-      const before=opp.price;opp.price=Math.min(PRICE_MAX,opp.price+CROWN_RAISE);
-      if(opp.price>before)markObstructed(opp);
+      const r=applyRaise(f,opp,CROWN_RAISE);
       f.crownIncome=(f.crownIncome||0)+500;
       sfx.priceUp();
-      bigFx("王冠の大値上げ！！",`${who}の「${(isPlayer?G.playerItem:G.enemyItem).name}」\n+${fmt(opp.price-before)}円 → 価格 ${fmt(opp.price)}円｜収入+500円`,"quiet");
-      return `<b>${who}</b>の王冠の大値上げで、${who}のオタカラが<b>${fmt(opp.price-before)}円</b>高くなった。毎ターンの収入も<b>+500円</b>増えた（今は毎ターン${fmt(nextIncome(f))}円）。${target}は買いづらくなった。`}
+      bigFx("王冠の大値上げ！！",r.cash?`上限だからお金になった +${fmt(r.cash)}円｜収入+500円`
+        :`${who}の「${(isPlayer?G.playerItem:G.enemyItem).name}」\n+${fmt(r.up)}円 → 価格 ${fmt(opp.price)}円｜収入+500円`,"quiet");
+      return `<b>${who}</b>の王冠の大値上げで、${who}のオタカラが<b>${fmt(r.up)}円</b>高くなった${r.cash?`。上限だからお金<b>+${fmt(r.cash)}円</b>になった`:""}。毎ターンの収入も<b>+500円</b>増えた（今は毎ターン${fmt(nextIncome(f))}円）。`}
     case "teppeki_nefuda":{f.teppekiGuard=true;
       bigFx("鉄壁の値札！！",`${who}は守りの構え。${target}の次の割引を1回だけ無効にする`,2);
       return `<b>${who}</b>は鉄壁の値札を使い、守りの構えに入った。${target}の次の割引を<b>1回だけ無効</b>にする。`}
@@ -6862,11 +6868,11 @@ function playEffect(id,f,opp,isPlayer,targetIndex){
         sfx.bad();bigFx("保険で反撃！！",`${who}の値上げを防ぎ、${target}は${fmt(comp)}円もらった`,2);
         return `<b>${who}</b>の値上げは、保険で防がれた。${target}は<b>${fmt(comp)}円</b>もらった。価格は変わらない。`}
       const amt=RAISE_BASE+(f.neageBoost?RAISE_BOOST:0)+stanceBonus(f);f.neageBoost=false;
-      const before=opp.price;opp.price=Math.min(PRICE_MAX,opp.price+amt);
-      if(opp.price>before)markObstructed(opp); /* 保険で防がれた時は数えない */
+      const r=applyRaise(f,opp,amt); /* 保険で防がれた時は数えない */
       sfx.priceUp(); /* 値上げは静かに。画面は揺らさず、紙吹雪も出さない */
-      bigFx("値上げ",`${who}の「${(isPlayer?G.playerItem:G.enemyItem).name}」\n+${fmt(opp.price-before)}円 → 価格 ${fmt(opp.price)}円`,"quiet");
-      return `<b>${who}</b>の値上げで、${who}のオタカラが<b>${fmt(opp.price-before)}円</b>高くなった${stanceBonus(f)?`（守りの構え+${fmt(stanceBonus(f))}円分含む）`:""}。${target}は買いづらくなった。`}
+      bigFx("値上げ",r.cash?`上限だからお金になった +${fmt(r.cash)}円`
+        :`${who}の「${(isPlayer?G.playerItem:G.enemyItem).name}」\n+${fmt(r.up)}円 → 価格 ${fmt(opp.price)}円`,"quiet");
+      return `<b>${who}</b>の値上げで、${who}のオタカラが<b>${fmt(r.up)}円</b>高くなった${stanceBonus(f)?`（守りの構え+${fmt(stanceBonus(f))}円分含む）`:""}${r.cash?`。上限だからお金<b>+${fmt(r.cash)}円</b>になった`:`。${target}は買いづらくなった`}。`}
     case "coupon":{f.passives.coupon=true;purgeUsedPassiveFromShop(id,isPlayer);
       bigFx("クーポン発動！！",`${who}のスキル：使用額が半額`,2);
       return `<b>${who}</b>はスキル「クーポン」を覚えた。カードの使用額が<b>半額</b>になる（節約できる合計は最大2,000円）。同じ札はもう${who}の専用棚に出ない（共通の棚にあれば相手は買える）。`}
@@ -8032,14 +8038,14 @@ function aiScoreBase(id){
       -((hasPassive(p,"inga_ouhou")||hasPassive(p,"akumei"))?6:0)-(p.treasure==="crown"?3:0);
     case "golden_sale":return 66+fav+Math.max(0,30-gap/200)+(gap<2600?18:0)+(p.teppekiGuard?-30:0);
     case "destiny_jackpot":return f.destinyDouble?0:34+fav+early*2+f.hand.filter(e=>isStakeGamble(CARDS[e.id])).length*11;
-    case "crown_raise":return p.price>=PRICE_MAX?0:(danger?92:pGap<2500?76:46)+fav+early*2;
+    case "crown_raise":return p.price>=PRICE_MAX?30+fav+early*2:(danger?92:pGap<2500?76:46)+fav+early*2; /* 上限でもお金+収入 */
     case "inga_ouhou":return hasPassive(f,"inga_ouhou")?0:30+early*3+f.hand.filter(e=>ATTACK_IDS.includes(e.id)).length*8;
     case "akumei":return hasPassive(f,"akumei")?0:30+early*3+f.hand.filter(e=>ATTACK_IDS.includes(e.id)).length*9+(p.price<PRICE_MAX?4:0);
     case "zaiko_yama":return -10; /* 使えない。売る方が得 */
     case "nisatsu":return 40+(gap<2000?12:0)-karmaPenalty-(f.shield?-6:0); /* カルマ+15（バレても合計+25） */
     case "coupon":return hasPassive(f,"coupon")?0:34+early*3+(f.hand.length>=3?12:0);
     case "seed":return 42+(gap<1500?14:0);
-    case "tsuriage":return p.price>=PRICE_MAX?0:(danger?86:pGap<2500?70:36)+fav+(f.neageBoost?22:0);
+    case "tsuriage":return p.price>=PRICE_MAX?16+fav+(f.neageBoost?8:0):(danger?86:pGap<2500?70:36)+fav+(f.neageBoost?22:0); /* 上限では安めのお金だけ */
     case "goudatsu":return 29+fav+goudatsuAmount(p)/25+(danger?30:pGap<2000?14:0)-karmaPenalty; /* カルマ+15 */
     case "field_tenbai":return f.field?12:37+early*2+(f.hand.length>=3?12:0)-karmaPenalty/2;
     case "neageyokoku":return f.neageBoost?0:(f.hand.some(e=>e.id==="tsuriage")?62+fav+(danger?14:0):24+fav);
